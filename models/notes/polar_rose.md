@@ -27,7 +27,7 @@ angle-90
 
 ## Scale
 
-- About 20.32 mm per x unit and 20.32 mm per y unit.
+- About 25.40 mm per x unit and 25.40 mm per y unit.
 - The two scales match, so a slope of 1 feels like 45 degrees.
 
 ## Course
