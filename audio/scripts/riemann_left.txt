@@ -1,0 +1,9 @@
+This is the left sum. Large print: LEFT SUM. Braille: left sum.
+The smooth cord is y equals x squared, the same curve as the integral plate, in the same window.
+Four flat rectangles stand on the axis from 0 to 4. Each one takes its height from the left end of its interval. The heights are 0, 1, 4, and 9. The first interval is only a low strip, because the height there is zero.
+The rectangles are flat on top. The cord is round and taller. Where the cord rises above a flat top, the rectangle is under the curve.
+The sum of the four areas is 14. The exact area on the integral plate is 64 thirds, about 21.3, so this sum is short.
+The tone file plays the cord, then four notes for the four heights.
+This is a left Riemann sum, AP Calculus Unit 6, topic 6.2, Approximating Areas with Riemann Sums.
+
+This plate is a prototype. It has not been tested with students.

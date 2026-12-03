@@ -1,0 +1,9 @@
+This is the five-draw plate. Large print: FIVE DRAWS. Braille: five draws.
+Each block is a bin of width one half for the mean of a sample of five draws from the made-up population.
+The distribution was computed by convolving the weights 9, 5, 3, 2, and 1 exactly five times, in integers. It is not a simulation and it has no random seed.
+The mean is still 1.05. The variance is the population variance divided by 5, so the blocks sit closer to the middle than they did on the population plate. Bins with probability under one half of one percent are left off, so a speck is not mistaken for a bar.
+The numbers 0, 1, 2, 3, and 4, with a number sign, mark the same axis as the other three plates.
+The tone file plays the bins that were kept, left to right.
+AP Statistics, Fall 2026 Unit 2, topic 2.12.
+
+This plate is a prototype. It has not been tested with students.

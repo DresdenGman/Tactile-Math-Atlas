@@ -1,6 +1,6 @@
 # Roadmap
 
-Version 0.1 is the chain, the tones, the renders, and the honesty about what is missing. Round 2 should be a print and a reader, not more plates.
+Version 0.1 was the original chain, the tones, the renders, and the honesty about what is missing. Version 0.2 adds an experimental Nemeth flag and twelve AP plates. The print and the reader from the list below have still not happened. Nothing has been printed. No student has used a plate.
 
 ## Round 2, in an order that earns the next step
 
@@ -12,6 +12,14 @@ Version 0.1 is the chain, the tones, the renders, and the honesty about what is 
 6. **One browser, one kernel.** The page in `site/generate.html` is a second mesh writer. It should either be clearly demoted or call the same Python generator (a small local server, or Pyodide if the manifold build can run there).
 7. **The study in `docs/USER_TESTING_PROTOCOL.md`**, only after steps 1–3. Empty CSVs stay empty until then.
 8. **The tag**, only after the audio is worth playing: an NFC sticker in the window, a phone shortcut that maps an id to a WAV. QuietFrame stays a proposal until there is a real interface to attach to.
+
+## What version 0.2 added, before that print
+
+A `--braille-code ueb|nemeth` flag, the same field in `site/spec.json`, and the same control on the browser page. Nemeth covers the numbers, the short expressions, and the simple fractions the tests name. It is not certified. The committed plates stay UEB.
+
+Twelve more plates: a dotted integral, left, right, and midpoint Riemann sums, a cardioid, a four-petal rose, a parametric circle with direction arrows, a synthetic scatterplot with its least-squares line, and four sampling-distribution plates (population, n = 1, n = 5, n = 30) from an exact convolution. The browser does not build those meshes.
+
+TODO(Dresden): whether these plates belong in the chain before a reader has tried the first fifteen.
 
 ## Later, if the plates survive contact with a reader
 

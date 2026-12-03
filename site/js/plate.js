@@ -218,8 +218,13 @@ class Plate {
     return cap;
   }
 
+  cells(text, mode, numeric) {
+    const code = this.spec.braille_code || "ueb";
+    return cellsFor(this.letters, text, mode, numeric, code, this.dims.nemeth || null);
+  }
+
   braille(text, mode, numeric, x, dot1Y, name, force = false) {
-    const cells = cellsFor(this.letters, text, mode, numeric);
+    const cells = this.cells(text, mode, numeric);
     const dots = layoutCells(this.dims, cells, x, dot1Y);
     const bounds = inkBounds(this.dims, dots);
     if (!bounds) return false;
@@ -274,7 +279,7 @@ class Plate {
   }
 
   tryBraille(text, mode, numeric, anchor, prefs, name) {
-    const cells = cellsFor(this.letters, text, mode, numeric);
+    const cells = this.cells(text, mode, numeric);
     if (!cells.length) return false;
     const width = cellWidth(this.dims, cells.length);
     const height = 2 * this.dims.dot_spacing + this.dims.dot_diameter;

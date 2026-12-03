@@ -1,0 +1,8 @@
+This is the midpoint sum. Large print: MID SUM. Braille: mid sum.
+Same cord and same four intervals. The height of each flat rectangle is the value in the middle of the interval: at 0.5, 1.5, 2.5, and 3.5. Those heights are 0.25, 2.25, 6.25, and 12.25.
+The sum is 21. The exact area is 64 thirds, about 21.3, so this one lands close.
+Trace a flat top and then the cord. The cord is above the flat top on one side of the sample and below it on the other.
+The tone file plays the cord, then the four heights.
+AP Calculus Unit 6, topic 6.2.
+
+This plate is a prototype. It has not been tested with students.

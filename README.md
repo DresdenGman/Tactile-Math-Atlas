@@ -19,7 +19,7 @@ These pictures are renders of the meshes. They are not photographs of prints. No
 
 ## What it is
 
-Fifteen plates share one layout, so the second plate is not a new object:
+Twenty-seven plates share one layout, so the second plate is not a new object:
 
 1. A notch on the near edge faces you. The clipped corner is far right. A home dome is near left.
 2. The braille title sits under the large-print title, with a 9.5 mm gap.
@@ -29,7 +29,9 @@ Fifteen plates share one layout, so the second plate is not a new object:
 
 Four smaller tiles (linear, quadratic, cubic, sine) drop into the swap frame on three pins. The clipped corner means a tile only fits one way.
 
-The curriculum, in the order the chain suggests: legend, linear, quadratic, cubic, the swap frame, sine and cosine, exponential and log, a tangent, the normal family, a binomial histogram, a paraboloid, a saddle, a wave, the zeta function along the critical line, and a patch of the critical strip.
+The first part of the chain, in the order it suggests: legend, linear, quadratic, cubic, the swap frame, sine and cosine, exponential and log, a tangent, the normal family, a binomial histogram, a paraboloid, a saddle, a wave, the zeta function along the critical line, and a patch of the critical strip.
+
+The rest of the chain is aimed at AP Calculus AB/BC and AP Statistics. The unit names are the ones in the College Board course descriptions cited in [docs/DESIGN.md](docs/DESIGN.md). Integral and the three Riemann sums are Calculus AB and BC Unit 6. The cardioid, the rose, and the parametric circle are Calculus BC Unit 9. The scatterplot is Statistics, Fall 2026 Unit 5 (Fall 2019 Unit 2). The four sampling plates are Statistics, Fall 2026 Unit 2, topic 2.12 (Fall 2019 Unit 5). The scatter points and the sampling population are synthetic. The plates say so, and the scripts say so.
 
 ## Why this exists
 
@@ -58,6 +60,18 @@ TODO(Dresden): why math, in your own words.
 | Wave | z = sin(x) cos(y) | [wave](media/renders/wave.png) |
 | Zeta line | \|ζ(½ + it)\| from t = 10 to 40, cones at the zeros | [zeta line](media/renders/zeta_line.png) |
 | Zeta surface | log(1 + \|ζ\|) on part of the critical strip | [zeta surface](media/renders/zeta_surface.png) |
+| Integral | Dotted area under y = x² from 0 to 4, equal to 64/3 | [integral](media/renders/integral.png) |
+| Left sum | Left Riemann rectangles, sum 14 | [left sum](media/renders/riemann_left.png) |
+| Right sum | Right Riemann rectangles, sum 30 | [right sum](media/renders/riemann_right.png) |
+| Mid sum | Midpoint Riemann rectangles, sum 21 | [mid sum](media/renders/riemann_mid.png) |
+| Cardioid | r = 1 + cos θ on a polar grid | [cardioid](media/renders/polar_cardioid.png) |
+| Rose | r = cos(2θ), four petals, on a polar grid | [rose](media/renders/polar_rose.png) |
+| Parametric | Unit circle, start bead, direction arrows | [parametric](media/renders/parametric.png) |
+| Scatter | Eight made-up points and the line y = x + 1 | [scatter](media/renders/scatter.png) |
+| Population | Made-up skewed distribution on 0 through 4 | [population](media/renders/clt_pop.png) |
+| One draw | Sampling distribution of the mean, n = 1 | [one draw](media/renders/clt_n1.png) |
+| Five draws | Same distribution, n = 5, binned | [five draws](media/renders/clt_n5.png) |
+| Thirty draws | Same distribution, n = 30, binned | [thirty draws](media/renders/clt_n30.png) |
 
 Tiles: [linear](media/renders/tile_linear.png), [quadratic](media/renders/tile_quadratic.png), [cubic](media/renders/tile_cubic.png), [sine](media/renders/tile_sine.png).
 
@@ -85,7 +99,7 @@ tactile-math custom \
   --out models/custom
 ```
 
-The browser page [`site/generate.html`](site/generate.html) previews a curve and downloads a simplified plate. The Python command is the one the tests check.
+The browser page [`site/generate.html`](site/generate.html) previews a curve and downloads a simplified plate. It can switch tick numbers between UEB and the experimental Nemeth encoder. It does not build the integral, Riemann, polar, parametric, scatter, or sampling plates. Those meshes are Python-only. The Python command is the one the tests check for those plates.
 
 ```bash
 python3 -m http.server 8000
@@ -116,7 +130,7 @@ Large print is DejaVu Sans Bold, sized so the capital I stem is at least 1.5 mm.
 
 The tone files are a fixed left-to-right sweep. Pitch follows height. A hiss plays while the value is negative. That mapping is the one [Desmos audio trace](https://help.desmos.com/hc/en-us/articles/37064105800333-Audio-Trace) documents. The synthesis is original. It does not follow a finger.
 
-Math labels are Grade 1 UEB, not Nemeth. In US K-12, math is often Nemeth inside UEB. Which code these plates should use is an open decision for a teacher of the visually impaired. See [docs/DESIGN.md](docs/DESIGN.md).
+The plates in this repository use Grade 1 UEB for words and for axis numbers. `tactile-math generate --braille-code nemeth` switches numbers, and a few formula labels, to an experimental Nemeth encoder. The default is `ueb`. The encoder is checked against numbered examples from the BANA Nemeth Code 2022. It is not a certified transcription, and it is not what the committed plates use. See [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Repository
 

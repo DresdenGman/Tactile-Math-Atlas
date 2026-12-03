@@ -64,17 +64,17 @@ def poster() -> None:
         d.text((140, y), row, font=_font(30), fill=INK)
         y += 58
     d.line((90, y + 20, 1710, y + 20), fill=RULE, width=2)
-    d.text((90, y + 50), "Fifteen plates in the chain, and four tiles for the frame.", font=_font(34, True), fill=INK)
+    d.text((90, y + 50), "Twenty-seven plates in the chain, and four tiles for the frame.", font=_font(34, True), fill=INK)
     d.text(
         (90, y + 110),
-        "Linear, quadratic, cubic, sine and cosine, exponential and log,\n"
-        "a tangent, the normal family, a binomial histogram, a bowl, a saddle,\n"
-        "a wave, and two views of the Riemann zeta function.",
+        "Linear through the zeta plates, then an integral, three Riemann sums,\n"
+        "a cardioid, a rose, a parametric circle, a synthetic scatterplot,\n"
+        "and four sampling-distribution plates. Nothing here has been printed.",
         font=_font(30),
         fill=MUTED,
         spacing=8,
     )
-    row_y = y + 280
+    row_y = y + 300
     _paste(im, "normal.png", (70, row_y, 540, 420))
     _paste(im, "binomial.png", (630, row_y, 540, 420))
     _paste(im, "saddle.png", (1190, row_y, 540, 420))
@@ -130,9 +130,21 @@ def infographic() -> None:
         y = 1140 + row * 64
         d.text((x, y), f"{i + 1:02d}", font=_font(28, True), fill=COPPER)
         d.text((x + 60, y), name, font=_font(28), fill=INK)
-    d.text((70, 1400), "What is not true yet", font=_font(40, True), fill=INK)
     d.text(
-        (70, 1470),
+        (70, 1340),
+        "Then twelve AP plates: integral, three Riemann sums, cardioid, rose,",
+        font=_font(28),
+        fill=INK,
+    )
+    d.text(
+        (70, 1378),
+        "parametric, scatter, and four sampling-distribution plates.",
+        font=_font(28),
+        fill=INK,
+    )
+    d.text((70, 1448), "What is not true yet", font=_font(40, True), fill=INK)
+    d.text(
+        (70, 1518),
         "No one has been timed on these plates. There is no accuracy number,\n"
         "no partner school, and no printed copy on record in this repository.\n"
         "The study plan is in docs/USER_TESTING_PROTOCOL.md. It is a plan.\n"

@@ -1,0 +1,397 @@
+{
+  "id": "polar_rose",
+  "kind": "polar",
+  "title_print": "ROSE",
+  "title_braille": "rose",
+  "formula": "r = cos(2 theta), four petals",
+  "summary": "The four-petal rose r = cos(2 theta) on the same kind of polar grid as the cardioid.",
+  "math_note": "r = cos(2 theta). A negative r is drawn in the opposite direction, which is the usual polar convention, so the petals lie on the four axis directions. The cord crosses the origin between petals. Rings at r = 0.5 and r = 1. Rays every 45 degrees. AP Calculus BC only, CED Effective Fall 2019, Unit 9, topic 9.7.",
+  "numeric_indicator": false,
+  "isotropic": true,
+  "cap_mm": 7.2,
+  "color_change_z_mm": 4.0,
+  "dropped_labels": [],
+  "placed_labels": [
+    "title",
+    "angle-0",
+    "angle-90",
+    "angle-180",
+    "angle-270"
+  ],
+  "warnings": [],
+  "bbox_mm": [
+    0.0,
+    0.0,
+    0.0,
+    125.2,
+    120.0,
+    7.1
+  ],
+  "volume_mm3": 58622.98,
+  "chain": true,
+  "textures": [
+    "axis",
+    "base",
+    "braille",
+    "cord",
+    "home",
+    "origin",
+    "scale",
+    "text",
+    "window"
+  ],
+  "braille_spec": {
+    "dot_diameter_mm": 1.55,
+    "dot_height_mm": 0.6,
+    "dot_spacing_mm": 2.4,
+    "cell_spacing_mm": 6.5,
+    "line_spacing_mm": 10.16
+  },
+  "ap_unit": "AP Calculus BC, CED Effective Fall 2019, Unit 9: Parametric Equations, Polar Coordinates, and Vector-Valued Functions, topic 9.7.",
+  "window": {
+    "xmin": -1.5,
+    "xmax": 1.5,
+    "ymin": -1.5,
+    "ymax": 1.5
+  },
+  "mm_per_x": 18.15,
+  "mm_per_y": 18.15,
+  "polar": "rose",
+  "r_max": 1.0,
+  "r_at": {
+    "0": 1.0,
+    "pi/2": -1.0,
+    "pi": 1.0
+  },
+  "dots": [
+    {
+      "x": 20.0,
+      "y": 10.575,
+      "cell": 0,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 20.0,
+      "y": 8.174999999999999,
+      "cell": 0,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 20.0,
+      "y": 5.7749999999999995,
+      "cell": 0,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 22.4,
+      "y": 8.174999999999999,
+      "cell": 0,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 26.5,
+      "y": 10.575,
+      "cell": 1,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 26.5,
+      "y": 5.7749999999999995,
+      "cell": 1,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 28.9,
+      "y": 8.174999999999999,
+      "cell": 1,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 33.0,
+      "y": 8.174999999999999,
+      "cell": 2,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 33.0,
+      "y": 5.7749999999999995,
+      "cell": 2,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 35.4,
+      "y": 10.575,
+      "cell": 2,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 39.5,
+      "y": 10.575,
+      "cell": 3,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 41.9,
+      "y": 8.174999999999999,
+      "cell": 3,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 99.257,
+      "y": 65.77499999999999,
+      "cell": 0,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 101.65700000000001,
+      "y": 68.175,
+      "cell": 0,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 101.65700000000001,
+      "y": 65.77499999999999,
+      "cell": 0,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 72.775,
+      "y": 89.00699999999999,
+      "cell": 0,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 75.17500000000001,
+      "y": 91.407,
+      "cell": 0,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 79.275,
+      "y": 89.00699999999999,
+      "cell": 1,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 81.67500000000001,
+      "y": 91.407,
+      "cell": 1,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 81.67500000000001,
+      "y": 89.00699999999999,
+      "cell": 1,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 28.293,
+      "y": 68.175,
+      "cell": 0,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 34.793,
+      "y": 68.175,
+      "cell": 1,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 34.793,
+      "y": 65.77499999999999,
+      "cell": 1,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 37.193,
+      "y": 65.77499999999999,
+      "cell": 1,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 41.293,
+      "y": 65.77499999999999,
+      "cell": 2,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 43.693,
+      "y": 68.175,
+      "cell": 2,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 43.693,
+      "y": 65.77499999999999,
+      "cell": 2,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 42.525,
+      "y": 44.943,
+      "cell": 0,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 42.525,
+      "y": 42.543,
+      "cell": 0,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 49.025,
+      "y": 44.943,
+      "cell": 1,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 49.025,
+      "y": 42.543,
+      "cell": 1,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 51.425,
+      "y": 44.943,
+      "cell": 1,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 51.425,
+      "y": 42.543,
+      "cell": 1,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 55.525,
+      "y": 42.543,
+      "cell": 2,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 57.925,
+      "y": 44.943,
+      "cell": 2,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 57.925,
+      "y": 42.543,
+      "cell": 2,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    }
+  ],
+  "stl": "models/stl/polar_rose.stl",
+  "script": "audio/scripts/polar_rose.txt",
+  "narration_wav": "audio/narration/polar_rose.wav",
+  "sonify_wav": "audio/sonify/polar_rose.wav",
+  "note": "models/notes/polar_rose.md"
+}

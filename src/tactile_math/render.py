@@ -28,6 +28,8 @@ COLORS = {
     "point": np.array([0.82, 0.08, 0.10]),
     "home": np.array([0.78, 0.08, 0.12]),
     "bar": np.array([0.08, 0.24, 0.70]),
+    "rect": np.array([0.55, 0.36, 0.12]),
+    "stipple": np.array([0.62, 0.28, 0.10]),
     "surface": np.array([0.10, 0.32, 0.62]),
     "post": np.array([0.16, 0.12, 0.10]),
     "pin": np.array([0.28, 0.16, 0.08]),

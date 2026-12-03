@@ -1,4 +1,5 @@
 import { cellsFor } from "./js/braille.js";
+import { nemethExpression } from "./js/nemeth.js";
 import { compile, linspace } from "./js/expr.js";
 import { tokenize } from "./js/text.js";
 import { chooseTicks, usesNumericIndicator } from "./js/ticks.js";
@@ -13,6 +14,7 @@ const canvas = document.querySelector("#preview");
 const ctx = canvas.getContext("2d");
 const downloadBtn = document.querySelector("#download");
 const listenLink = document.querySelector("#listen-link");
+const mathCells = document.querySelector("#mathcells");
 const libraryStatus = document.querySelector("#library");
 
 const worker = new Worker(new URL("./js/plate-worker.js", import.meta.url), { type: "module" });
@@ -48,6 +50,7 @@ field("#xmax", "xmax");
 field("#ymin", "ymin");
 field("#ymax", "ymax");
 if (params.has("texture")) document.querySelector("#texture").value = params.get("texture");
+if (params.get("code") === "nemeth") document.querySelector("#code").value = "nemeth";
 if (params.get("stretch") === "1") document.querySelector("#isotropic").checked = false;
 
 function numberValue(id) {
@@ -66,6 +69,7 @@ function readRequest() {
   const ymax = numberValue("#ymax");
   const texture = document.querySelector("#texture").value;
   const isotropic = document.querySelector("#isotropic").checked;
+  const brailleCode = document.querySelector("#code").value;
   if (!(xmin < xmax) || !(ymin < ymax)) throw new Error("The minimum must be less than the maximum.");
   compile(expr);
   if (!title.trim()) throw new Error("The large-print title is empty.");
@@ -83,6 +87,7 @@ function readRequest() {
     xmin, xmax, ymin, ymax,
     isotropic,
     numeric_indicator: usesNumericIndicator(xmin, xmax, ymin, ymax),
+    braille_code: brailleCode,
     origin: true,
     xticks, yticks,
     key: [],
@@ -97,12 +102,34 @@ function slug(text) {
 }
 
 function describe(request) {
-  const sign = request.numeric_indicator
+  const sign = request.braille_code === "nemeth"
+    ? "Tick numbers use experimental Nemeth: a numeric indicator, and a minus sign before that indicator. This is not a certified transcription."
+    : request.numeric_indicator
     ? "The braille numbers include the number sign, because the window stays in one quadrant."
     : "The braille numbers omit the number sign, because the window uses more than one quadrant.";
   const xt = request.xticks.filter((v) => v !== 0).join(", ") || "none";
   const yt = request.yticks.filter((v) => v !== 0).join(", ") || "none";
   return `Whole-number x ticks that will be labeled, besides the origin: ${xt}. Y ticks: ${yt}. A tick at 0 is the origin dome, not a number. ${sign}`;
+}
+
+function showMathLabel() {
+  const text = document.querySelector("#mathlabel").value.trim();
+  const code = document.querySelector("#code").value;
+  if (!text) {
+    mathCells.textContent = "";
+    return;
+  }
+  if (code !== "nemeth") {
+    mathCells.textContent = "UEB on this page encodes words and whole-number ticks. It does not encode y = x^2. Switch the braille code to Nemeth to see that experimental cell sequence. The sequence is a readout, not braille on the downloaded plate.";
+    return;
+  }
+  try {
+    const cells = nemethExpression(specFile.letters, specFile.nemeth, text);
+    const dots = cells.map((cell) => (cell.length ? cell.join("") : "space")).join(" ");
+    mathCells.textContent = `Experimental Nemeth cells for ${text}: ${dots}. A certified transcriber has not reviewed this. The downloaded plate uses Nemeth for its tick numbers only.`;
+  } catch (error) {
+    mathCells.textContent = `That math label is outside the experimental Nemeth subset. ${error.message}`;
+  }
 }
 
 function listenHref(request) {
@@ -204,6 +231,7 @@ form.addEventListener("submit", (event) => {
     const request = readRequest();
     draw(request);
     summary.textContent = describe(request);
+    showMathLabel();
     listenLink.href = listenHref(request);
     message.textContent = "The drawing is updated. Download builds the watertight STL. That can take a few seconds.";
     downloadBtn.disabled = false;

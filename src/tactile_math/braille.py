@@ -1,10 +1,13 @@
-"""Grade 1 Unified English Braille, uncontracted.
+"""Grade 1 Unified English Braille, uncontracted, plus an experimental Nemeth path.
 
 The dot patterns for the letters, the capital sign, the numeric indicator,
 and the hyphen are the standard UEB patterns (ICEB, The Rules of Unified
 English Braille). This is not a certified transcription. See docs/DESIGN.md
 for the choices that still need a transcriber: no grade-1 passage indicator,
 lowercase titles, and the graph-axis numeric rules from BANA 2022.
+
+``code="nemeth"`` is opt-in. The default remains UEB. Nemeth rules and the
+examples the tests copy are in ``nemeth.py``.
 """
 
 from __future__ import annotations
@@ -59,8 +62,26 @@ def digit_cell(d: str) -> tuple[int, ...]:
     return LETTERS[_DIGIT[int(d)]]
 
 
-def cells_for(text: str, mode: str, numeric_indicator: bool = False) -> list[tuple[int, ...]]:
-    """Return one tuple of dot numbers per cell. An empty tuple is a space."""
+def cells_for(
+    text: str,
+    mode: str,
+    numeric_indicator: bool = False,
+    code: str = "ueb",
+) -> list[tuple[int, ...]]:
+    """Return one tuple of dot numbers per cell. An empty tuple is a space.
+
+    ``code`` is ``ueb`` (the default, Grade 1) or ``nemeth``. Nemeth is
+    experimental. On a Nemeth number, the UEB ``numeric_indicator`` flag is
+    not used: Rule 3 of the Nemeth Code decides.
+    """
+    if code not in ("ueb", "nemeth"):
+        raise ValueError(f"braille code must be ueb or nemeth, got {code!r}")
+    if code == "nemeth" and mode in ("number", "expression"):
+        from .nemeth import nemeth_expression
+
+        return nemeth_expression(text)
+    if code == "nemeth" and mode not in ("word", "letter"):
+        raise ValueError(f"Nemeth mode {mode!r} is not implemented")
     if mode == "word":
         out: list[tuple[int, ...]] = []
         for ch in text:

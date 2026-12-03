@@ -5,6 +5,7 @@
 
 import { readFile, writeFile } from "node:fs/promises";
 import { SIGNS } from "./js/braille.js";
+import { nemethExpression } from "./js/nemeth.js";
 import { loadManifold } from "./js/engine.js";
 import { buildGraph } from "./js/plate.js";
 import { chooseTicks } from "./js/ticks.js";
@@ -13,6 +14,14 @@ const [mode, ...rest] = process.argv.slice(2);
 
 if (mode === "signs") {
   process.stdout.write(JSON.stringify(SIGNS));
+  process.exit(0);
+}
+
+if (mode === "nemeth") {
+  const specFile = JSON.parse(await readFile(new URL("./spec.json", import.meta.url), "utf8"));
+  const cases = JSON.parse(rest[0]);
+  const out = cases.map((text) => nemethExpression(specFile.letters, specFile.nemeth, text));
+  process.stdout.write(JSON.stringify(out));
   process.exit(0);
 }
 
@@ -43,5 +52,5 @@ if (mode === "plate") {
   process.exit(0);
 }
 
-process.stderr.write("usage: parity.mjs ticks|signs|plate ...\n");
+process.stderr.write("usage: parity.mjs ticks|signs|nemeth|plate ...\n");
 process.exit(2);

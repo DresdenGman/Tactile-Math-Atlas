@@ -1,0 +1,389 @@
+{
+  "id": "polar_cardioid",
+  "kind": "polar",
+  "title_print": "CARDIOID",
+  "title_braille": "cardioid",
+  "formula": "r = 1 + cos theta",
+  "summary": "The cardioid r = 1 + cos theta on a polar grid. Theta 0 is to the right. Angles increase counterclockwise.",
+  "math_note": "Concentric circles are at r = 0.5, 1, 1.5, and 2, drawn with the low axis texture. Rays are every 45 degrees. The longer cross-tick is at 0, 90, 180, and 270 degrees. The cord is r = 1 + cos theta: r = 2 at theta 0, r = 1 at theta 90 degrees, and r = 0 at theta 180 degrees, the cusp on the origin. A full Cartesian grid is still not used on the other plates. A polar curve needs the rings and the rays or the angle cannot be felt. AP Calculus BC only, CED Effective Fall 2019, Unit 9: Parametric Equations, Polar Coordinates, and Vector-Valued Functions, topic 9.7 Defining Polar Coordinates and Differentiating in Polar Form.",
+  "numeric_indicator": false,
+  "isotropic": true,
+  "cap_mm": 7.2,
+  "color_change_z_mm": 4.0,
+  "dropped_labels": [
+    "angle-270"
+  ],
+  "placed_labels": [
+    "title",
+    "angle-0",
+    "angle-90",
+    "angle-180"
+  ],
+  "warnings": [],
+  "bbox_mm": [
+    0.0,
+    0.0,
+    0.0,
+    125.2,
+    120.0,
+    7.1
+  ],
+  "volume_mm3": 58716.57,
+  "chain": true,
+  "textures": [
+    "axis",
+    "base",
+    "braille",
+    "cord",
+    "home",
+    "origin",
+    "scale",
+    "text",
+    "window"
+  ],
+  "braille_spec": {
+    "dot_diameter_mm": 1.55,
+    "dot_height_mm": 0.6,
+    "dot_spacing_mm": 2.4,
+    "cell_spacing_mm": 6.5,
+    "line_spacing_mm": 10.16
+  },
+  "ap_unit": "AP Calculus BC, CED Effective Fall 2019, Unit 9: Parametric Equations, Polar Coordinates, and Vector-Valued Functions, topic 9.7.",
+  "window": {
+    "xmin": -2.7,
+    "xmax": 2.7,
+    "ymin": -2.7,
+    "ymax": 2.7
+  },
+  "mm_per_x": 10.083,
+  "mm_per_y": 10.083,
+  "polar": "cardioid",
+  "r_max": 2.0,
+  "r_at": {
+    "0": 2.0,
+    "pi/2": 1.0,
+    "pi": 0.0
+  },
+  "dots": [
+    {
+      "x": 20.0,
+      "y": 10.575,
+      "cell": 0,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 22.4,
+      "y": 10.575,
+      "cell": 0,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 26.5,
+      "y": 10.575,
+      "cell": 1,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 33.0,
+      "y": 10.575,
+      "cell": 2,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 33.0,
+      "y": 8.174999999999999,
+      "cell": 2,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 33.0,
+      "y": 5.7749999999999995,
+      "cell": 2,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 35.4,
+      "y": 8.174999999999999,
+      "cell": 2,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 39.5,
+      "y": 10.575,
+      "cell": 3,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 41.9,
+      "y": 10.575,
+      "cell": 3,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 41.9,
+      "y": 8.174999999999999,
+      "cell": 3,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 46.0,
+      "y": 8.174999999999999,
+      "cell": 4,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 48.4,
+      "y": 10.575,
+      "cell": 4,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 52.5,
+      "y": 10.575,
+      "cell": 5,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 52.5,
+      "y": 5.7749999999999995,
+      "cell": 5,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 54.9,
+      "y": 8.174999999999999,
+      "cell": 5,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 59.0,
+      "y": 8.174999999999999,
+      "cell": 6,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 61.4,
+      "y": 10.575,
+      "cell": 6,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 65.5,
+      "y": 10.575,
+      "cell": 7,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 67.9,
+      "y": 10.575,
+      "cell": 7,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 67.9,
+      "y": 8.174999999999999,
+      "cell": 7,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 99.01500000000001,
+      "y": 65.77499999999999,
+      "cell": 0,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 101.41500000000002,
+      "y": 68.175,
+      "cell": 0,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 101.41500000000002,
+      "y": 65.77499999999999,
+      "cell": 0,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 48.775,
+      "y": 88.765,
+      "cell": 0,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 51.175,
+      "y": 91.165,
+      "cell": 0,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 55.275,
+      "y": 88.765,
+      "cell": 1,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 57.675,
+      "y": 91.165,
+      "cell": 1,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 57.675,
+      "y": 88.765,
+      "cell": 1,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 28.53499999999999,
+      "y": 68.175,
+      "cell": 0,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 35.03499999999999,
+      "y": 68.175,
+      "cell": 1,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 35.03499999999999,
+      "y": 65.77499999999999,
+      "cell": 1,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 37.43499999999999,
+      "y": 65.77499999999999,
+      "cell": 1,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 41.53499999999999,
+      "y": 65.77499999999999,
+      "cell": 2,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 43.93499999999999,
+      "y": 68.175,
+      "cell": 2,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 43.93499999999999,
+      "y": 65.77499999999999,
+      "cell": 2,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    }
+  ],
+  "stl": "models/stl/polar_cardioid.stl",
+  "script": "audio/scripts/polar_cardioid.txt",
+  "narration_wav": "audio/narration/polar_cardioid.wav",
+  "sonify_wav": "audio/sonify/polar_cardioid.wav",
+  "note": "models/notes/polar_cardioid.md"
+}

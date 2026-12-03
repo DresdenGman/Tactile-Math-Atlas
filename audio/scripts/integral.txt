@@ -1,0 +1,10 @@
+This is the integral plate. Large print: INTEGRAL. Braille: integral.
+The smooth cord is y equals x squared, the same parabola shape as the quadratic plate, on a taller window.
+Under the cord, between x equals 0 and x equals 4, a field of raised dots fills the area down to the horizontal axis. The key names the cord curve and the dots area.
+Two cones sit on the axis at the ends of that interval.
+The exact area is 64 thirds, about 21.3. A finger cannot add the dots up to that number. The dots show where the area is.
+The vertical scale is fit to the window, so the cord is steeper than it would be if the scales matched.
+The tone file plays the cord from left to right, then the running total of the area, which climbs from 0 to 64 thirds.
+This is the area picture from AP Calculus Unit 6, Integration and Accumulation of Change. Unit 8 uses that area again.
+
+This plate is a prototype. It has not been tested with students.

@@ -188,8 +188,31 @@ class Plate:
         self.plan.append(("rect", box_, "text"))
         return box_
 
+    def _code(self) -> str:
+        return self.spec.get("braille_code", "ueb")
+
+    def place_nemeth_label(self):
+        """Place ``nemeth_label`` only when this build opted into Nemeth.
+
+        The committed plates stay UEB, so this runs only for an explicit
+        ``--braille-code nemeth`` build. The cells are the experimental
+        encoder. If the label does not fit, it is recorded as dropped.
+        """
+        label = self.spec.get("nemeth_label")
+        if self._code() != "nemeth" or not label:
+            return
+        x0, y0, x1, y1 = self.data
+        self.try_braille(
+            label,
+            "expression",
+            False,
+            ((x0 + x1) / 2, min(y1 - 1.0, 90.0)),
+            [(0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (-1, 1)],
+            "nemeth-label",
+        )
+
     def _braille(self, text, mode, numeric, x, dot1_y, name, force=False):
-        cells = cells_for(text, mode, numeric)
+        cells = cells_for(text, mode, numeric, code=self._code())
         dots = layout_cells(cells, x, dot1_y)
         bounds = ink_bounds(dots)
         if bounds is None:
@@ -240,7 +263,7 @@ class Plate:
         return True
 
     def try_braille(self, text, mode, numeric, anchor, prefs, name) -> bool:
-        cells = cells_for(text, mode, numeric)
+        cells = cells_for(text, mode, numeric, code=self._code())
         if not cells:
             return False
         width = cell_width(len(cells))
@@ -269,7 +292,7 @@ class Plate:
             sample = np.array([[cx - 8.0, 88.5], [cx + 8.0, 88.5]])
             self.draw_texture(sample, entry["texture"], register=True)
             word = entry["braille"]
-            cells = cells_for(word, "word", False)
+            cells = cells_for(word, "word", False, code=self._code())
             width = cell_width(len(cells))
             self._braille(word, "word", False, cx - width / 2, 80.6, name=f"key-{word}", force=False)
 
@@ -315,6 +338,22 @@ class Plate:
         elif texture == "axis":
             self.add(ribbon(pts, SPEC["axis_width"], SPEC["axis_height"], z_embed), "axis")
             pad = SPEC["axis_width"] / 2 + 2.2
+        elif texture == "point":
+            mid = pts[len(pts) // 2]
+            self.add(cone(float(mid[0]), float(mid[1]), self.h - 0.15, 2.1, 4.0), "point")
+            self.plan.append(("dot", float(mid[0]), float(mid[1]), 2.1))
+            pad = 4.4
+        elif texture == "stipple":
+            parts = []
+            radius = 0.95
+            z = self.h + 0.15
+            for p, _direction in walk(pts, 4.2, 2.1):
+                parts.append(m3d.Manifold.sphere(radius, 12).translate((float(p[0]), float(p[1]), z)))
+                self.plan.append(("dot", float(p[0]), float(p[1]), radius))
+            if not parts:
+                return
+            self.add(unite(parts), "stipple")
+            pad = radius + 2.2
         else:
             raise ValueError(texture)
         if register:
@@ -407,7 +446,7 @@ class Plate:
         )
 
     def finish(self) -> Model:
-        order = ["base", "home", "window", "scale", "text", "braille", "axis", "arrow", "hatch", "beads", "cord", "bar", "origin", "point", "surface", "post", "pin"]
+        order = ["base", "home", "window", "scale", "text", "braille", "axis", "arrow", "stipple", "rect", "hatch", "beads", "bar", "cord", "origin", "point", "surface", "post", "pin"]
         parts = []
         for role in order:
             if self.buckets.get(role):
@@ -445,6 +484,10 @@ class Plate:
                 "line_spacing_mm": SPEC["line_spacing"],
             },
         }
+        if self._code() != "ueb":
+            meta["braille_code"] = self._code()
+        if self.spec.get("ap_unit"):
+            meta["ap_unit"] = self.spec["ap_unit"]
         if "xmin" in self.spec:
             meta["window"] = {
                 "xmin": self.spec["xmin"],
@@ -529,6 +572,7 @@ def build_graph(spec: dict) -> Model:
     for pt in spec.get("points") or []:
         plate.add_point(mapper, pt["x"], pt["y"], pt.get("name", "mark"))
     plate.add_ticks(mapper, x_at, y_at)
+    plate.place_nemeth_label()
     model = plate.finish()
     model.meta["mm_per_x"] = round(mapper.sx, 3)
     model.meta["mm_per_y"] = round(mapper.sy, 3)
@@ -592,7 +636,7 @@ def build_bars(spec: dict) -> Model:
     for k in (0, n // 2, n):
         cx = x0 + (k + 0.5) * slot
         text = str(k)
-        cells = cells_for(text, "number", True)
+        cells = cells_for(text, "number", True, code=plate._code())
         width = cell_width(len(cells))
         plate._braille(text, "number", True, cx - width / 2, y0 + 7.2, name=f"bin-{k}", force=False)
     plate.tracks.append(
@@ -699,6 +743,7 @@ def build_zeta_line(spec: dict) -> Model:
         plate.block([[px, py]], 4.5)
         plate.plan.append(("dot", px, py, 2.15))
     plate.tracks.append({"name": "zeta", "x": ts, "y": vals, "texture": "cord", "discrete": False})
+    plate.place_nemeth_label()
     model = plate.finish()
     model.meta["zeros_t"] = [round(t, 3) for t, _ in zeros]
     model.meta["mm_per_x"] = round(mapper.sx, 3)
@@ -865,4 +910,8 @@ def build(spec: dict) -> Model:
         return build_frame(spec)
     if kind == "tile":
         return build_tile(spec)
+    if kind in ("area", "riemann", "polar", "parametric", "scatter", "histogram"):
+        from .ap_plates import build_ap
+
+        return build_ap(spec)
     raise ValueError(kind)

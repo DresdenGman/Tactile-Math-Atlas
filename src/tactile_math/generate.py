@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .assemble import build
 from .braille import LETTERS
+from .nemeth import signs_for_spec
 from .catalog import MODELS, by_id
 from .geom import write_stl
 from .narration import SCRIPTS
@@ -83,6 +84,9 @@ def write_site_data(root: Path, metas: list[dict]) -> None:
     site.mkdir(parents=True, exist_ok=True)
     payload = public_spec()
     payload["letters"] = {ch: list(dots) for ch, dots in LETTERS.items()}
+    # Default for the browser generator. A Nemeth choice is opt-in and experimental.
+    payload["braille_code"] = "ueb"
+    payload["nemeth"] = signs_for_spec()
     (site / "spec.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
     public = []
     for meta in metas:
@@ -112,9 +116,12 @@ def write_site_data(root: Path, metas: list[dict]) -> None:
     (root / "config" / "models.json").write_text(json.dumps(dump, indent=2), encoding="utf-8")
 
 
-def generate(only: list[str] | None = None, root: Path | None = None) -> list[dict]:
+def generate(only: list[str] | None = None, root: Path | None = None, braille_code: str = "ueb") -> list[dict]:
     root = root or ROOT
+    if braille_code not in ("ueb", "nemeth"):
+        raise ValueError(f"braille code must be ueb or nemeth, got {braille_code!r}")
     specs = [by_id(i) for i in only] if only else list(MODELS)
+    specs = [{**spec, "braille_code": braille_code} for spec in specs]
     metas = [export_model(spec, root) for spec in specs]
     if not only:
         write_site_data(root, metas)

@@ -1,6 +1,9 @@
-// Grade 1 Unified English Braille, uncontracted. Dot numbers match
-// tactile_math.braille. This is not a certified transcription.
-// Letters are read from site/spec.json, which is written from the Python table.
+// Grade 1 Unified English Braille, uncontracted, plus an experimental Nemeth
+// path. Dot numbers match tactile_math.braille. This is not a certified
+// transcription. Letters and the Nemeth sign table are read from
+// site/spec.json. The default code is UEB.
+
+import { nemethExpression } from "./nemeth.js";
 
 export const SIGNS = {
   capital: [6],
@@ -16,7 +19,12 @@ export function digitCell(letters, d) {
   return letters[DIGIT[Number(d)]];
 }
 
-export function cellsFor(letters, text, mode, numericIndicator = false) {
+export function cellsFor(letters, text, mode, numericIndicator = false, code = "ueb", nemeth = null) {
+  if (code !== "ueb" && code !== "nemeth") throw new Error(`braille code must be ueb or nemeth, got ${code}`);
+  if (code === "nemeth" && (mode === "number" || mode === "expression")) {
+    if (!nemeth) throw new Error("spec.json is missing the nemeth table");
+    return nemethExpression(letters, nemeth, text);
+  }
   if (mode === "word") {
     const out = [];
     for (const ch of text) {
