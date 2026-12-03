@@ -440,6 +440,26 @@
           "note": ""
         },
         {
+          "name": "y:-2",
+          "status": "dropped",
+          "text": "-2",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              3,
+              6
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "dots": "3-6 / 1-2",
+          "braille": "⠤⠃",
+          "note": ""
+        },
+        {
           "name": "y:-1",
           "status": "dropped",
           "text": "-1",
@@ -474,28 +494,8 @@
           "note": ""
         },
         {
-          "name": "y:-2",
-          "status": "not_attempted",
-          "text": "-2",
-          "mode": "number",
-          "numeric_indicator": false,
-          "cells": [
-            [
-              3,
-              6
-            ],
-            [
-              1,
-              2
-            ]
-          ],
-          "dots": "3-6 / 1-2",
-          "braille": "⠤⠃",
-          "note": "Present in config. The generator did not pass it to the braille placer, and it is not in placed_labels or dropped_labels."
-        },
-        {
           "name": "y:2",
-          "status": "not_attempted",
+          "status": "dropped",
           "text": "2",
           "mode": "number",
           "numeric_indicator": false,
@@ -507,7 +507,7 @@
           ],
           "dots": "1-2",
           "braille": "⠃",
-          "note": "Present in config. The generator did not pass it to the braille placer, and it is not in placed_labels or dropped_labels."
+          "note": ""
         }
       ]
     },
@@ -719,7 +719,7 @@
         },
         {
           "name": "y:4",
-          "status": "not_attempted",
+          "status": "dropped",
           "text": "4",
           "mode": "number",
           "numeric_indicator": false,
@@ -732,7 +732,7 @@
           ],
           "dots": "1-4-5",
           "braille": "⠙",
-          "note": "Present in config. The generator did not pass it to the braille placer, and it is not in placed_labels or dropped_labels."
+          "note": ""
         }
       ]
     },
@@ -1117,6 +1117,54 @@
           "note": ""
         },
         {
+          "name": "x:-pi",
+          "status": "placed",
+          "text": "-pi",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              3,
+              6
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "dots": "3-6 / 1-2-3-4 / 2-4",
+          "braille": "⠤⠏⠊",
+          "note": ""
+        },
+        {
+          "name": "x:pi",
+          "status": "dropped",
+          "text": "pi",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "dots": "1-2-3-4 / 2-4",
+          "braille": "⠏⠊",
+          "note": ""
+        },
+        {
           "name": "y:-1",
           "status": "placed",
           "text": "-1",
@@ -1149,54 +1197,6 @@
           "dots": "1",
           "braille": "⠁",
           "note": ""
-        },
-        {
-          "name": "x:-pi",
-          "status": "not_attempted",
-          "text": "-pi",
-          "mode": "word",
-          "numeric_indicator": false,
-          "cells": [
-            [
-              3,
-              6
-            ],
-            [
-              1,
-              2,
-              3,
-              4
-            ],
-            [
-              2,
-              4
-            ]
-          ],
-          "dots": "3-6 / 1-2-3-4 / 2-4",
-          "braille": "⠤⠏⠊",
-          "note": "Present in config. The generator did not pass it to the braille placer, and it is not in placed_labels or dropped_labels."
-        },
-        {
-          "name": "x:pi",
-          "status": "not_attempted",
-          "text": "pi",
-          "mode": "word",
-          "numeric_indicator": false,
-          "cells": [
-            [
-              1,
-              2,
-              3,
-              4
-            ],
-            [
-              2,
-              4
-            ]
-          ],
-          "dots": "1-2-3-4 / 2-4",
-          "braille": "⠏⠊",
-          "note": "Present in config. The generator did not pass it to the braille placer, and it is not in placed_labels or dropped_labels."
         }
       ]
     },
@@ -2348,6 +2348,32 @@
           "note": ""
         },
         {
+          "name": "x:10",
+          "status": "dropped",
+          "text": "10",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "dots": "3-4-5-6 / 1 / 2-4-5",
+          "braille": "⠼⠁⠚",
+          "note": ""
+        },
+        {
           "name": "x:20",
           "status": "dropped",
           "text": "20",
@@ -2402,34 +2428,8 @@
           "note": ""
         },
         {
-          "name": "x:10",
-          "status": "not_attempted",
-          "text": "10",
-          "mode": "number",
-          "numeric_indicator": true,
-          "cells": [
-            [
-              3,
-              4,
-              5,
-              6
-            ],
-            [
-              1
-            ],
-            [
-              2,
-              4,
-              5
-            ]
-          ],
-          "dots": "3-4-5-6 / 1 / 2-4-5",
-          "braille": "⠼⠁⠚",
-          "note": "Present in config. The generator did not pass it to the braille placer, and it is not in placed_labels or dropped_labels."
-        },
-        {
           "name": "x:40",
-          "status": "not_attempted",
+          "status": "dropped",
           "text": "40",
           "mode": "number",
           "numeric_indicator": true,
@@ -2453,7 +2453,7 @@
           ],
           "dots": "3-4-5-6 / 1-4-5 / 2-4-5",
           "braille": "⠼⠙⠚",
-          "note": "Present in config. The generator did not pass it to the braille placer, and it is not in placed_labels or dropped_labels."
+          "note": ""
         }
       ]
     },

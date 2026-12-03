@@ -192,6 +192,12 @@ def test_sampling_bars_share_one_scale_and_change_shape():
         assert lengths == sorted(lengths)
     assert scales[0] == scales[1] == scales[2] == scales[3]
     assert counts[3] >= 5
+    for model_id in ("clt_pop", "clt_n1"):
+        hist = build(by_id(model_id)).meta["histogram"]
+        assert min(hist["bar_widths_mm"]) >= 6
+    for model_id in ("clt_n5", "clt_n30"):
+        hist = build(by_id(model_id)).meta["histogram"]
+        assert len(hist["bar_widths_mm"]) == len(hist["probabilities"])
     card = build(by_id("polar_cardioid"))
     assert "angle-270" in card.meta["placed_labels"]
     assert "grid" in card.meta["textures"]

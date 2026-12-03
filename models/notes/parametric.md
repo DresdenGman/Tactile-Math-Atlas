@@ -27,7 +27,7 @@ axis-y, x:-1, x:1, y:-1
 
 ## Scale
 
-- About 19.05 mm per x unit and 19.05 mm per y unit.
+- About 22.57 mm per x unit and 22.57 mm per y unit.
 - The two scales match, so a slope of 1 feels like 45 degrees.
 
 ## Course

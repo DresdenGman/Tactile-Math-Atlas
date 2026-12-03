@@ -408,22 +408,38 @@ class Plate:
         if axis == "x":
             px, py = mapper.xy(value, 0 if mapper.ymin <= 0 <= mapper.ymax else mapper.ymin)
             py = x_at
-            if not (self.data[0] + 1 < px < self.data[2] - 1):
-                return
+            lo, hi, at = self.data[0], self.data[2], px
             a = (px, py - SPEC["tick_each_side"])
             b = (px, py + SPEC["tick_each_side"])
             prefs = [(0, -1), (0, 1)]
         else:
             px, py = mapper.xy(0 if mapper.xmin <= 0 <= mapper.xmax else mapper.xmin, value)
             px = y_at
-            if not (self.data[1] + 1 < py < self.data[3] - 1):
-                return
+            lo, hi, at = self.data[1], self.data[3], py
             a = (px - SPEC["tick_each_side"], py)
             b = (px + SPEC["tick_each_side"], py)
             prefs = [(-1, 0), (1, 0)]
-        self.draw_texture([a, b], "axis", register=True)
+        if not (lo - 1 <= at <= hi + 1):
+            return
+        name = f"{axis}:{text}"
+        if not (lo + 1 < at < hi - 1):
+            # The value is on the edge of the window, where the axis and the
+            # cord end and an arrowhead may sit. No tick bar goes there. A
+            # tick written out as an end label (trig's -pi and pi) is tried
+            # at that end, stepping inward if needed. A plain number there
+            # would float beside the arrowhead, so it is listed as dropped
+            # instead of being skipped without a word.
+            if not isinstance(tick, dict):
+                prefs = []
+            inward = 1 if at < (lo + hi) / 2 else -1
+            if prefs and axis == "x":
+                prefs = prefs + [(inward, -1), (inward, 1)]
+            elif prefs:
+                prefs = prefs + [(-1, inward), (1, inward)]
+        else:
+            self.draw_texture([a, b], "axis", register=True)
         use_numeric = numeric and mode == "number"
-        self.try_braille(text, mode, use_numeric, (px, py), prefs, f"{axis}:{text}")
+        self.try_braille(text, mode, use_numeric, (px, py), prefs, name)
 
     def add_origin(self, mapper: Mapper):
         if not mapper.inside(0, 0):

@@ -23,7 +23,7 @@ title, axis-x, axis-y, x:-2, x:2, y:2
 
 ## Labels that did not fit
 
-x:-1, x:1, y:1
+x:-1, x:1, y:1, y:4
 
 ## Scale
 

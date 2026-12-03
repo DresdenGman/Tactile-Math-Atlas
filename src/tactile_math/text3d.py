@@ -14,7 +14,27 @@ import manifold3d as m3d
 
 from .geom import extrude
 
-FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+SYSTEM_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+
+def _font_path() -> str:
+    """DejaVu Sans Bold: $TACTILE_MATH_FONT, else the Debian package path CI
+    uses, else the copy Matplotlib ships (for macOS and Windows checkouts)."""
+    import os
+
+    override = os.environ.get("TACTILE_MATH_FONT")
+    if override:
+        return override
+    if os.path.exists(SYSTEM_FONT):
+        return SYSTEM_FONT
+    import matplotlib
+
+    return os.path.join(
+        os.path.dirname(matplotlib.__file__), "mpl-data", "fonts", "ttf", "DejaVuSans-Bold.ttf"
+    )
+
+
+FONT = _font_path()
 
 
 @lru_cache(maxsize=64)

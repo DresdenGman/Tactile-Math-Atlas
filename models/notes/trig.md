@@ -19,11 +19,11 @@ Isotropic scale, so the period is several times longer than the amplitude, which
 
 ## Labels that were placed
 
-title, key-sine, key-cosine, axis-y, y:-1, y:1
+title, key-sine, key-cosine, axis-y, x:-pi, y:-1, y:1
 
 ## Labels that did not fit
 
-axis-x
+axis-x, x:pi
 
 ## Scale
 

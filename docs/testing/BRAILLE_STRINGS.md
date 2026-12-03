@@ -55,12 +55,10 @@ Large print: LINEAR. Title braille source: linear. Kind: graph. Config `numeric_
 | x:-1 | placed | -1 | number | no | 3-6 / 1 | ⠤⠁ |
 | x:1 | placed | 1 | number | no | 1 | ⠁ |
 | x:2 | placed | 2 | number | no | 1-2 | ⠃ |
+| y:-2 | dropped | -2 | number | no | 3-6 / 1-2 | ⠤⠃ |
 | y:-1 | dropped | -1 | number | no | 3-6 / 1 | ⠤⠁ |
 | y:1 | dropped | 1 | number | no | 1 | ⠁ |
-| y:-2 | not_attempted | -2 | number | no | 3-6 / 1-2 | ⠤⠃ |
-| y:2 | not_attempted | 2 | number | no | 1-2 | ⠃ |
-
-Present in config. The generator did not pass it to the braille placer, and it is not in placed_labels or dropped_labels.
+| y:2 | dropped | 2 | number | no | 1-2 | ⠃ |
 
 ### quadratic
 
@@ -77,9 +75,7 @@ Large print: QUADRATIC. Title braille source: quadratic. Kind: graph. Config `nu
 | x:2 | placed | 2 | number | no | 1-2 | ⠃ |
 | y:1 | dropped | 1 | number | no | 1 | ⠁ |
 | y:2 | placed | 2 | number | no | 1-2 | ⠃ |
-| y:4 | not_attempted | 4 | number | no | 1-4-5 | ⠙ |
-
-Present in config. The generator did not pass it to the braille placer, and it is not in placed_labels or dropped_labels.
+| y:4 | dropped | 4 | number | no | 1-4-5 | ⠙ |
 
 ### cubic
 
@@ -114,12 +110,10 @@ Large print: SINE COSINE. Title braille source: sine cosine. Kind: graph. Config
 | key-cosine | placed | cosine | word | no | 1-4 / 1-3-5 / 2-3-4 / 2-4 / 1-3-4-5 / 1-5 | ⠉⠕⠎⠊⠝⠑ |
 | axis-x | dropped | x | letter | no | 6 / 1-3-4-6 | ⠠⠭ |
 | axis-y | placed | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
+| x:-pi | placed | -pi | word | no | 3-6 / 1-2-3-4 / 2-4 | ⠤⠏⠊ |
+| x:pi | dropped | pi | word | no | 1-2-3-4 / 2-4 | ⠏⠊ |
 | y:-1 | placed | -1 | number | no | 3-6 / 1 | ⠤⠁ |
 | y:1 | placed | 1 | number | no | 1 | ⠁ |
-| x:-pi | not_attempted | -pi | word | no | 3-6 / 1-2-3-4 / 2-4 | ⠤⠏⠊ |
-| x:pi | not_attempted | pi | word | no | 1-2-3-4 / 2-4 | ⠏⠊ |
-
-Present in config. The generator did not pass it to the braille placer, and it is not in placed_labels or dropped_labels.
 
 ### exp_log
 
@@ -214,12 +208,10 @@ Large print: ZETA LINE. Title braille source: zeta line. Kind: zeta_line. Config
 | title | placed | zeta line | word | no | 1-3-5-6 / 1-5 / 2-3-4-5 / 1 / (space) / 1-2-3 / 2-4 / 1-3-4-5 / 1-5 | ⠵⠑⠞⠁⠀⠇⠊⠝⠑ |
 | axis-x | dropped | x | letter | no | 6 / 1-3-4-6 | ⠠⠭ |
 | axis-y | placed | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
+| x:10 | dropped | 10 | number | yes | 3-4-5-6 / 1 / 2-4-5 | ⠼⠁⠚ |
 | x:20 | dropped | 20 | number | yes | 3-4-5-6 / 1-2 / 2-4-5 | ⠼⠃⠚ |
 | x:30 | dropped | 30 | number | yes | 3-4-5-6 / 1-4 / 2-4-5 | ⠼⠉⠚ |
-| x:10 | not_attempted | 10 | number | yes | 3-4-5-6 / 1 / 2-4-5 | ⠼⠁⠚ |
-| x:40 | not_attempted | 40 | number | yes | 3-4-5-6 / 1-4-5 / 2-4-5 | ⠼⠙⠚ |
-
-Present in config. The generator did not pass it to the braille placer, and it is not in placed_labels or dropped_labels.
+| x:40 | dropped | 40 | number | yes | 3-4-5-6 / 1-4-5 / 2-4-5 | ⠼⠙⠚ |
 
 ### zeta_surface
 

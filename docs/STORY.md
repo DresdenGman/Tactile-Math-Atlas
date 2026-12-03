@@ -20,7 +20,7 @@ TODO(Dresden): why math, in your own words.
 
 ## What is in the repository
 
-A Python generator. Nineteen meshes. Scripts. Synthetic speech from eSpeak NG. Fixed tone files. Renders. A browser page that can download a simplified plate. A written study plan with empty spreadsheets.
+A Python generator. Thirty-one meshes. Scripts. Synthetic speech from eSpeak NG. Fixed tone files. Renders. A browser page that can download a simplified plate. A written study plan with empty spreadsheets.
 
 No print is recorded here. No dovetail has been snapped together. No braille reader has signed the labels. No timing number exists.
 

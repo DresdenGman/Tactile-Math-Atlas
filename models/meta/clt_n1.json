@@ -31,7 +31,7 @@
     120.0,
     5.65
   ],
-  "volume_mm3": 58070.12,
+  "volume_mm3": 58363.16,
   "chain": true,
   "textures": [
     "axis",
@@ -102,8 +102,16 @@
     "mm_per_probability": 77.9,
     "scale_probability": 0.5,
     "baseline_y_mm": 55.05,
-    "bar_width_mm": 2.05,
-    "bar_gap_mm": 2.05,
+    "bar_width_mm": 6.2,
+    "bar_widths_mm": [
+      6.2,
+      6.2,
+      6.2,
+      6.2,
+      6.2
+    ],
+    "bar_gap_mm": 10.2,
+    "width_note": "Bar width is not data. Bars in adjacent one-fifth bins are the slot width less a 2.05 mm gap. A bar with no neighbor in the next slot is widened up to 6.2 mm, keeping at least 2 mm to the nearest bar.",
     "height_note": "Bar length, measured up the plate from the baseline, is probability on one shared scale: 50 percent is full length. The population plate and the n = 1, 5, and 30 plates use that scale. A bar shorter than 2.4 mm is drawn at 2.4 mm. Bins under probability 0.01 are omitted.",
     "method": "exact integer convolution of the weights (9, 5, 3, 2, 1); no random seed",
     "sample_mean_exact": "21/20",
