@@ -1,0 +1,518 @@
+{
+  "id": "integral",
+  "kind": "area",
+  "title_print": "INTEGRAL",
+  "title_braille": "integral",
+  "formula": "integral of x^2 from 0 to 4 = 64/3",
+  "summary": "The area under y = x^2 from 0 to 4, as a field of raised dots under the cord, from the left cone to the right cone. The exact area is 64/3. Large print and braille in the empty upper left read AREA.",
+  "math_note": "The cord is y = x^2. Raised dots fill the region from the axis up to the cord between x = 0 and x = 4, including the thin part near x = 0. Large print AREA and braille area name that texture; they sit in the empty upper left, not as an unlabeled swatch. The integral is 64/3. The cones mark the ends. The vertical scale is fit to the window. AP Calculus AB and BC, Course and Exam Description, Effective Fall 2019, Unit 6: Integration and Accumulation of Change. The area reading is reused in Unit 8: Applications of Integration.",
+  "numeric_indicator": false,
+  "isotropic": false,
+  "cap_mm": 7.2,
+  "color_change_z_mm": 4.0,
+  "dropped_labels": [
+    "axis-y",
+    "x:2",
+    "x:3",
+    "x:4"
+  ],
+  "placed_labels": [
+    "title",
+    "area-key",
+    "axis-x",
+    "x:1",
+    "y:4",
+    "y:8",
+    "y:16"
+  ],
+  "warnings": [],
+  "bbox_mm": [
+    0.0,
+    0.0,
+    0.0,
+    125.2,
+    120.0,
+    8.05
+  ],
+  "volume_mm3": 58757.31,
+  "chain": true,
+  "textures": [
+    "arrow",
+    "axis",
+    "base",
+    "braille",
+    "cord",
+    "home",
+    "origin",
+    "point",
+    "scale",
+    "stipple",
+    "text",
+    "window"
+  ],
+  "braille_spec": {
+    "dot_diameter_mm": 1.55,
+    "dot_height_mm": 0.6,
+    "dot_spacing_mm": 2.4,
+    "cell_spacing_mm": 6.5,
+    "line_spacing_mm": 10.16
+  },
+  "ap_unit": "AP Calculus AB and BC, CED Effective Fall 2019, Unit 6: Integration and Accumulation of Change; the area reading continues in Unit 8: Applications of Integration.",
+  "window": {
+    "xmin": -0.4,
+    "xmax": 4.6,
+    "ymin": -1.6,
+    "ymax": 18
+  },
+  "mm_per_x": 19.6,
+  "mm_per_y": 3.11,
+  "area_exact": "64/3",
+  "stipple_count": 136,
+  "area_interval": [
+    0.0,
+    4.0
+  ],
+  "stipple_x_math": [
+    0.229,
+    3.867
+  ],
+  "dots": [
+    {
+      "x": 20.0,
+      "y": 8.174999999999999,
+      "cell": 0,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 22.4,
+      "y": 10.575,
+      "cell": 0,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 26.5,
+      "y": 10.575,
+      "cell": 1,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 26.5,
+      "y": 5.7749999999999995,
+      "cell": 1,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 28.9,
+      "y": 10.575,
+      "cell": 1,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 28.9,
+      "y": 8.174999999999999,
+      "cell": 1,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 33.0,
+      "y": 8.174999999999999,
+      "cell": 2,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 33.0,
+      "y": 5.7749999999999995,
+      "cell": 2,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 35.4,
+      "y": 10.575,
+      "cell": 2,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 35.4,
+      "y": 8.174999999999999,
+      "cell": 2,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 39.5,
+      "y": 10.575,
+      "cell": 3,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 41.9,
+      "y": 8.174999999999999,
+      "cell": 3,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 46.0,
+      "y": 10.575,
+      "cell": 4,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 46.0,
+      "y": 8.174999999999999,
+      "cell": 4,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 48.4,
+      "y": 10.575,
+      "cell": 4,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 48.4,
+      "y": 8.174999999999999,
+      "cell": 4,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 52.5,
+      "y": 10.575,
+      "cell": 5,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 52.5,
+      "y": 8.174999999999999,
+      "cell": 5,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 52.5,
+      "y": 5.7749999999999995,
+      "cell": 5,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 54.9,
+      "y": 8.174999999999999,
+      "cell": 5,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 59.0,
+      "y": 10.575,
+      "cell": 6,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 65.5,
+      "y": 10.575,
+      "cell": 7,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 65.5,
+      "y": 8.174999999999999,
+      "cell": 7,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 65.5,
+      "y": 5.7749999999999995,
+      "cell": 7,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 34.0,
+      "y": 65.66377551020408,
+      "cell": 0,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 40.5,
+      "y": 65.66377551020408,
+      "cell": 1,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 40.5,
+      "y": 63.26377551020408,
+      "cell": 1,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 40.5,
+      "y": 60.86377551020408,
+      "cell": 1,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 42.9,
+      "y": 63.26377551020408,
+      "cell": 1,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 47.0,
+      "y": 65.66377551020408,
+      "cell": 2,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 49.4,
+      "y": 63.26377551020408,
+      "cell": 2,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 53.5,
+      "y": 65.66377551020408,
+      "cell": 3,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 109.17500000000001,
+      "y": 50.62551020408163,
+      "cell": 0,
+      "dot": 6,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 113.275,
+      "y": 55.425510204081625,
+      "cell": 1,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 113.275,
+      "y": 50.62551020408163,
+      "cell": 1,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 115.67500000000001,
+      "y": 55.425510204081625,
+      "cell": 1,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 115.67500000000001,
+      "y": 50.62551020408163,
+      "cell": 1,
+      "dot": 6,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 43.464999999999996,
+      "y": 55.425510204081625,
+      "cell": 0,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 14.865,
+      "y": 58.86428571428571,
+      "cell": 0,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 17.265,
+      "y": 58.86428571428571,
+      "cell": 0,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 17.265,
+      "y": 56.46428571428571,
+      "cell": 0,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 14.865,
+      "y": 71.30306122448978,
+      "cell": 0,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 14.865,
+      "y": 68.90306122448978,
+      "cell": 0,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 17.265,
+      "y": 68.90306122448978,
+      "cell": 0,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 8.614999999999998,
+      "y": 96.18061224489794,
+      "cell": 0,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 15.114999999999998,
+      "y": 96.18061224489794,
+      "cell": 1,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 15.114999999999998,
+      "y": 93.78061224489794,
+      "cell": 1,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 17.514999999999997,
+      "y": 96.18061224489794,
+      "cell": 1,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    }
+  ],
+  "stl": "models/stl/integral.stl",
+  "script": "audio/scripts/integral.txt",
+  "narration_wav": "audio/narration/integral.wav",
+  "sonify_wav": "audio/sonify/integral.wav",
+  "note": "models/notes/integral.md"
+}

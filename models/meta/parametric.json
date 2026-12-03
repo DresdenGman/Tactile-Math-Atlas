@@ -1,0 +1,537 @@
+{
+  "id": "parametric",
+  "kind": "parametric",
+  "title_print": "PARAMETRIC",
+  "title_braille": "parametric",
+  "formula": "x = cos t, y = sin t, t from 0 to 2 pi",
+  "summary": "The unit circle traced as x = cos t, y = sin t. Arrows outside the cord show the direction of travel. A bead marks the start.",
+  "math_note": "t runs from 0 to 2 pi. The curve is not a function of x: a vertical line meets it twice. The bead is the start, t = 0, at (1, 0). The arrows sit just outside the cord at t = pi/4, 3 pi/4, 5 pi/4, and 7 pi/4, and point along (-sin t, cos t), which is counterclockwise. The tone file follows t, not left-to-right x, because sorting by x would scramble the trip. Pitch still follows y. AP Calculus BC only, CED Effective Fall 2019, Unit 9: Parametric Equations, Polar Coordinates, and Vector-Valued Functions, topic 9.1 Defining and Differentiating Parametric Equations.",
+  "numeric_indicator": false,
+  "isotropic": true,
+  "cap_mm": 7.2,
+  "color_change_z_mm": 4.0,
+  "dropped_labels": [
+    "axis-y",
+    "x:-1",
+    "x:1",
+    "y:-1"
+  ],
+  "placed_labels": [
+    "title",
+    "start",
+    "axis-x",
+    "y:1"
+  ],
+  "warnings": [],
+  "bbox_mm": [
+    0.0,
+    0.0,
+    0.0,
+    125.2,
+    120.0,
+    7.1
+  ],
+  "volume_mm3": 58503.54,
+  "chain": true,
+  "textures": [
+    "arrow",
+    "axis",
+    "base",
+    "beads",
+    "braille",
+    "cord",
+    "home",
+    "origin",
+    "scale",
+    "text",
+    "window"
+  ],
+  "braille_spec": {
+    "dot_diameter_mm": 1.55,
+    "dot_height_mm": 0.6,
+    "dot_spacing_mm": 2.4,
+    "cell_spacing_mm": 6.5,
+    "line_spacing_mm": 10.16
+  },
+  "ap_unit": "AP Calculus BC, CED Effective Fall 2019, Unit 9: Parametric Equations, Polar Coordinates, and Vector-Valued Functions, topic 9.1.",
+  "window": {
+    "xmin": -1.6,
+    "xmax": 1.6,
+    "ymin": -1.6,
+    "ymax": 1.6
+  },
+  "mm_per_x": 19.047,
+  "mm_per_y": 19.047,
+  "parameter": "t from 0 to 2 pi, x = cos t, y = sin t",
+  "arrows": [
+    {
+      "t": 0.7854,
+      "dx": -0.7071,
+      "dy": 0.7071
+    },
+    {
+      "t": 2.3562,
+      "dx": -0.7071,
+      "dy": -0.7071
+    },
+    {
+      "t": 3.927,
+      "dx": 0.7071,
+      "dy": -0.7071
+    },
+    {
+      "t": 5.4978,
+      "dx": 0.7071,
+      "dy": 0.7071
+    }
+  ],
+  "sonify": "pitch follows y, time follows t, not left-to-right x",
+  "dots": [
+    {
+      "x": 20.0,
+      "y": 10.575,
+      "cell": 0,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 20.0,
+      "y": 8.174999999999999,
+      "cell": 0,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 20.0,
+      "y": 5.7749999999999995,
+      "cell": 0,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 22.4,
+      "y": 10.575,
+      "cell": 0,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 26.5,
+      "y": 10.575,
+      "cell": 1,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 33.0,
+      "y": 10.575,
+      "cell": 2,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 33.0,
+      "y": 8.174999999999999,
+      "cell": 2,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 33.0,
+      "y": 5.7749999999999995,
+      "cell": 2,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 35.4,
+      "y": 8.174999999999999,
+      "cell": 2,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 39.5,
+      "y": 10.575,
+      "cell": 3,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 46.0,
+      "y": 10.575,
+      "cell": 4,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 46.0,
+      "y": 5.7749999999999995,
+      "cell": 4,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 48.4,
+      "y": 10.575,
+      "cell": 4,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 52.5,
+      "y": 10.575,
+      "cell": 5,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 54.9,
+      "y": 8.174999999999999,
+      "cell": 5,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 59.0,
+      "y": 8.174999999999999,
+      "cell": 6,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 59.0,
+      "y": 5.7749999999999995,
+      "cell": 6,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 61.4,
+      "y": 10.575,
+      "cell": 6,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 61.4,
+      "y": 8.174999999999999,
+      "cell": 6,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 65.5,
+      "y": 10.575,
+      "cell": 7,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 65.5,
+      "y": 8.174999999999999,
+      "cell": 7,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 65.5,
+      "y": 5.7749999999999995,
+      "cell": 7,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 67.9,
+      "y": 8.174999999999999,
+      "cell": 7,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 72.0,
+      "y": 8.174999999999999,
+      "cell": 8,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 74.4,
+      "y": 10.575,
+      "cell": 8,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 78.5,
+      "y": 10.575,
+      "cell": 9,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 80.9,
+      "y": 10.575,
+      "cell": 9,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 72.546875,
+      "y": 87.52499999999999,
+      "cell": 0,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 72.546875,
+      "y": 85.125,
+      "cell": 0,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 74.946875,
+      "y": 89.925,
+      "cell": 0,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 79.046875,
+      "y": 87.52499999999999,
+      "cell": 1,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 79.046875,
+      "y": 85.125,
+      "cell": 1,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 81.446875,
+      "y": 89.925,
+      "cell": 1,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 81.446875,
+      "y": 87.52499999999999,
+      "cell": 1,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 85.546875,
+      "y": 89.925,
+      "cell": 2,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 92.046875,
+      "y": 89.925,
+      "cell": 3,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 92.046875,
+      "y": 87.52499999999999,
+      "cell": 3,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 92.046875,
+      "y": 85.125,
+      "cell": 3,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 94.446875,
+      "y": 87.52499999999999,
+      "cell": 3,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 98.546875,
+      "y": 87.52499999999999,
+      "cell": 4,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 98.546875,
+      "y": 85.125,
+      "cell": 4,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 100.946875,
+      "y": 89.925,
+      "cell": 4,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 100.946875,
+      "y": 87.52499999999999,
+      "cell": 4,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 74.12500000000001,
+      "y": 58.12500000000001,
+      "cell": 0,
+      "dot": 6,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 78.22500000000001,
+      "y": 62.925000000000004,
+      "cell": 1,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 78.22500000000001,
+      "y": 58.12500000000001,
+      "cell": 1,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 80.62500000000001,
+      "y": 62.925000000000004,
+      "cell": 1,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 80.62500000000001,
+      "y": 58.12500000000001,
+      "cell": 1,
+      "dot": 6,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 36.5,
+      "y": 90.971875,
+      "cell": 0,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    }
+  ],
+  "stl": "models/stl/parametric.stl",
+  "script": "audio/scripts/parametric.txt",
+  "narration_wav": "audio/narration/parametric.wav",
+  "sonify_wav": "audio/sonify/parametric.wav",
+  "note": "models/notes/parametric.md"
+}

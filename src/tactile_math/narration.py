@@ -182,6 +182,132 @@ The post at the near left gauges the compressed height, not a raw modulus.
 The tone file is one left-to-right slice through the middle of the strip. The plate is a visualization.
 """
     ),
+    "integral": _s(
+        """
+This is the integral plate. Large print: INTEGRAL. Braille: integral.
+The smooth cord is y equals x squared, the same parabola shape as the quadratic plate, on a taller window.
+Under the cord, from x equals 0 to x equals 4, a field of raised dots fills the area down to the horizontal axis, including where the area is thin. In the empty upper left, the large print reads AREA and the braille reads: area. That names the dots. There is no separate unlabeled sample of the texture.
+Two cones sit on the axis at the ends of that interval.
+The exact area is 64 thirds, about 21.3. A finger cannot add the dots up to that number. The dots show where the area is.
+The vertical scale is fit to the window, so the cord is steeper than it would be if the scales matched.
+The tone file plays the cord from left to right, then the running total of the area, which climbs from 0 to 64 thirds.
+This is the area picture from AP Calculus Unit 6, Integration and Accumulation of Change. Unit 8 uses that area again.
+"""
+    ),
+    "riemann_left": _s(
+        """
+This is the left sum. Large print: LEFT SUM. Braille: left sum.
+The smooth cord is y equals x squared, the same curve as the integral plate, in the same window.
+Four rectangles stand on the axis from 0 to 4, with a gap between them you can feel. Each one takes its height from the left end of its interval. The true heights are 0, 1, 4, and 9. The first interval is an open frame, not a filled block, because the height there is zero. The top of the frame sits above the cord, with domes along that rail, so the interval is not hidden under the curve. A filled rectangle shorter than 6 millimeters is drawn at 6. Each filled rectangle is at least 3 millimeters taller than the one before it, so the height-1 and height-4 rectangles are a little taller than the true values. The cord is round and taller than the flat tops.
+The rectangles are flat on top. The cord is round and taller. Where the cord rises above a flat top, the rectangle is under the curve.
+The sum of the four areas is 14. The exact area on the integral plate is 64 thirds, about 21.3, so this sum is short.
+The tone file plays the cord, then four notes for the four heights.
+This is a left Riemann sum, AP Calculus Unit 6, topic 6.2, Approximating Areas with Riemann Sums.
+"""
+    ),
+    "riemann_right": _s(
+        """
+This is the right sum. Large print: RIGHT SUM. Braille: right sum.
+Same cord, y equals x squared, from 0 to 4. Four flat rectangles, with a gap between them. This time the height comes from the right end of each interval: 1, 4, 9, and 16. A filled rectangle shorter than 6 millimeters is drawn at 6, so the first one is a little taller than the true height 1. Each filled rectangle is at least 3 millimeters taller than the one before it.
+The cord is still the round line. The rectangles are the flat blocks. Because the curve is climbing, each flat top is above the cord on that interval, except where they meet at the right edge.
+The sum is 30, which is more than 64 thirds. The left plate was short. This one is tall.
+The tone file plays the cord, then the four heights.
+AP Calculus Unit 6, topic 6.2.
+"""
+    ),
+    "riemann_mid": _s(
+        """
+This is the midpoint sum. Large print: MID SUM. Braille: mid sum.
+Same cord and same four intervals, with a gap between the rectangles. The height of each flat rectangle is the value in the middle of the interval: at 0.5, 1.5, 2.5, and 3.5. Those heights are 0.25, 2.25, 6.25, and 12.25. A filled rectangle shorter than 6 millimeters is drawn at 6, and each filled rectangle is at least 3 millimeters taller than the one before it, so the first two are a little taller than those true heights.
+The sum is 21. The exact area is 64 thirds, about 21.3, so this one lands close.
+Trace a flat top and then the cord. The cord is above the flat top on one side of the sample and below it on the other.
+The tone file plays the cord, then the four heights.
+AP Calculus Unit 6, topic 6.2.
+"""
+    ),
+    "polar_cardioid": _s(
+        """
+This is the cardioid. Large print: CARDIOID. Braille: cardioid.
+This plate is a polar graph. The origin dome is the pole. Two low rings sit at r equals 1 and r equals 2. Eight low spokes run out from the pole, one every 45 degrees. The rings and the spokes are thinner and shorter than the cord.
+Theta 0 is the ray to the right. Angles increase counterclockwise. 90 degrees is the ray pointing away from you. Braille numbers mark 0, 180, and 270. 90 does not get a number, because that number would sit on the scale bar. The spoke is still there.
+The tall cord is r equals 1 plus cosine theta. At the right, r is 2, the outer ring. At the far ray, r is 1. At the left, r is 0, so the cord comes into the pole and makes a cusp.
+The tone file plays the radius as the angle goes from 0 to a full turn. Pitch follows r. It is not a left-to-right sweep of x.
+AP Calculus BC, Unit 9, Parametric Equations, Polar Coordinates, and Vector-Valued Functions, topic 9.7. Calculus AB does not include this unit.
+"""
+    ),
+    "polar_rose": _s(
+        """
+This is the rose. Large print: ROSE. Braille: rose.
+Same kind of polar grid as the cardioid: two low rings, at one half and at 1, and eight low spokes. The cord is taller than the grid. Theta 0 is to the right.
+The cord is r equals cosine of 2 theta. It has four petals, one along each axis direction. Between petals the cord passes through the pole. When the formula gives a negative r, the point is drawn in the opposite direction. That is the usual polar rule, and it is why the petals sit on the axes.
+The tone file plays r against the angle. A negative r is the noisy part of the tone, the same sign cue as a negative y on the other plates.
+AP Calculus BC, Unit 9, topic 9.7.
+"""
+    ),
+    "parametric": _s(
+        """
+This is the parametric plate. Large print: PARAMETRIC. Braille: parametric.
+The cord is a circle: x equals cosine t, y equals sine t, as t runs from 0 to 2 pi.
+Find the bead on the right, at (1, 0). That is the start, t equals 0. The braille just outside it reads: start.
+Four arrows sit just outside the cord. They point along the trip, counterclockwise: up on the right, left at the far side, down on the left, and right at the near side.
+A vertical line through the circle meets the cord twice, so this curve is not a function of x. That is why it is drawn as a parametric curve.
+The tone file does not sweep left to right. Time follows t, and pitch follows y. Left to right would play the top and the bottom on top of each other.
+AP Calculus BC, Unit 9, topic 9.1, Defining and Differentiating Parametric Equations. Calculus AB does not include this unit.
+"""
+    ),
+    "scatter": _s(
+        """
+This is the scatter plate. Large print: SCATTER. Braille: scatter.
+Beside the title, the large print reads MADE UP, and the braille reads: made up. These eight points are not measurements. They were typed in so the least-squares line would be exactly y equals x plus 1.
+The domes are the points. Reading x from 1 through 8, the y values are 3, 2, 3, 6, 7, 6, 7, and 10.
+The ladder is the least-squares line, y equals x plus 1. It is lower than the domes, and it stops short of each dome so you can feel the point by itself. The scales match, so that slope feels like 45 degrees.
+The tone file plays the eight points as separate notes, left to right, then the line.
+AP Statistics, from the Course and Exam Description effective Fall 2026, Unit 5, Regression Analysis, topic 5.5, Least-Squares Regression. The 2019 description called this Unit 2, Exploring Two-Variable Data.
+"""
+    ),
+    "clt_pop": _s(
+        """
+This is the population plate. Large print: POPULATION. Braille: population.
+Five blocks stand for a made-up population. The values, from the left, are 0, 1, 2, 3, and 4. The weights are 9, 5, 3, 2, and 1 out of 20. The left block is the tall one. The right block is the short one. The distribution is skewed to the right.
+These weights were chosen so the mean is 21 twentieths, that is 1.05, and so the later plates can be computed exactly. They are not a class of students and not a survey.
+Each bar grows up the plate from a baseline. A longer bar is a larger probability. This is not a block standing up off the plate.
+Large print 25 and 50, to the left, mark probability 25 percent and 50 percent. The same two marks, and the same millimeters for the same probability, are used on the one-draw, five-draw, and thirty-draw plates. Compare lengths across those plates.
+Braille numbers with a number sign mark 0, 1, 2, and 3 along the baseline. The tick for 4 is there; its braille number did not fit. This is a one-quadrant plot, so the number sign stays.
+A bar that would be shorter than 2.4 millimeters is drawn at 2.4 millimeters, so the tail is still present and a little exaggerated.
+The tone file plays the five probabilities as notes.
+These four plates are full plates, not tiles in the swap frame. The bars need the room.
+AP Statistics, Course and Exam Description effective Fall 2026, Unit 2, topic 2.12, Sampling Distributions and the Central Limit Theorem. The 2019 description put this in Unit 5, topic 5.7.
+"""
+    ),
+    "clt_n1": _s(
+        """
+This is the one-draw plate. Large print: ONE DRAW. Braille: one draw.
+It is the sampling distribution of the sample mean when the sample has one observation. One draw is a single value from the population, so the five bars have the same lengths as the population plate: weights 9, 5, 3, 2, and 1. They use the same baseline and the same 25 and 50 percent ticks.
+The mean is still 1.05. The spread is still the population's spread.
+Nothing was simulated. There is no random seed. The bars are the exact probabilities.
+AP Statistics, Fall 2026 Unit 2, topic 2.12. The 2019 description: Unit 5, topic 5.7.
+"""
+    ),
+    "clt_n5": _s(
+        """
+This is the five-draw plate. Large print: FIVE DRAWS. Braille: five draws.
+Each bar is a bin of width one fifth for the mean of a sample of five draws from the made-up population. The bars grow up from the same baseline, on the same 25 and 50 percent scale, as the other sampling plates.
+The distribution was computed by convolving the weights 9, 5, 3, 2, and 1 exactly five times, in integers. It is not a simulation and it has no random seed.
+The mean is still 1.05. The variance is the population variance divided by 5, so the bars make a wider hump than the thirty-draw plate and a smoother shape than the five spikes of the population. Bins under probability 0.01 are left off.
+The tone file plays the bins that were kept, left to right.
+AP Statistics, Fall 2026 Unit 2, topic 2.12.
+"""
+    ),
+    "clt_n30": _s(
+        """
+This is the thirty-draw plate. Large print: THIRTY DRAWS. Braille: thirty draws.
+Same population, same axis, same exact convolution, now for the mean of 30 draws. The variance is the population variance divided by 30.
+The bars make a narrow mound near 1.05: short, then taller, then tallest, then shorter again. That is the bell. The same 25 and 50 percent ticks are on this plate, so a bar here that matches a bar on the population plate is the same probability, not a bar that was stretched to fill the plate.
+The mean is still exactly 21 twentieths. Bins are one fifth wide. Bins under probability 0.01 are omitted. The variance is the population variance divided by 30.
+The tone file plays the remaining bins from left to right.
+AP Statistics, Fall 2026 Unit 2, topic 2.12, Sampling Distributions and the Central Limit Theorem.
+"""
+    ),
     "tile_linear": _s(
         """
 This is the linear tile. It drops into the swap frame. The clipped corner of the tile matches the clipped corner of the bay, and the braille faces you.

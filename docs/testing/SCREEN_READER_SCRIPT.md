@@ -179,7 +179,7 @@ Observed:
 | TalkBack | Reading control for headings if you use one (swipe up then down to change reading control, then swipe down). Or move item by item. |
 | NVDA | H, then 1, then 2, then 3. |
 
-Expected headings, in order: level 1 "Tactile Math Atlas"; level 2 "The set"; then one level 3 per card, the `title` field in `site/models.json`, in that file's order. Nineteen cards. The level 3 text is repeated for the linear, quadratic, and cubic plates and their tiles: two headings "LINEAR", two "QUADRATIC", two "CUBIC". The sine tile's heading is "SINE". The trig plate's heading is "SINE COSINE".
+Expected headings, in order: level 1 "Tactile Math Atlas"; level 2 "The set"; then one level 3 per card, the `title` field in `site/models.json`, in that file's order. Thirty-one cards. The level 3 text is repeated for the linear, quadratic, and cubic plates and their tiles: two headings "LINEAR", two "QUADRATIC", two "CUBIC". The sine tile's heading is "SINE". The trig plate's heading is "SINE COSINE".
 
 Observed (first five headings, then any heading whose text did not match): 
 
@@ -223,16 +223,30 @@ For each following card, the image `alt` is `{title}: {summary}`, the level 3 he
 | 13 | WAVE | z = sin(x) cos(y) | yes |
 | 14 | ZETA LINE | (formula under the table) | yes |
 | 15 | ZETA SURFACE | (formula under the table) | yes |
-| 16 | LINEAR | y = x | yes |
-| 17 | QUADRATIC | y = x^2 | yes |
-| 18 | CUBIC | y = x^3 | yes |
-| 19 | SINE | y = sin x | yes |
+| 16 | INTEGRAL | integral of x^2 from 0 to 4 = 64/3 | yes |
+| 17 | LEFT SUM | left Riemann sum of x^2 on [0, 4], n = 4 | yes |
+| 18 | RIGHT SUM | right Riemann sum of x^2 on [0, 4], n = 4 | yes |
+| 19 | MID SUM | midpoint Riemann sum of x^2 on [0, 4], n = 4 | yes |
+| 20 | CARDIOID | r = 1 + cos theta | yes |
+| 21 | ROSE | r = cos(2 theta), four petals | yes |
+| 22 | PARAMETRIC | x = cos t, y = sin t, t from 0 to 2 pi | yes |
+| 23 | SCATTER | synthetic points, least-squares line y = x + 1 | yes |
+| 24 | POPULATION | made-up skewed population on 0, 1, 2, 3, 4 | yes |
+| 25 | ONE DRAW | sampling distribution of the mean, n = 1 | yes |
+| 26 | FIVE DRAWS | sampling distribution of the mean, n = 5 | yes |
+| 27 | THIRTY DRAWS | sampling distribution of the mean, n = 30 | yes |
+| 28 | LINEAR | y = x | yes |
+| 29 | QUADRATIC | y = x^2 | yes |
+| 30 | CUBIC | y = x^3 | yes |
+| 31 | SINE | y = sin x | yes |
 
 Card 14 formula, character for character from site/models.json: |zeta(1/2 + i t)| for t from 10 to 40. Card 15: log(1 + |zeta(sigma + i t)|) on part of the critical strip.
 
-Cards 2 and 16 share the link names "LINEAR STL", "LINEAR spoken", "LINEAR tone", and "LINEAR 3D". Cards 3 and 17 share the QUADRATIC names. Cards 4 and 18 share the CUBIC names. The image alts differ, because the summaries differ. Card 2's summary begins "The identity line, the first graph in the chain." Card 16's summary is "Drop-in tile of the identity, for the swap frame."
+Cards 2 and 28 share the link names "LINEAR STL", "LINEAR spoken", "LINEAR tone", and "LINEAR 3D". Cards 3 and 29 share the QUADRATIC names. Cards 4 and 30 share the CUBIC names. The image alts differ, because the summaries differ. Card 2's summary begins "The identity line, the first graph in the chain." Card 28's summary is "Drop-in tile of the identity, for the swap frame."
 
-Check at least cards 2, 5, and 16 against the table.
+Card 23's large print on the plate says MADE UP. The card heading is still "SCATTER", which is the `title` field. The formula says the points are synthetic.
+
+Check at least cards 2, 5, and 28 against the table.
 
 Observed mismatches: 
 
@@ -265,7 +279,7 @@ Observed on Close:
 
 ### G7. Footer
 
-Expected: paragraph, "Dresden Goehner. Code MIT. Models and media CC BY 4.0. Braille on the plates is Grade 1 UEB and has not been signed by a certified transcriber."
+Expected: paragraph, "Dresden Goehner. Code MIT. Models and media CC BY 4.0. Braille on these plates is Grade 1 UEB. An experimental Nemeth option exists in the generator and is not what these plates use. A certified transcriber has not reviewed either."
 
 Observed: 
 
@@ -291,7 +305,9 @@ The labels wrap the controls, so the accessible name is the label text.
 |---|---|---|
 | Edit | Expression | value `sin(x)` |
 | Edit | Large-print title | value `SINE`, `maxlength` 24 |
-| Edit | Braille title, Grade 1 | value `sine`, `maxlength` 18 |
+| Edit | Braille title, Grade 1 words | value `sine`, `maxlength` 18 |
+| Combo box | Braille code for the tick numbers | selected "UEB Grade 1, the default". Other option: "Nemeth, experimental". |
+| Edit | Math label, readout only | value `y = x^2` |
 | Combo box | Line texture | selected "Smooth cord". Other options: "Beads", "Crossbars". |
 | Edit, number | x min | `-3.14` |
 | Edit, number | x max | `3.14` |
@@ -309,8 +325,9 @@ Observed:
 
 - Message: "The drawing is updated. Download builds the watertight STL. That can take a few seconds."
 - Summary: "Whole-number x ticks that will be labeled, besides the origin: -2, 2. Y ticks: -1, 1. A tick at 0 is the origin dome, not a number. The braille numbers omit the number sign, because the window uses more than one quadrant."
+- `#mathcells`: "UEB on this page encodes words and whole-number ticks. It does not encode y = x^2. Switch the braille code to Nemeth to see that experimental cell sequence. The sequence is a readout, not braille on the downloaded plate."
 
-That summary is `describe()` for the default window. The window crosses zero on both axes, so `usesNumericIndicator` is false. `chooseTicks` keeps the integers inside the open interval and the summary drops 0.
+That summary is `describe()` for the default window and the default code, UEB. The window crosses zero on both axes, so `usesNumericIndicator` is false. `chooseTicks` keeps the integers inside the open interval and the summary drops 0. The math-label paragraph is the experimental Nemeth readout. With UEB selected it does not encode the expression. It is not braille on the downloaded plate.
 
 Move to each paragraph and record the text. Also record what, if anything, was spoken when the page finished loading, before you moved.
 
@@ -339,7 +356,7 @@ Observed:
 
 Link name "Listen to this curve". `href` is `listen.html` plus the current expression and bounds.
 
-Heading level 2 "What the file contains", then a list of four items (120 mm square, home dome, large print and Grade 1 braille, axes and ticks). Heading level 2 "How the solid is built".
+Heading level 2 "What the file contains", then a list of four items (120 mm square, home dome, large print and Grade 1 braille, axes and ticks). The fourth item also says that choosing Nemeth switches the tick numbers to the experimental encoder, and that the encoder is not a certified transcription. Heading level 2 "How the solid is built".
 
 The paragraph `#library` starts as "The geometry library is loading in this browser." The worker then sets it to "The geometry library is loaded in this browser. No network call is required to build a plate." If the worker reports failure, the text is "The geometry library did not load. " plus the error string. `#library` has no live-region role.
 

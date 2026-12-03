@@ -44,6 +44,13 @@ def render_note(meta: dict) -> str:
             lines.append("- The two scales match, so a slope of 1 feels like 45 degrees.")
         else:
             lines.append("- The two scales are not equal. The shape was fit to the window. See the math note.")
+    if meta.get("ap_unit"):
+        lines += ["", "## Course", "", meta["ap_unit"]]
+    if meta.get("braille_code") == "nemeth":
+        lines += [
+            "",
+            "Numbers and the optional math label on this file use the experimental Nemeth encoder. It is not a certified transcription.",
+        ]
     if meta.get("zeros_t"):
         lines += ["", "## Detected zeros (t)", "", ", ".join(str(v) for v in meta["zeros_t"])]
     lines += [

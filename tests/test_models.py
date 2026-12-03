@@ -60,7 +60,7 @@ def test_linear_dots_match_the_spec_and_the_mesh():
 def test_chain_order_and_config_dump():
     dumped = json.loads((ROOT / "config" / "models.json").read_text())
     assert [row["id"] for row in dumped] == [spec["id"] for spec in MODELS]
-    assert sum(1 for spec in MODELS if spec.get("chain", True)) == 15
+    assert sum(1 for spec in MODELS if spec.get("chain", True)) == 27
     assert sum(1 for spec in MODELS if spec["kind"] == "tile") == 4
 
 

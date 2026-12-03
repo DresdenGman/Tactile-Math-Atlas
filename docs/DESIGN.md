@@ -35,7 +35,7 @@ Beads are at least 3 mm across, which is the BANA floor for a point symbol on an
 
 Ticks extend 4 mm on each side of the axis. BANA 6.6.2.2 asks for 6 mm. On a window about 50 mm tall, 6 mm ticks start to become the drawing. Arrowheads are only on the increasing end of each axis, to save that same margin. Both are written down here so they are not silent.
 
-There is no full grid. A light grid is easy to confuse with an area texture (BANA 3.4.3.9).
+There is no full grid on the Cartesian plates. A light grid is easy to confuse with an area texture (BANA 3.4.3.9). The two polar plates are the exception: a cardioid and a rose need rings and rays, or the angle cannot be felt. Those rings and rays use the low axis texture. The cord stays taller. The integral plate uses a field of raised dots for the region under the curve, which is an area texture, kept lower than the cord.
 
 ## Braille
 
@@ -61,11 +61,52 @@ Some labels are dropped when they would land on a cord. The note for each plate 
 
 Large print is DejaVu Sans Bold. The generator refuses a size whose capital I is thinner than 1.5 mm. Titles are sized to fit an 88 mm width at a 7.2 mm cap, which clears that stem. The 9.5 mm gap between braille and raised print is the signage separation (guideline 5.3), applied to the title pair. Tick labels are not given another 9.5 mm from the axis, because a graph would not fit. They are kept off the cord by a smaller pad. That is the tactile-graphics rule (clear space, section 2.11) rather than the signage rule, and the two are not the same document.
 
-## Open question: UEB or Nemeth
+## UEB by default, Nemeth as an experiment
 
-The labels in this set are Grade 1 UEB. BANA's 2022 tactile-graphics guidance presents technical graphics in UEB and, separately, in Nemeth within UEB. In US K-12, mathematics is often Nemeth. This repository does not choose between them.
+The committed plates are Grade 1 UEB. BANA's 2022 tactile-graphics guidance presents technical graphics in UEB and, separately, in Nemeth within UEB. In US K-12, mathematics is often Nemeth. This repository still does not choose between them.
+
+`tactile-math generate --braille-code ueb|nemeth` and the same flag on `custom` and `all` select the code. The default is `ueb`. `site/spec.json` carries `"braille_code": "ueb"` and a `nemeth` sign table written from the Python constants. The browser page has the same control. On that page, Nemeth changes the tick numbers. A math-label field shows the cell sequence and does not emboss it.
+
+The encoder follows The Nemeth Braille Code for Mathematics and Science Notation 2022, Braille Authority of North America. The file used here is the PDF the BANA Nemeth page linked as the 2022 code, updated April 2025:
+
+- https://www.brailleauthority.org/nemeth-code
+- https://www.brailleauthority.org/sites/default/files/2025-01/Nemeth_2022_3.pdf
+
+Dot numbers are Appendix D of that PDF. The tests name the examples they copy: 3-5, 3-6, 3-11, 3-12, 3-13, 3-14, 3-15, 3-19, 3-25, 3-50, 3-51, 3-53, 3-84 (the `c = -4` portion), 10-14, 13-1, and 14-64. `y = x^2` and `64/3` are compositions of those rules, and the tests say so. Rule 3 §3.1.2 puts Nemeth digits in the lower part of the cell. §3.3.1 puts a numeric indicator at the start of a numeral and after a minus that starts a line or follows a space. §3.4.1 drops the indicator when a number is unspaced after a plus sign, a superscript indicator, a fraction indicator, or an operation minus. Signs of comparison are spaced. The fraction indicators are the simple horizontal pair from Rule 13.
+
+What the encoder does not do: UEB/Nemeth switch indicators (`_%` and `_:`), Greek letters, radicals, matrices, spatial arithmetic, subscripts, and parentheses after a function name. A plate label is the Nemeth cells alone, not a Nemeth passage inside a UEB sentence. A transcriber may want the switch indicators. Axis letters stay a dot-6 capital plus the letter, which is the Nemeth single capitalization indicator (Rule 5 and Appendix D item 63, dot 6) and the same cell the UEB plates already use.
+
+Nothing in the tests is a certification. A certified transcriber has not reviewed the encoder or the plates.
 
 TODO(Dresden): UEB or Nemeth for the math labels, with a teacher of the visually impaired.
+
+## AP plates
+
+These twelve plates use the same chrome as the rest of the chain. They have not been printed. No student has used them. The sampling plates are full plates, not swap-frame tiles, because a histogram and its numerals do not fit the 74 by 52 mm tile.
+
+Course names were checked against College Board pages fetched for this revision:
+
+- AP Calculus AB and BC Course and Exam Description, Effective Fall 2019, https://apstudents.collegeboard.org/sites/default/files/2019-05/ap-calculus-ab-bc-course-and-exam-description.pdf and the unit table on https://apcentral.collegeboard.org/courses/ap-calculus-ab . Unit 6 is Integration and Accumulation of Change. Topic 6.2 is Approximating Areas with Riemann Sums. Unit 8 is Applications of Integration. Unit 9, BC only, is Parametric Equations, Polar Coordinates, and Vector-Valued Functions. Topic 9.1 is parametric equations. Topic 9.7 is polar coordinates.
+- AP Statistics Course and Exam Description, Effective Fall 2026, https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf . Unit 5 is Regression Analysis. Topic 5.5 is Least-Squares Regression. Unit 2 is Probability, Random Variables, and Probability Distributions. Topic 2.12 is Sampling Distributions and the Central Limit Theorem.
+- The Fall 2019 Statistics description, https://apstudents.collegeboard.org/sites/default/files/2019-05/ap-statistics-course-and-exam-description.pdf , called the regression material Unit 2, Exploring Two-Variable Data, and put sampling distributions for sample means in Unit 5, topic 5.7. Both names are in the plate notes.
+
+The integral and the three Riemann plates share y = x² on [0, 4]. The integral of x² there is 64/3. Left endpoints give 0, 1, 4, 9 and the sum 14. Right endpoints give 1, 4, 9, 16 and the sum 30. Midpoints give 0.25, 2.25, 6.25, 12.25 and the sum 21. The rectangles are flat slabs. The cord is the curve. The first left rectangle has height 0, so that interval is an open frame whose top rail clears the cord. A filled rectangle under 6 mm is drawn at 6 mm, and each filled rectangle is at least 3 mm taller than the previous one, so a few short rectangles are taller than the true sample.
+
+The cardioid is r = 1 + cos θ. The rose is r = cos(2θ), with a negative r drawn in the opposite direction. The parametric plate is x = cos t, y = sin t. Arrows outside the cord point along (−sin t, cos t). A bead marks t = 0. The word "start" sits off the cord, to the right of the circle. The tone follows t, not left-to-right x, because the circle is not a function of x. Pitch still follows y.
+
+The scatter points are (1, 3), (2, 2), (3, 3), (4, 6), (5, 7), (6, 6), (7, 7), (8, 10). They were chosen. The residuals from y = x + 1 are +1, −1, −1, +1, +1, −1, −1, +1, which sum to 0 and are orthogonal to x, so the least-squares line is exactly y = x + 1. The large print says MADE UP. The braille says made up.
+
+The population is the weights 9, 5, 3, 2, 1 on the values 0, 1, 2, 3, 4. The mean is 21/20. The variance is 579/400. Sampling distributions are the exact n-fold convolution of those weights, in integers. There is no random seed. The population and the n = 1, 5, and 30 plates share one vertical scale, described below.
+
+The graph on these twelve plates uses the open field between the title and the scale bar, so the drawing is not confined to a small band in the middle. The title, notch, home dome, label window, and scale bar stay in the same places as on the earlier plates.
+
+Bar length for the sampling plates is distance up the plate from a baseline, on one shared scale (50 percent is full length) for the population and for n = 1, 5, and 30. Bins are one fifth wide. The bars are a flat slab with bumps, not the axis line (sections 2.18 and 6.6.2.2: the data mark is a different texture from the axis, and it is the thing you measure). The gap between adjacent bar slots is at least 2 mm (section 2.11).
+
+The integral's dots fill from just after x = 0 to just before x = 4. They stay lower than the cord. Large print AREA and braille "area" name them (section 5.7). There is no unlabeled swatch above the graph. Riemann rectangles keep at least a 2 mm gap and a raised width of at least 6 mm. The zero left-endpoint interval is an open stippled frame: its top rail clears the cord by 2 mm, and domes on that rail are a different texture from the filled slabs (sections 2.11, 2.18, and 6.6.2.2). A filled rectangle under 6 mm is drawn at 6 mm, and each filled rectangle is at least 3 mm taller than the one before it, so the short ones are not to scale. The cord is round and taller than the slabs (6.6.2.2).
+
+The polar grid is two rings and eight spokes, thinner and lower than the cord, so it is not an area texture and not the curve (3.4.3.9, 6.6.2.2). Scatter points are domes at least 3 mm across, and the ladder stops about 3 mm short of each dome (6.6.2.2). The word "start" on the parametric plate sits off the cord (2.11).
+
+The browser builder does not generate these twelve meshes. `tests/test_browser_parity.py` still compares the cartesian plate, and the Nemeth cell sequences, with the page. `tests/test_ap.py` builds the twelve plates and checks the manifold, the bounding box, and the title dots.
 
 ## Math, per plate
 

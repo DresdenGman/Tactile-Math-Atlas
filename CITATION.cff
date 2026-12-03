@@ -8,9 +8,10 @@ authors:
 repository-code: "https://github.com/DresdenGman/Tactile-Math-Atlas"
 url: "https://www.dresdengoehner.com/"
 license: MIT
-version: 0.1.0
+version: 0.2.0
 date-released: "2026-12-03"
 abstract: >-
   Parametric, 3D-printable tactile math models with narration and
   sonification for blind and low-vision high-school and college students.
-  Version 0.1 is a prototype. It has not been user-tested.
+  Version 0.2 adds an experimental Nemeth option and plates for AP Calculus
+  and AP Statistics. It is a prototype. It has not been printed or user-tested.

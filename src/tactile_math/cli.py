@@ -15,7 +15,7 @@ from .render import hero, hero_grid, render_model
 
 def _cmd_generate(args) -> int:
     only = args.only.split(",") if args.only else None
-    metas = generate(only)
+    metas = generate(only, braille_code=args.braille_code)
     print(f"wrote {len(metas)} models")
     return 0
 
@@ -23,6 +23,8 @@ def _cmd_generate(args) -> int:
 def _cmd_render(args) -> int:
     only = args.only.split(",") if args.only else None
     specs = [by_id(i) for i in only] if only else list(MODELS)
+    code = getattr(args, "braille_code", "ueb")
+    specs = [{**spec, "braille_code": code} for spec in specs]
     out = ROOT / "media" / "renders"
     out.mkdir(parents=True, exist_ok=True)
     made = []
@@ -82,7 +84,10 @@ def _cmd_custom(args) -> int:
         "key": [],
         "points": [],
         "series": [{"expr": args.expr, "texture": args.texture, "name": "custom"}],
+        "braille_code": args.braille_code,
     }
+    if args.nemeth_label:
+        spec["nemeth_label"] = args.nemeth_label
     model = build(spec)
     dest = Path(args.out)
     dest.mkdir(parents=True, exist_ok=True)
@@ -111,10 +116,17 @@ def main(argv=None) -> int:
 
     g = sub.add_parser("generate", help="STL, notes, scripts, tones")
     g.add_argument("--only", default="", help="comma-separated ids")
+    g.add_argument(
+        "--braille-code",
+        default="ueb",
+        choices=["ueb", "nemeth"],
+        help="ueb is Grade 1, the default. nemeth is experimental and is not a certified transcription.",
+    )
     g.set_defaults(func=_cmd_generate)
 
     r = sub.add_parser("render", help="beauty renders and the hero sheet")
     r.add_argument("--only", default="")
+    r.add_argument("--braille-code", default="ueb", choices=["ueb", "nemeth"])
     r.set_defaults(func=_cmd_render)
 
     v = sub.add_parser("validate", help="check that every STL exists")
@@ -132,10 +144,17 @@ def main(argv=None) -> int:
     c.add_argument("--out", default="models/custom")
     c.add_argument("--stretch", action="store_true")
     c.add_argument("--texture", default="cord", choices=["cord", "beads", "hatch"])
+    c.add_argument("--braille-code", default="ueb", choices=["ueb", "nemeth"])
+    c.add_argument(
+        "--nemeth-label",
+        default="",
+        help="expression to place in Nemeth when --braille-code nemeth is set, for example 'y = x^2'",
+    )
     c.set_defaults(func=_cmd_custom)
 
     a = sub.add_parser("all", help="generate, then render")
     a.add_argument("--only", default="")
+    a.add_argument("--braille-code", default="ueb", choices=["ueb", "nemeth"])
     a.set_defaults(func=_cmd_all)
 
     args = parser.parse_args(argv)
