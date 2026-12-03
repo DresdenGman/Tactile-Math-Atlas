@@ -44,6 +44,16 @@ def find_font(paths: tuple[Path, ...]) -> Path:
     for path in paths:
         if path.is_file():
             return path
+    # Matplotlib ships the same DejaVu faces, braille block included.
+    try:
+        import matplotlib
+
+        bundled = Path(matplotlib.__file__).parent / "mpl-data" / "fonts" / "ttf"
+        for path in paths:
+            if (bundled / path.name).is_file():
+                return bundled / path.name
+    except ImportError:
+        pass
     raise SystemExit(
         "DejaVu Sans was not found. On Debian or Ubuntu: sudo apt-get install fonts-dejavu-core"
     )
