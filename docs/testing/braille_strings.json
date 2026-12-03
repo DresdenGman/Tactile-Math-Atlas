@@ -2590,44 +2590,7 @@
           "note": ""
         },
         {
-          "name": "key-curve",
-          "status": "placed",
-          "text": "curve",
-          "mode": "word",
-          "numeric_indicator": false,
-          "cells": [
-            [
-              1,
-              4
-            ],
-            [
-              1,
-              3,
-              6
-            ],
-            [
-              1,
-              2,
-              3,
-              5
-            ],
-            [
-              1,
-              2,
-              3,
-              6
-            ],
-            [
-              1,
-              5
-            ]
-          ],
-          "dots": "1-4 / 1-3-6 / 1-2-3-5 / 1-2-3-6 / 1-5",
-          "braille": "⠉⠥⠗⠧⠑",
-          "note": ""
-        },
-        {
-          "name": "key-area",
+          "name": "area-key",
           "status": "placed",
           "text": "area",
           "mode": "word",
@@ -2677,7 +2640,7 @@
         },
         {
           "name": "axis-y",
-          "status": "placed",
+          "status": "dropped",
           "text": "y",
           "mode": "letter",
           "numeric_indicator": false,
@@ -2714,7 +2677,7 @@
         },
         {
           "name": "x:2",
-          "status": "placed",
+          "status": "dropped",
           "text": "2",
           "mode": "number",
           "numeric_indicator": false,
@@ -2797,7 +2760,7 @@
         },
         {
           "name": "y:16",
-          "status": "dropped",
+          "status": "placed",
           "text": "16",
           "mode": "number",
           "numeric_indicator": false,
@@ -2873,43 +2836,6 @@
           "note": ""
         },
         {
-          "name": "key-curve",
-          "status": "placed",
-          "text": "curve",
-          "mode": "word",
-          "numeric_indicator": false,
-          "cells": [
-            [
-              1,
-              4
-            ],
-            [
-              1,
-              3,
-              6
-            ],
-            [
-              1,
-              2,
-              3,
-              5
-            ],
-            [
-              1,
-              2,
-              3,
-              6
-            ],
-            [
-              1,
-              5
-            ]
-          ],
-          "dots": "1-4 / 1-3-6 / 1-2-3-5 / 1-2-3-6 / 1-5",
-          "braille": "⠉⠥⠗⠧⠑",
-          "note": ""
-        },
-        {
           "name": "axis-x",
           "status": "placed",
           "text": "x",
@@ -2932,7 +2858,7 @@
         },
         {
           "name": "axis-y",
-          "status": "placed",
+          "status": "dropped",
           "text": "y",
           "mode": "letter",
           "numeric_indicator": false,
@@ -2969,7 +2895,7 @@
         },
         {
           "name": "x:2",
-          "status": "placed",
+          "status": "dropped",
           "text": "2",
           "mode": "number",
           "numeric_indicator": false,
@@ -3052,7 +2978,7 @@
         },
         {
           "name": "y:16",
-          "status": "dropped",
+          "status": "placed",
           "text": "16",
           "mode": "number",
           "numeric_indicator": false,
@@ -3135,43 +3061,6 @@
           "note": ""
         },
         {
-          "name": "key-curve",
-          "status": "placed",
-          "text": "curve",
-          "mode": "word",
-          "numeric_indicator": false,
-          "cells": [
-            [
-              1,
-              4
-            ],
-            [
-              1,
-              3,
-              6
-            ],
-            [
-              1,
-              2,
-              3,
-              5
-            ],
-            [
-              1,
-              2,
-              3,
-              6
-            ],
-            [
-              1,
-              5
-            ]
-          ],
-          "dots": "1-4 / 1-3-6 / 1-2-3-5 / 1-2-3-6 / 1-5",
-          "braille": "⠉⠥⠗⠧⠑",
-          "note": ""
-        },
-        {
           "name": "axis-x",
           "status": "placed",
           "text": "x",
@@ -3194,7 +3083,7 @@
         },
         {
           "name": "axis-y",
-          "status": "placed",
+          "status": "dropped",
           "text": "y",
           "mode": "letter",
           "numeric_indicator": false,
@@ -3231,7 +3120,7 @@
         },
         {
           "name": "x:2",
-          "status": "placed",
+          "status": "dropped",
           "text": "2",
           "mode": "number",
           "numeric_indicator": false,
@@ -3314,7 +3203,7 @@
         },
         {
           "name": "y:16",
-          "status": "dropped",
+          "status": "placed",
           "text": "16",
           "mode": "number",
           "numeric_indicator": false,
@@ -3384,43 +3273,6 @@
           "note": ""
         },
         {
-          "name": "key-curve",
-          "status": "placed",
-          "text": "curve",
-          "mode": "word",
-          "numeric_indicator": false,
-          "cells": [
-            [
-              1,
-              4
-            ],
-            [
-              1,
-              3,
-              6
-            ],
-            [
-              1,
-              2,
-              3,
-              5
-            ],
-            [
-              1,
-              2,
-              3,
-              6
-            ],
-            [
-              1,
-              5
-            ]
-          ],
-          "dots": "1-4 / 1-3-6 / 1-2-3-5 / 1-2-3-6 / 1-5",
-          "braille": "⠉⠥⠗⠧⠑",
-          "note": ""
-        },
-        {
           "name": "axis-x",
           "status": "placed",
           "text": "x",
@@ -3443,7 +3295,7 @@
         },
         {
           "name": "axis-y",
-          "status": "placed",
+          "status": "dropped",
           "text": "y",
           "mode": "letter",
           "numeric_indicator": false,
@@ -3480,7 +3332,7 @@
         },
         {
           "name": "x:2",
-          "status": "placed",
+          "status": "dropped",
           "text": "2",
           "mode": "number",
           "numeric_indicator": false,
@@ -3563,7 +3415,7 @@
         },
         {
           "name": "y:16",
-          "status": "dropped",
+          "status": "placed",
           "text": "16",
           "mode": "number",
           "numeric_indicator": false,
@@ -3657,7 +3509,7 @@
         },
         {
           "name": "angle-90",
-          "status": "placed",
+          "status": "dropped",
           "text": "90",
           "mode": "number",
           "numeric_indicator": false,
@@ -3703,7 +3555,7 @@
         },
         {
           "name": "angle-270",
-          "status": "dropped",
+          "status": "placed",
           "text": "270",
           "mode": "number",
           "numeric_indicator": false,
@@ -3788,7 +3640,7 @@
         },
         {
           "name": "angle-90",
-          "status": "placed",
+          "status": "dropped",
           "text": "90",
           "mode": "number",
           "numeric_indicator": false,
@@ -3929,7 +3781,7 @@
         },
         {
           "name": "start",
-          "status": "dropped",
+          "status": "placed",
           "text": "start",
           "mode": "word",
           "numeric_indicator": false,
@@ -3988,7 +3840,7 @@
         },
         {
           "name": "axis-y",
-          "status": "placed",
+          "status": "dropped",
           "text": "y",
           "mode": "letter",
           "numeric_indicator": false,
@@ -4029,7 +3881,7 @@
         },
         {
           "name": "x:1",
-          "status": "placed",
+          "status": "dropped",
           "text": "1",
           "mode": "number",
           "numeric_indicator": false,
@@ -4063,7 +3915,7 @@
         },
         {
           "name": "y:1",
-          "status": "dropped",
+          "status": "placed",
           "text": "1",
           "mode": "number",
           "numeric_indicator": false,
@@ -4129,76 +3981,6 @@
           ],
           "dots": "2-3-4 / 1-4 / 1 / 2-3-4-5 / 2-3-4-5 / 1-5 / 1-2-3-5",
           "braille": "⠎⠉⠁⠞⠞⠑⠗",
-          "note": ""
-        },
-        {
-          "name": "key-point",
-          "status": "placed",
-          "text": "point",
-          "mode": "word",
-          "numeric_indicator": false,
-          "cells": [
-            [
-              1,
-              2,
-              3,
-              4
-            ],
-            [
-              1,
-              3,
-              5
-            ],
-            [
-              2,
-              4
-            ],
-            [
-              1,
-              3,
-              4,
-              5
-            ],
-            [
-              2,
-              3,
-              4,
-              5
-            ]
-          ],
-          "dots": "1-2-3-4 / 1-3-5 / 2-4 / 1-3-4-5 / 2-3-4-5",
-          "braille": "⠏⠕⠊⠝⠞",
-          "note": ""
-        },
-        {
-          "name": "key-line",
-          "status": "placed",
-          "text": "line",
-          "mode": "word",
-          "numeric_indicator": false,
-          "cells": [
-            [
-              1,
-              2,
-              3
-            ],
-            [
-              2,
-              4
-            ],
-            [
-              1,
-              3,
-              4,
-              5
-            ],
-            [
-              1,
-              5
-            ]
-          ],
-          "dots": "1-2-3 / 2-4 / 1-3-4-5 / 1-5",
-          "braille": "⠇⠊⠝⠑",
           "note": ""
         },
         {
@@ -4320,7 +4102,7 @@
         },
         {
           "name": "x:6",
-          "status": "dropped",
+          "status": "placed",
           "text": "6",
           "mode": "number",
           "numeric_indicator": false,
@@ -4387,7 +4169,7 @@
         },
         {
           "name": "y:10",
-          "status": "dropped",
+          "status": "placed",
           "text": "10",
           "mode": "number",
           "numeric_indicator": false,
@@ -4478,6 +4260,59 @@
           "note": ""
         },
         {
+          "name": "y-25",
+          "status": "placed",
+          "text": "25",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-2 / 1-5",
+          "braille": "⠼⠃⠑",
+          "note": ""
+        },
+        {
+          "name": "y-50",
+          "status": "dropped",
+          "text": "50",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-5 / 2-4-5",
+          "braille": "⠼⠑⠚",
+          "note": ""
+        },
+        {
           "name": "bin-0",
           "status": "placed",
           "text": "0",
@@ -4567,7 +4402,7 @@
         },
         {
           "name": "bin-4",
-          "status": "placed",
+          "status": "dropped",
           "text": "4",
           "mode": "number",
           "numeric_indicator": true,
@@ -4646,6 +4481,59 @@
           "note": ""
         },
         {
+          "name": "y-25",
+          "status": "placed",
+          "text": "25",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-2 / 1-5",
+          "braille": "⠼⠃⠑",
+          "note": ""
+        },
+        {
+          "name": "y-50",
+          "status": "dropped",
+          "text": "50",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-5 / 2-4-5",
+          "braille": "⠼⠑⠚",
+          "note": ""
+        },
+        {
           "name": "bin-0",
           "status": "placed",
           "text": "0",
@@ -4735,7 +4623,7 @@
         },
         {
           "name": "bin-4",
-          "status": "placed",
+          "status": "dropped",
           "text": "4",
           "mode": "number",
           "numeric_indicator": true,
@@ -4823,6 +4711,59 @@
           "note": ""
         },
         {
+          "name": "y-25",
+          "status": "placed",
+          "text": "25",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-2 / 1-5",
+          "braille": "⠼⠃⠑",
+          "note": ""
+        },
+        {
+          "name": "y-50",
+          "status": "dropped",
+          "text": "50",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-5 / 2-4-5",
+          "braille": "⠼⠑⠚",
+          "note": ""
+        },
+        {
           "name": "bin-0",
           "status": "placed",
           "text": "0",
@@ -4912,7 +4853,7 @@
         },
         {
           "name": "bin-4",
-          "status": "placed",
+          "status": "dropped",
           "text": "4",
           "mode": "number",
           "numeric_indicator": true,
@@ -5015,6 +4956,59 @@
           "note": ""
         },
         {
+          "name": "y-25",
+          "status": "placed",
+          "text": "25",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-2 / 1-5",
+          "braille": "⠼⠃⠑",
+          "note": ""
+        },
+        {
+          "name": "y-50",
+          "status": "dropped",
+          "text": "50",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-5 / 2-4-5",
+          "braille": "⠼⠑⠚",
+          "note": ""
+        },
+        {
           "name": "bin-0",
           "status": "placed",
           "text": "0",
@@ -5104,7 +5098,7 @@
         },
         {
           "name": "bin-4",
-          "status": "placed",
+          "status": "dropped",
           "text": "4",
           "mode": "number",
           "numeric_indicator": true,

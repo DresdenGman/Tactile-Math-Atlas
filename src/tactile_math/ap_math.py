@@ -138,6 +138,15 @@ def sampling_moments(n: int) -> dict:
     }
 
 
+# Display bins for the sampling plates. Width 1/5 gives the n=30 mound
+# about six bars, enough to feel a bell, and still leaves a 2 mm gap
+# between bars on the enlarged plate. The shared vertical scale is
+# probability 1/2 at full length, which is above every bar on n=1, 5, and 30.
+SAMPLING_BIN_WIDTH = Fraction(1, 5)
+SAMPLING_SCALE = Fraction(1, 2)
+SAMPLING_CUTOFF = Fraction(1, 100)
+
+
 def binned_mean(n: int, width: Fraction = Fraction(1, 2), xmax: int = 4, cutoff: Fraction = Fraction(1, 200)) -> list[dict]:
     """Bin the sample mean on [0, xmax] and drop bins under the cutoff.
 

@@ -4,7 +4,7 @@ Four flat rectangles for the right Riemann sum of y = x^2 on [0, 4]. The sum is 
 
 Formula: right Riemann sum of x^2 on [0, 4], n = 4
 
-Heights are the function at the right endpoints: 1, 4, 9, and 16. The sum is 30. Because x^2 is increasing on [0, 4], every right rectangle overshoots the cord. AP Calculus AB and BC, CED Effective Fall 2019, Unit 6, topic 6.2.
+Heights are the function at the right endpoints: 1, 4, 9, and 16. The sum is 30. A filled rectangle shorter than 6 mm is drawn at 6 mm, so the height-1 rectangle is a little taller than the true value. Because x^2 is increasing on [0, 4], every right rectangle overshoots the cord. AP Calculus AB and BC, CED Effective Fall 2019, Unit 6, topic 6.2.
 
 ## Print
 
@@ -19,15 +19,15 @@ Heights are the function at the right endpoints: 1, 4, 9, and 16. The sum is 30.
 
 ## Labels that were placed
 
-title, key-curve, axis-x, axis-y, x:1, x:2, y:4, y:8
+title, axis-x, x:1, y:4, y:8, y:16
 
 ## Labels that did not fit
 
-x:3, x:4, y:16
+axis-y, x:2, x:3, x:4
 
 ## Scale
 
-- About 16.40 mm per x unit and 1.81 mm per y unit.
+- About 19.60 mm per x unit and 3.11 mm per y unit.
 - The two scales are not equal. The shape was fit to the window. See the math note.
 
 ## Course

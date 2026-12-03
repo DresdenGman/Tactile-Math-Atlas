@@ -12,6 +12,9 @@ import manifold3d as m3d
 import numpy as np
 
 from .ap_math import (
+    SAMPLING_BIN_WIDTH,
+    SAMPLING_CUTOFF,
+    SAMPLING_SCALE,
     SCATTER_X,
     SCATTER_Y,
     binned_mean,
@@ -22,7 +25,7 @@ from .ap_math import (
     riemann_heights,
     sampling_moments,
 )
-from .assemble import Plate, _ccw
+from .assemble import SPEC, Plate, _ccw
 from .braille import cell_width, cells_for
 from .expr import compile_expr
 from .geom import box, cone, extrude, unite
@@ -46,6 +49,16 @@ def build_ap(spec: dict):
     raise ValueError(kind)
 
 
+def _expand_plot(plate: Plate) -> None:
+    """Open the field between the title clearance and the scale bar.
+
+    The title, notch, home dome, label window, and scale bar stay where
+    the other plates put them. The graph uses the rectangle that is left.
+    """
+    y0 = max(float(plate.data[1]), plate.braille_floor + 1.5)
+    plate.data = [18.0, y0, 116.0, 100.0]
+
+
 def _curve(plate: Plate, expr: str, name: str, texture: str = "cord"):
     mapper = plate.mapper()
     fn = compile_expr(expr, ("x",))
@@ -63,39 +76,49 @@ def _curve(plate: Plate, expr: str, name: str, texture: str = "cord"):
 
 def _area(spec: dict):
     plate = Plate(spec)
+    _expand_plot(plate)
     mapper, xs, ys = _curve(plate, spec["expr"], "curve")
     a, b = float(spec["area_a"]), float(spec["area_b"])
     fn = compile_expr(spec["expr"], ("x",))
-    spacing = 4.3
-    x0, y0, x1, y1 = plate.data
+    # Step in plate millimeters so the thin part of the area, near x = 0,
+    # still receives a dot. A uniform plate-millimeter grid missed that part
+    # because one y unit was only a couple of millimeters.
+    dx = 3.1 / mapper.sx
+    dy = 3.1 / mapper.sy
     spheres = []
-    # Grid in plate millimeters, keep a dot only when it sits under the cord
-    # and clear of the axis and the cord.
-    gx = np.arange(x0 + 2.0, x1 - 2.0, spacing)
-    gy = np.arange(y0 + 2.0, y1 - 2.0, spacing)
-    radius = 0.95
-    kept = []
-    for px in gx:
-        for py in gy:
-            # Inverse of the mapper, isotropic or not.
-            mx = plate.spec["xmin"] + (px - mapper.ox) / mapper.sx
-            my = plate.spec["ymin"] + (py - mapper.oy) / mapper.sy
-            if not (a < mx < b) or my <= 0.12:
-                continue
-            top = fn(x=float(mx))
-            if not np.isfinite(top) or my > top - 0.18:
-                continue
-            spheres.append((px, py))
-            kept.append((mx, my))
-    if len(spheres) < 8:
-        raise RuntimeError(f"{spec['id']} area texture is nearly empty")
+    math_x = []
+    x = a + dx * 0.45
+    while x < b - dx * 0.2:
+        top = float(fn(x=float(x)))
+        if top > 0.03:
+            y = min(dy * 0.45, top * 0.55)
+            placed = False
+            while y < top - 0.03:
+                px, py = mapper.xy(x, y)
+                spheres.append((px, py))
+                math_x.append(x)
+                placed = True
+                y += dy
+            if not placed:
+                px, py = mapper.xy(x, max(top * 0.5, 0.04))
+                spheres.append((px, py))
+                math_x.append(x)
+        x += dx
+    if len(spheres) < 8 or min(math_x) > 0.8 or max(math_x) < 3.6:
+        raise RuntimeError(f"{spec['id']} area texture does not span the interval")
+    radius = 0.85
     parts = []
     z = plate.h + 0.15
     for px, py in spheres:
         parts.append(m3d.Manifold.sphere(radius, 12).translate((px, py, z)))
         plate.plan.append(("dot", px, py, radius))
     plate.add(unite(parts), "stipple")
-    plate.block(np.array(spheres), radius + 1.6)
+    plate.block(np.array([(px, py) for px, py in spheres]), 2.2)
+    # The upper left of this window is empty. Name the dots there, in print and braille.
+    label_x, label_y = mapper.xy(1.15, 12.2)
+    area_box = plate._print("AREA", label_x, label_y, 6.0, 32.0)
+    # Under the print and left of the cord, where y = x^2 is still low.
+    plate._braille("area", "word", False, 34.0, area_box[1] - 16.0, "area-key", force=False)
     # Running integral of x^2 is x^3/3, which is what this plate draws.
     mask = (xs >= a) & (xs <= b)
     plate.tracks.append(
@@ -122,34 +145,69 @@ def _area(spec: dict):
     model.meta["area_exact"] = spec.get("area_exact", "")
     model.meta["stipple_count"] = len(spheres)
     model.meta["area_interval"] = [a, b]
+    model.meta["stipple_x_math"] = [round(min(math_x), 3), round(max(math_x), 3)]
     return model
 
 
 def _riemann(spec: dict):
     plate = Plate(spec)
+    _expand_plot(plate)
     which = spec["riemann"]
     info = riemann_heights(which)
-    mapper, _xs, _ys = _curve(plate, "x^2", "curve")
+    # Rectangles first, then the cord, so the curve is the taller texture.
+    mapper = plate.mapper()
     dx = info["dx"]
     a = info["a"]
     rects = []
+    gap = 2.2
+    prev_length = 0.0
     for i, (sample, height) in enumerate(zip(info["samples"], info["heights"])):
         left = a + i * dx
         right = left + dx
         px0, axis_y = mapper.xy(left, 0.0)
         px1, _ = mapper.xy(right, 0.0)
-        _, top_y = mapper.xy(left, height)
-        inset = 0.85
         xa, xb = sorted((px0, px1))
-        xa += inset
-        xb -= inset
-        ya, yb = sorted((axis_y, top_y))
-        if yb - ya < 1.8:
-            yb = ya + 1.8
-        plate.add(box(xa, ya, plate.h - 0.15, xb - xa, yb - ya, 1.45), "rect")
-        plate.block([[xa, ya], [xb, ya], [xb, yb], [xa, yb], [xa, ya]], 1.8)
-        plate.plan.append(("rect", (xa, ya, xb, yb), "rect"))
-        rects.append({"sample": sample, "height": height, "x0": xa, "x1": xb, "y0": ya, "y1": yb})
+        xa += gap / 2
+        xb -= gap / 2
+        if xb - xa < 6.0:
+            raise RuntimeError(f"{spec['id']} rectangle is narrower than 6 mm")
+        if height <= 1e-9:
+            # The cord leaves the axis inside this interval, so a short filled
+            # bar is hidden under it. The frame's top rail clears the cord at
+            # the right edge of the interval, with 2 mm to spare.
+            math_right = right - (gap / 2) / mapper.sx
+            curve_y = axis_y + (math_right ** 2) * mapper.sy
+            rail_bottom = curve_y + SPEC["cord_radius"] + 2.0
+            ya, yb = axis_y, rail_bottom + 2.6
+            _zero_frame(plate, xa, xb, ya, yb)
+            kind = "zero-marker"
+        else:
+            _, top_y = mapper.xy(left, height)
+            ya, yb = axis_y, top_y
+            if yb < ya:
+                ya, yb = yb, ya
+            # A filled rectangle is at least 6 mm, and at least 3 mm taller
+            # than the previous one, so neighboring rectangles stay distinct.
+            if yb - ya < 6.0:
+                yb = ya + 6.0
+            if yb - ya < prev_length + 3.0:
+                yb = ya + prev_length + 3.0
+            plate.add(box(xa, ya, plate.h - 0.15, xb - xa, yb - ya, 1.2), "rect")
+            kind = "bar"
+        plate.block([[xa, ya], [xb, ya], [xb, yb], [xa, yb], [xa, ya]], 1.6)
+        plate.plan.append(("rect", (xa, ya, xb, yb), kind))
+        prev_length = yb - ya
+        rects.append(
+            {
+                "sample": sample,
+                "height": height,
+                "kind": kind,
+                "width_mm": round(xb - xa, 3),
+                "length_mm": round(yb - ya, 3),
+                "gap_mm": gap,
+            }
+        )
+    _curve(plate, "x^2", "curve")
     x_at, y_at = plate.add_axes(mapper)
     if spec.get("origin", True):
         plate.add_origin(mapper)
@@ -177,7 +235,35 @@ def _riemann(spec: dict):
         "integral_exact": "64/3",
     }
     model.meta["rectangles"] = len(rects)
+    model.meta["rectangle_geometry"] = rects
     return model
+
+
+def _zero_frame(plate: Plate, xa: float, xb: float, ya: float, yb: float) -> None:
+    """Open rectangle for a zero Riemann height.
+
+    The top rail clears the cord. Posts come down toward the axis. Domes on
+    the rail keep this from feeling like the smooth slab of a positive height.
+    """
+    stroke = 2.6
+    z0 = plate.h - 0.15
+    depth = 1.15
+    rail_y = yb - stroke
+    plate.add(box(xa, rail_y, z0, xb - xa, stroke, depth), "stipple")
+    post_h = rail_y - (ya + 1.2)
+    if post_h > 1.0:
+        plate.add(box(xa, ya + 1.2, z0, stroke, post_h, depth), "stipple")
+        plate.add(box(xb - stroke, ya + 1.2, z0, stroke, post_h, depth), "stipple")
+    parts = []
+    radius = 1.3
+    z = plate.h + 0.45
+    x = xa + radius + 0.6
+    while x <= xb - radius - 0.4:
+        parts.append(m3d.Manifold.sphere(radius, 12).translate((x, rail_y + stroke / 2, z)))
+        x += 3.4
+    if len(parts) < 3:
+        raise RuntimeError("zero-height frame has fewer than 3 rail domes")
+    plate.add(unite(parts), "stipple")
 
 
 def _ring(mapper, radius: float, steps: int = 96):
@@ -187,32 +273,33 @@ def _ring(mapper, radius: float, steps: int = 96):
 
 def _polar(spec: dict):
     plate = Plate(spec)
+    _expand_plot(plate)
     mapper = plate.mapper()
     r_max = float(spec["r_max"])
-    rings = spec.get("rings") or [0.5, 1.0]
+    rings = spec.get("rings") or [1.0]
     for radius in rings:
         if radius <= 0 or radius > r_max + 1e-9:
             continue
-        plate.draw_texture(_ring(mapper, radius), "axis")
-    # Rays and a longer tick at the four compass angles. Theta 0 is to the right.
+        plate.draw_texture(_ring(mapper, radius), "grid")
+    # Eight low spokes. Theta 0 is to the right. The spoke is the angle mark.
     for deg in range(0, 360, 45):
         theta = math.radians(deg)
-        end_r = r_max
-        start = mapper.xy(0.0, 0.0)
-        end = mapper.xy(end_r * math.cos(theta), end_r * math.sin(theta))
-        plate.draw_texture(np.array([start, end]), "axis")
-        # A short cross tick at the rim, so the angle is a mark and not only a ray.
-        normal = np.array([-math.sin(theta), math.cos(theta)])
-        rim = np.array(end)
-        half = 3.2 if deg % 90 == 0 else 1.8
-        # normal is in math units; convert a plate-millimeter offset.
-        step = np.array(mapper.xy(normal[0], normal[1])) - np.array(mapper.xy(0.0, 0.0))
-        step = step / max(np.linalg.norm(step), 1e-9)
-        plate.draw_texture(np.vstack([rim - step * half, rim + step * half]), "axis")
+        end = mapper.xy(r_max * math.cos(theta), r_max * math.sin(theta))
+        plate.draw_texture(np.array([mapper.xy(0.0, 0.0), end]), "grid")
         if deg % 90 == 0:
-            label_r = r_max + 0.28
-            anchor = mapper.xy(label_r * math.cos(theta), label_r * math.sin(theta))
-            plate.try_braille(str(deg), "number", False, anchor, [(1, 0), (-1, 0), (0, 1), (0, -1)], f"angle-{deg}")
+            if deg == 270:
+                anchor = mapper.xy(-0.7, -(r_max + 0.05))
+                prefs = [(0, -1), (-1, -1), (-1, 0), (1, -1)]
+            elif deg == 90:
+                anchor = mapper.xy(0.2, r_max + 0.22)
+                prefs = [(0, 1), (1, 1), (-1, 1)]
+            elif deg == 0:
+                anchor = mapper.xy(r_max + 0.28, 0.2)
+                prefs = [(1, 0), (1, 1), (1, -1)]
+            else:
+                anchor = mapper.xy(-(r_max + 0.28), 0.2)
+                prefs = [(-1, 0), (-1, 1), (-1, -1)]
+            plate.try_braille(str(deg), "number", False, anchor, prefs, f"angle-{deg}")
     curve = spec["polar"]
     thetas = np.linspace(0, 2 * math.pi, 480, endpoint=True)
     pts = []
@@ -263,6 +350,11 @@ def _polar_r(curve: str, theta: float) -> float:
 
 def _parametric(spec: dict):
     plate = Plate(spec)
+    _expand_plot(plate)
+    # Square plot on the left, so the word "start" has a margin on the right.
+    y0 = plate.data[1]
+    side = min(plate.data[3] - y0, 64.0)
+    plate.data = [20.0, y0, 20.0 + side, y0 + side]
     mapper = plate.mapper()
     ts = np.linspace(0, 2 * math.pi, 400, endpoint=True)
     xs = np.cos(ts)
@@ -288,7 +380,14 @@ def _parametric(spec: dict):
     plate.add(m3d.Manifold.sphere(SPEC_BEAD, 16).translate((sx, sy, plate.h + 0.35)), "beads")
     plate.block([[sx, sy]], SPEC_BEAD + 2.2)
     plate.plan.append(("dot", sx, sy, SPEC_BEAD))
-    plate.try_braille("start", "word", False, (sx, sy), [(1, 0), (1, -1), (0, -1), (1, 1), (-1, 0)], "start")
+    plate.try_braille(
+        "start",
+        "word",
+        False,
+        (sx, sy),
+        [(1, 0), (1, 1), (1, -1), (0, 1), (0, -1)],
+        "start",
+    )
     x_at, y_at = plate.add_axes(mapper)
     if spec.get("origin", True):
         plate.add_origin(mapper)
@@ -319,6 +418,7 @@ def _small_arrow(plate: Plate, base: np.ndarray, direction: np.ndarray):
 
 def _scatter(spec: dict):
     plate = Plate(spec)
+    _expand_plot(plate)
     # The title names the plot. This second label says the points are not measurements.
     title_box = plate.print_boxes[-1]
     # Cap 6.2 keeps the capital I stem above 1.5 mm. "SCATTER" ends near x = 67.
@@ -330,16 +430,20 @@ def _scatter(spec: dict):
     fit = least_squares()
     xs = np.array(SCATTER_X, dtype=float)
     ys = np.array(SCATTER_Y, dtype=float)
+    dome_r = 1.7
+    centers = []
     for x, y in zip(xs, ys):
         px, py = mapper.xy(float(x), float(y))
-        plate.add(cone(px, py, plate.h - 0.15, 2.15, 4.3), "point")
-        plate.block([[px, py]], 4.2)
-        plate.plan.append(("dot", px, py, 2.15))
-    line_x = np.linspace(plate.spec["xmin"], plate.spec["xmax"], 80)
+        plate.add(m3d.Manifold.sphere(dome_r, 16).translate((px, py, plate.h + 0.55)), "point")
+        plate.block([[px, py]], dome_r + 2.4)
+        plate.plan.append(("dot", px, py, dome_r))
+        centers.append(np.array([px, py]))
+    line_x = np.linspace(max(plate.spec["xmin"], 0.2), min(plate.spec["xmax"], 9.0), 120)
     line_y = fit["slope"] * line_x + fit["intercept"]
     mapped = np.array([mapper.xy(x, y) for x, y in zip(line_x, line_y)])
     for run in clip_polyline(mapped, tuple(plate.data)):
-        plate.draw_texture(run, "hatch")
+        for piece in _split_around(run, centers, dome_r + 3.0):
+            plate.draw_texture(piece, "hatch")
     plate.tracks.append({"name": "points", "x": xs, "y": ys, "texture": "point", "discrete": True})
     plate.tracks.append({"name": "line", "x": line_x, "y": line_y, "texture": "hatch", "discrete": False})
     x_at, y_at = plate.add_axes(mapper)
@@ -361,6 +465,23 @@ def _scatter(spec: dict):
     return model
 
 
+def _split_around(run: np.ndarray, centers: list, radius: float) -> list:
+    """Drop the part of a polyline that comes within ``radius`` of a point."""
+    pieces = []
+    current = []
+    for point in run:
+        hit = any(float(np.linalg.norm(point - center)) < radius for center in centers)
+        if hit:
+            if len(current) >= 2:
+                pieces.append(np.array(current))
+            current = []
+        else:
+            current.append(point)
+    if len(current) >= 2:
+        pieces.append(np.array(current))
+    return pieces
+
+
 def _number_label(plate: Plate, text: str, cx: float, dot1: float, name: str):
     cells = cells_for(text, "number", True, code=plate._code())
     plate._braille(text, "number", True, cx - cell_width(len(cells)) / 2, dot1, name=name, force=False)
@@ -368,41 +489,67 @@ def _number_label(plate: Plate, text: str, cx: float, dot1: float, name: str):
 
 def _histogram(spec: dict):
     plate = Plate(spec)
+    _expand_plot(plate)
     x0, y0, x1, y1 = plate.data
     kind = spec["histogram"]
     sample_n = None if kind == "population" else int(spec["sample_n"])
-    # n = 1 is the population again, on the same five values. Larger n is binned.
-    unbinned = kind == "population" or sample_n == 1
-    if unbinned:
-        rows = [{"center": row["x"], "probability": row["probability"]} for row in population_bars()]
+    if kind == "population":
+        rows = [{"center": float(row["x"]), "probability": row["probability"]} for row in population_bars()]
     else:
-        rows = [{"center": row["center"], "probability": row["probability"]} for row in binned_mean(sample_n)]
-    if not rows:
-        raise RuntimeError(f"{spec['id']} histogram is empty")
+        rows = [
+            {"center": row["center"], "probability": row["probability"]}
+            for row in binned_mean(sample_n, width=SAMPLING_BIN_WIDTH, cutoff=SAMPLING_CUTOFF)
+        ]
+    if len(rows) < 4:
+        raise RuntimeError(f"{spec['id']} histogram does not have enough bars to show the shape")
+    # Length in the plate plane, upward from a baseline. Same millimeters per
+    # probability on the population and on n = 1, 5, and 30.
+    scale = float(SAMPLING_SCALE)
+    baseline = y0 + 16.0
+    full = y1 - 6.0 - baseline
+    if full < 36.0:
+        raise RuntimeError(f"{spec['id']} bar scale is shorter than 36 mm")
+    left = x0 + 14.0
+    right = x1 - 2.0
     span = 4.0
-    pmax = max(row["probability"] for row in rows)
-    front = y0 + 16.0
-    depth = 16.0
+    slot = (right - left) / (span / float(SAMPLING_BIN_WIDTH))
+    gap = 2.05
+    bar_w = slot - gap
+    if bar_w < 2.0 or gap < 2.0:
+        raise RuntimeError(f"{spec['id']} bars would be {bar_w:.2f} mm wide with a {gap:.2f} mm gap")
     heights = []
     centers = []
     probs = []
-    bar_w = 6.2 if unbinned else 6.6
     for row in rows:
-        cx = x0 + (float(row["center"]) / span) * (x1 - x0)
-        h = max(1.7, 16.0 * (row["probability"] / pmax))
-        plate.add(box(cx - bar_w / 2, front, plate.h - 0.15, bar_w, depth, h + 0.15), "bar")
-        plate.block([[cx, front], [cx, front + depth]], bar_w / 2 + 1.6)
-        plate.plan.append(("rect", (cx - bar_w / 2, front, cx + bar_w / 2, front + depth), "bar"))
-        heights.append(round(h, 3))
+        length = full * (float(row["probability"]) / scale)
+        if length < 2.4:
+            length = 2.4
+        cx = left + (float(row["center"]) / span) * (right - left)
+        plate.add(box(cx - bar_w / 2, baseline, plate.h - 0.15, bar_w, length, 1.15), "bar")
+        if length >= 7.0:
+            bumps = []
+            y = baseline + 2.4
+            while y < baseline + length - 1.6:
+                bumps.append(m3d.Manifold.sphere(0.7, 10).translate((cx, y, plate.h + 0.85)))
+                y += 3.4
+            if bumps:
+                plate.add(unite(bumps), "stipple")
+        plate.block([[cx, baseline], [cx, baseline + length]], bar_w / 2 + 1.2)
+        plate.plan.append(("rect", (cx - bar_w / 2, baseline, cx + bar_w / 2, baseline + length), "bar"))
+        heights.append(round(length, 3))
         centers.append(row["center"])
         probs.append(row["probability"])
-    # Numbers sit in front of the blocks, same idea as the binomial plate.
-    # Unbinned plates name every value. Binned plates name 0, 1, 2, 3, and 4.
-    labels = [0, 1, 2, 3, 4]
-    for value in labels:
-        cx = x0 + (value / span) * (x1 - x0)
-        _number_label(plate, str(value), cx, y0 + 7.0, f"bin-{value}")
-    plate.draw_texture([(x0, front + depth + 4.0), (x1, front + depth + 4.0)], "axis")
+    plate.draw_texture([(left - 6.0, baseline), (right + 2.0, baseline)], "axis")
+    # A few y ticks on the shared scale. 50 is probability 1/2. 25 is 1/4.
+    for prob, text in ((0.25, "25"), (0.50, "50")):
+        ty = baseline + full * (prob / scale)
+        plate.draw_texture([(left - 8.0, ty), (left - 2.5, ty)], "axis")
+        plate._print(text, 6.5, ty - 1.5, 6.0, 14.0)
+        plate._braille(text, "number", True, 6.2, ty - 12.5, f"y-{text}", force=False)
+    for value in (0, 1, 2, 3, 4):
+        cx = left + (value / span) * (right - left)
+        plate.draw_texture([(cx, baseline - 3.2), (cx, baseline + 1.2)], "axis")
+        _number_label(plate, str(value), cx, y0 + 6.5, f"bin-{value}")
     plate.tracks.append(
         {
             "name": "bars",
@@ -425,8 +572,14 @@ def _histogram(spec: dict):
         "variance_exact": str(population_variance() if kind == "population" else moments["variance"]),
         "centers": centers,
         "probabilities": probs,
+        "bar_lengths_mm": heights,
         "bar_heights_mm": heights,
-        "height_note": "Each plate scales its tallest bar to about 16 mm. Heights cannot be compared across plates. A positive bin is at least 1.7 mm. Bins under probability 0.005 are omitted.",
+        "mm_per_probability": round(full / scale, 3),
+        "scale_probability": scale,
+        "baseline_y_mm": round(baseline, 3),
+        "bar_width_mm": round(bar_w, 3),
+        "bar_gap_mm": round(slot - bar_w, 3),
+        "height_note": "Bar length, measured up the plate from the baseline, is probability on one shared scale: 50 percent is full length. The population plate and the n = 1, 5, and 30 plates use that scale. A bar shorter than 2.4 mm is drawn at 2.4 mm. Bins under probability 0.01 are omitted.",
         "method": "exact integer convolution of the weights (9, 5, 3, 2, 1); no random seed",
     }
     if kind != "population":

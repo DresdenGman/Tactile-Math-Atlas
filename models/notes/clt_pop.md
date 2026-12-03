@@ -4,13 +4,13 @@ A right-skewed population on the values 0, 1, 2, 3, and 4. The weights are 9, 5,
 
 Formula: made-up skewed population on 0, 1, 2, 3, 4
 
-Weights 9, 5, 3, 2, 1 on the values 0, 1, 2, 3, 4. The mean is 21/20 = 1.05. The variance is 579/400 = 1.4475. Bar height is probability scaled to this plate, with a 1.7 mm floor, so the short bar is still present and a little exaggerated. These four plates are full plates, not swap-frame tiles, so the bars and the numerals fit. AP Statistics, CED Effective Fall 2026, Unit 2: Probability, Random Variables, and Probability Distributions, topic 2.12 Sampling Distributions and the Central Limit Theorem. The Fall 2019 CED put sampling distributions for sample means in Unit 5, topic 5.7.
+Weights 9, 5, 3, 2, 1 on the values 0, 1, 2, 3, 4. The mean is 21/20 = 1.05. The variance is 579/400 = 1.4475. Bar length, up the plate from a baseline, is the probability. The same scale is used on this plate and on the n = 1, 5, and 30 plates: the upper tick is 50 percent. These are full plates, not swap-frame tiles. AP Statistics, CED Effective Fall 2026, Unit 2, topic 2.12. The Fall 2019 CED put sampling distributions for sample means in Unit 5, topic 5.7.
 
 ## Print
 
 - Process: FDM. A 0.4 mm nozzle, 0.16 mm or 0.20 mm layers, PLA.
 - Orientation: label side up. The dovetails and the notch are designed for that orientation. No supports.
-- Bounding box, including the right-hand tongues: 125.2 by 120.0 by 20.0 mm.
+- Bounding box, including the right-hand tongues: 125.2 by 120.0 by 5.7 mm.
 - Optional color change at z = 4.00 mm, so everything above the slab is a second, high-contrast filament. One pause colors the cord, the braille, and the large print together.
 - Braille sits on the top face. Do not mirror the plate.
 - Walls: 4 perimeters. Top layers: at least 5, so the 0.6 mm dots are solid. Infill 20 percent is enough for the slab.
@@ -19,11 +19,11 @@ Weights 9, 5, 3, 2, 1 on the values 0, 1, 2, 3, 4. The mean is 21/20 = 1.05. The
 
 ## Labels that were placed
 
-title, bin-0, bin-1, bin-2, bin-3, bin-4
+title, y-25, bin-0, bin-1, bin-2, bin-3
 
 ## Labels that did not fit
 
-(none)
+y-50, bin-4
 
 ## Course
 

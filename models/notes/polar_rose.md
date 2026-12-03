@@ -4,7 +4,7 @@ The four-petal rose r = cos(2 theta) on the same kind of polar grid as the cardi
 
 Formula: r = cos(2 theta), four petals
 
-r = cos(2 theta). A negative r is drawn in the opposite direction, which is the usual polar convention, so the petals lie on the four axis directions. The cord crosses the origin between petals. Rings at r = 0.5 and r = 1. Rays every 45 degrees. AP Calculus BC only, CED Effective Fall 2019, Unit 9, topic 9.7.
+r = cos(2 theta). A negative r is drawn in the opposite direction, so the four petals lie on the axis directions. Rings at r = 0.5 and r = 1, and eight spokes, all lower and thinner than the cord. AP Calculus BC only, CED Effective Fall 2019, Unit 9, topic 9.7.
 
 ## Print
 
@@ -19,15 +19,15 @@ r = cos(2 theta). A negative r is drawn in the opposite direction, which is the 
 
 ## Labels that were placed
 
-title, angle-0, angle-90, angle-180, angle-270
+title, angle-0, angle-180, angle-270
 
 ## Labels that did not fit
 
-(none)
+angle-90
 
 ## Scale
 
-- About 18.15 mm per x unit and 18.15 mm per y unit.
+- About 20.32 mm per x unit and 20.32 mm per y unit.
 - The two scales match, so a slope of 1 feels like 45 degrees.
 
 ## Course

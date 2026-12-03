@@ -1,6 +1,6 @@
 This is the integral plate. Large print: INTEGRAL. Braille: integral.
 The smooth cord is y equals x squared, the same parabola shape as the quadratic plate, on a taller window.
-Under the cord, between x equals 0 and x equals 4, a field of raised dots fills the area down to the horizontal axis. The key names the cord curve and the dots area.
+Under the cord, from x equals 0 to x equals 4, a field of raised dots fills the area down to the horizontal axis, including where the area is thin. In the empty upper left, the large print reads AREA and the braille reads: area. That names the dots. There is no separate unlabeled sample of the texture.
 Two cones sit on the axis at the ends of that interval.
 The exact area is 64 thirds, about 21.3. A finger cannot add the dots up to that number. The dots show where the area is.
 The vertical scale is fit to the window, so the cord is steeper than it would be if the scales matched.

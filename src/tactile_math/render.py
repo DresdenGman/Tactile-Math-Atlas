@@ -19,6 +19,7 @@ COLORS = {
     "text": np.array([0.05, 0.05, 0.07]),
     "braille": np.array([0.04, 0.04, 0.06]),
     "axis": np.array([0.08, 0.09, 0.11]),
+    "grid": np.array([0.45, 0.42, 0.38]),
     "arrow": np.array([0.08, 0.09, 0.11]),
     "tick": np.array([0.08, 0.09, 0.11]),
     "cord": np.array([0.05, 0.22, 0.78]),

@@ -1,10 +1,10 @@
 # LEFT SUM
 
-Four flat rectangles for the left Riemann sum of y = x^2 on [0, 4]. The sum is 14, under the exact area 64/3.
+Four rectangles for the left Riemann sum of y = x^2 on [0, 4]. The sum is 14, under the exact area 64/3. The zero-height interval is an open frame above the cord, not a missing bar.
 
 Formula: left Riemann sum of x^2 on [0, 4], n = 4
 
-Same curve and window as the integral plate. Four subintervals of width 1. Each rectangle's height is the function at the left endpoint: 0, 1, 4, and 9. The sum is 14. The first rectangle has height 0, so that interval is only a low strip. The cord is the curve and is a different texture from the flat tops. AP Calculus AB and BC, CED Effective Fall 2019, Unit 6: Integration and Accumulation of Change, topic 6.2 Approximating Areas with Riemann Sums.
+Same curve and window as the integral plate. Four subintervals of width 1, with a gap of at least 2 mm between rectangles. True heights at the left endpoint are 0, 1, 4, and 9. The sum is 14. The zero interval is an open stippled frame whose top rail clears the cord; it is not a positive bar. A filled rectangle shorter than 6 mm is drawn at 6 mm, and each filled rectangle is at least 3 mm taller than the one before it, so the height-1 and height-4 rectangles are a little taller than the true values. The cord is round and taller than the slabs. AP Calculus AB and BC, CED Effective Fall 2019, Unit 6, topic 6.2 Approximating Areas with Riemann Sums.
 
 ## Print
 
@@ -19,15 +19,15 @@ Same curve and window as the integral plate. Four subintervals of width 1. Each 
 
 ## Labels that were placed
 
-title, key-curve, axis-x, axis-y, x:1, x:2, y:4, y:8
+title, axis-x, x:1, y:4, y:8, y:16
 
 ## Labels that did not fit
 
-x:3, x:4, y:16
+axis-y, x:2, x:3, x:4
 
 ## Scale
 
-- About 16.40 mm per x unit and 1.81 mm per y unit.
+- About 19.60 mm per x unit and 3.11 mm per y unit.
 - The two scales are not equal. The shape was fit to the window. See the math note.
 
 ## Course

@@ -338,6 +338,10 @@ class Plate:
         elif texture == "axis":
             self.add(ribbon(pts, SPEC["axis_width"], SPEC["axis_height"], z_embed), "axis")
             pad = SPEC["axis_width"] / 2 + 2.2
+        elif texture == "grid":
+            # Lower and thinner than an axis, so a polar grid is not the curve.
+            self.add(ribbon(pts, 1.15, 0.65, z_embed), "grid")
+            pad = 1.6
         elif texture == "point":
             mid = pts[len(pts) // 2]
             self.add(cone(float(mid[0]), float(mid[1]), self.h - 0.15, 2.1, 4.0), "point")
@@ -446,7 +450,7 @@ class Plate:
         )
 
     def finish(self) -> Model:
-        order = ["base", "home", "window", "scale", "text", "braille", "axis", "arrow", "stipple", "rect", "hatch", "beads", "bar", "cord", "origin", "point", "surface", "post", "pin"]
+        order = ["base", "home", "window", "scale", "text", "braille", "grid", "axis", "arrow", "stipple", "rect", "hatch", "beads", "bar", "cord", "origin", "point", "surface", "post", "pin"]
         parts = []
         for role in order:
             if self.buckets.get(role):

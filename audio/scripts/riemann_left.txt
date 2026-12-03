@@ -1,6 +1,6 @@
 This is the left sum. Large print: LEFT SUM. Braille: left sum.
 The smooth cord is y equals x squared, the same curve as the integral plate, in the same window.
-Four flat rectangles stand on the axis from 0 to 4. Each one takes its height from the left end of its interval. The heights are 0, 1, 4, and 9. The first interval is only a low strip, because the height there is zero.
+Four rectangles stand on the axis from 0 to 4, with a gap between them you can feel. Each one takes its height from the left end of its interval. The true heights are 0, 1, 4, and 9. The first interval is an open frame, not a filled block, because the height there is zero. The top of the frame sits above the cord, with domes along that rail, so the interval is not hidden under the curve. A filled rectangle shorter than 6 millimeters is drawn at 6. Each filled rectangle is at least 3 millimeters taller than the one before it, so the height-1 and height-4 rectangles are a little taller than the true values. The cord is round and taller than the flat tops.
 The rectangles are flat on top. The cord is round and taller. Where the cord rises above a flat top, the rectangle is under the curve.
 The sum of the four areas is 14. The exact area on the integral plate is 64 thirds, about 21.3, so this sum is short.
 The tone file plays the cord, then four notes for the four heights.

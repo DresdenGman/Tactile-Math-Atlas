@@ -302,17 +302,16 @@ Large print: INTEGRAL. Title braille source: integral. Kind: area. Config `numer
 | Name | Status | Text | Mode | Number sign | Dot numbers | Braille |
 |---|---|---|---|---|---|---|
 | title | placed | integral | word | no | 2-4 / 1-3-4-5 / 2-3-4-5 / 1-5 / 1-2-4-5 / 1-2-3-5 / 1 / 1-2-3 | ⠊⠝⠞⠑⠛⠗⠁⠇ |
-| key-curve | placed | curve | word | no | 1-4 / 1-3-6 / 1-2-3-5 / 1-2-3-6 / 1-5 | ⠉⠥⠗⠧⠑ |
-| key-area | placed | area | word | no | 1 / 1-2-3-5 / 1-5 / 1 | ⠁⠗⠑⠁ |
+| area-key | placed | area | word | no | 1 / 1-2-3-5 / 1-5 / 1 | ⠁⠗⠑⠁ |
 | axis-x | placed | x | letter | no | 6 / 1-3-4-6 | ⠠⠭ |
-| axis-y | placed | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
+| axis-y | dropped | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
 | x:1 | placed | 1 | number | no | 1 | ⠁ |
-| x:2 | placed | 2 | number | no | 1-2 | ⠃ |
+| x:2 | dropped | 2 | number | no | 1-2 | ⠃ |
 | x:3 | dropped | 3 | number | no | 1-4 | ⠉ |
 | x:4 | dropped | 4 | number | no | 1-4-5 | ⠙ |
 | y:4 | placed | 4 | number | no | 1-4-5 | ⠙ |
 | y:8 | placed | 8 | number | no | 1-2-5 | ⠓ |
-| y:16 | dropped | 16 | number | no | 1 / 1-2-4 | ⠁⠋ |
+| y:16 | placed | 16 | number | no | 1 / 1-2-4 | ⠁⠋ |
 
 ### riemann_left
 
@@ -321,16 +320,15 @@ Large print: LEFT SUM. Title braille source: left sum. Kind: riemann. Config `nu
 | Name | Status | Text | Mode | Number sign | Dot numbers | Braille |
 |---|---|---|---|---|---|---|
 | title | placed | left sum | word | no | 1-2-3 / 1-5 / 1-2-4 / 2-3-4-5 / (space) / 2-3-4 / 1-3-6 / 1-3-4 | ⠇⠑⠋⠞⠀⠎⠥⠍ |
-| key-curve | placed | curve | word | no | 1-4 / 1-3-6 / 1-2-3-5 / 1-2-3-6 / 1-5 | ⠉⠥⠗⠧⠑ |
 | axis-x | placed | x | letter | no | 6 / 1-3-4-6 | ⠠⠭ |
-| axis-y | placed | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
+| axis-y | dropped | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
 | x:1 | placed | 1 | number | no | 1 | ⠁ |
-| x:2 | placed | 2 | number | no | 1-2 | ⠃ |
+| x:2 | dropped | 2 | number | no | 1-2 | ⠃ |
 | x:3 | dropped | 3 | number | no | 1-4 | ⠉ |
 | x:4 | dropped | 4 | number | no | 1-4-5 | ⠙ |
 | y:4 | placed | 4 | number | no | 1-4-5 | ⠙ |
 | y:8 | placed | 8 | number | no | 1-2-5 | ⠓ |
-| y:16 | dropped | 16 | number | no | 1 / 1-2-4 | ⠁⠋ |
+| y:16 | placed | 16 | number | no | 1 / 1-2-4 | ⠁⠋ |
 
 ### riemann_right
 
@@ -339,16 +337,15 @@ Large print: RIGHT SUM. Title braille source: right sum. Kind: riemann. Config `
 | Name | Status | Text | Mode | Number sign | Dot numbers | Braille |
 |---|---|---|---|---|---|---|
 | title | placed | right sum | word | no | 1-2-3-5 / 2-4 / 1-2-4-5 / 1-2-5 / 2-3-4-5 / (space) / 2-3-4 / 1-3-6 / 1-3-4 | ⠗⠊⠛⠓⠞⠀⠎⠥⠍ |
-| key-curve | placed | curve | word | no | 1-4 / 1-3-6 / 1-2-3-5 / 1-2-3-6 / 1-5 | ⠉⠥⠗⠧⠑ |
 | axis-x | placed | x | letter | no | 6 / 1-3-4-6 | ⠠⠭ |
-| axis-y | placed | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
+| axis-y | dropped | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
 | x:1 | placed | 1 | number | no | 1 | ⠁ |
-| x:2 | placed | 2 | number | no | 1-2 | ⠃ |
+| x:2 | dropped | 2 | number | no | 1-2 | ⠃ |
 | x:3 | dropped | 3 | number | no | 1-4 | ⠉ |
 | x:4 | dropped | 4 | number | no | 1-4-5 | ⠙ |
 | y:4 | placed | 4 | number | no | 1-4-5 | ⠙ |
 | y:8 | placed | 8 | number | no | 1-2-5 | ⠓ |
-| y:16 | dropped | 16 | number | no | 1 / 1-2-4 | ⠁⠋ |
+| y:16 | placed | 16 | number | no | 1 / 1-2-4 | ⠁⠋ |
 
 ### riemann_mid
 
@@ -357,16 +354,15 @@ Large print: MID SUM. Title braille source: mid sum. Kind: riemann. Config `nume
 | Name | Status | Text | Mode | Number sign | Dot numbers | Braille |
 |---|---|---|---|---|---|---|
 | title | placed | mid sum | word | no | 1-3-4 / 2-4 / 1-4-5 / (space) / 2-3-4 / 1-3-6 / 1-3-4 | ⠍⠊⠙⠀⠎⠥⠍ |
-| key-curve | placed | curve | word | no | 1-4 / 1-3-6 / 1-2-3-5 / 1-2-3-6 / 1-5 | ⠉⠥⠗⠧⠑ |
 | axis-x | placed | x | letter | no | 6 / 1-3-4-6 | ⠠⠭ |
-| axis-y | placed | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
+| axis-y | dropped | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
 | x:1 | placed | 1 | number | no | 1 | ⠁ |
-| x:2 | placed | 2 | number | no | 1-2 | ⠃ |
+| x:2 | dropped | 2 | number | no | 1-2 | ⠃ |
 | x:3 | dropped | 3 | number | no | 1-4 | ⠉ |
 | x:4 | dropped | 4 | number | no | 1-4-5 | ⠙ |
 | y:4 | placed | 4 | number | no | 1-4-5 | ⠙ |
 | y:8 | placed | 8 | number | no | 1-2-5 | ⠓ |
-| y:16 | dropped | 16 | number | no | 1 / 1-2-4 | ⠁⠋ |
+| y:16 | placed | 16 | number | no | 1 / 1-2-4 | ⠁⠋ |
 
 ### polar_cardioid
 
@@ -376,9 +372,9 @@ Large print: CARDIOID. Title braille source: cardioid. Kind: polar. Config `nume
 |---|---|---|---|---|---|---|
 | title | placed | cardioid | word | no | 1-4 / 1 / 1-2-3-5 / 1-4-5 / 2-4 / 1-3-5 / 2-4 / 1-4-5 | ⠉⠁⠗⠙⠊⠕⠊⠙ |
 | angle-0 | placed | 0 | number | no | 2-4-5 | ⠚ |
-| angle-90 | placed | 90 | number | no | 2-4 / 2-4-5 | ⠊⠚ |
+| angle-90 | dropped | 90 | number | no | 2-4 / 2-4-5 | ⠊⠚ |
 | angle-180 | placed | 180 | number | no | 1 / 1-2-5 / 2-4-5 | ⠁⠓⠚ |
-| angle-270 | dropped | 270 | number | no | 1-2 / 1-2-4-5 / 2-4-5 | ⠃⠛⠚ |
+| angle-270 | placed | 270 | number | no | 1-2 / 1-2-4-5 / 2-4-5 | ⠃⠛⠚ |
 
 ### polar_rose
 
@@ -388,7 +384,7 @@ Large print: ROSE. Title braille source: rose. Kind: polar. Config `numeric_indi
 |---|---|---|---|---|---|---|
 | title | placed | rose | word | no | 1-2-3-5 / 1-3-5 / 2-3-4 / 1-5 | ⠗⠕⠎⠑ |
 | angle-0 | placed | 0 | number | no | 2-4-5 | ⠚ |
-| angle-90 | placed | 90 | number | no | 2-4 / 2-4-5 | ⠊⠚ |
+| angle-90 | dropped | 90 | number | no | 2-4 / 2-4-5 | ⠊⠚ |
 | angle-180 | placed | 180 | number | no | 1 / 1-2-5 / 2-4-5 | ⠁⠓⠚ |
 | angle-270 | placed | 270 | number | no | 1-2 / 1-2-4-5 / 2-4-5 | ⠃⠛⠚ |
 
@@ -399,13 +395,13 @@ Large print: PARAMETRIC. Title braille source: parametric. Kind: parametric. Con
 | Name | Status | Text | Mode | Number sign | Dot numbers | Braille |
 |---|---|---|---|---|---|---|
 | title | placed | parametric | word | no | 1-2-3-4 / 1 / 1-2-3-5 / 1 / 1-3-4 / 1-5 / 2-3-4-5 / 1-2-3-5 / 2-4 / 1-4 | ⠏⠁⠗⠁⠍⠑⠞⠗⠊⠉ |
-| start | dropped | start | word | no | 2-3-4 / 2-3-4-5 / 1 / 1-2-3-5 / 2-3-4-5 | ⠎⠞⠁⠗⠞ |
+| start | placed | start | word | no | 2-3-4 / 2-3-4-5 / 1 / 1-2-3-5 / 2-3-4-5 | ⠎⠞⠁⠗⠞ |
 | axis-x | placed | x | letter | no | 6 / 1-3-4-6 | ⠠⠭ |
-| axis-y | placed | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
+| axis-y | dropped | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
 | x:-1 | dropped | -1 | number | no | 3-6 / 1 | ⠤⠁ |
-| x:1 | placed | 1 | number | no | 1 | ⠁ |
+| x:1 | dropped | 1 | number | no | 1 | ⠁ |
 | y:-1 | dropped | -1 | number | no | 3-6 / 1 | ⠤⠁ |
-| y:1 | dropped | 1 | number | no | 1 | ⠁ |
+| y:1 | placed | 1 | number | no | 1 | ⠁ |
 
 ### scatter
 
@@ -414,18 +410,16 @@ Large print: SCATTER. Title braille source: scatter. Kind: scatter. Config `nume
 | Name | Status | Text | Mode | Number sign | Dot numbers | Braille |
 |---|---|---|---|---|---|---|
 | title | placed | scatter | word | no | 2-3-4 / 1-4 / 1 / 2-3-4-5 / 2-3-4-5 / 1-5 / 1-2-3-5 | ⠎⠉⠁⠞⠞⠑⠗ |
-| key-point | placed | point | word | no | 1-2-3-4 / 1-3-5 / 2-4 / 1-3-4-5 / 2-3-4-5 | ⠏⠕⠊⠝⠞ |
-| key-line | placed | line | word | no | 1-2-3 / 2-4 / 1-3-4-5 / 1-5 | ⠇⠊⠝⠑ |
 | made-up | placed | made up | word | no | 1-3-4 / 1 / 1-4-5 / 1-5 / (space) / 1-3-6 / 1-2-3-4 | ⠍⠁⠙⠑⠀⠥⠏ |
 | axis-x | placed | x | letter | no | 6 / 1-3-4-6 | ⠠⠭ |
 | axis-y | dropped | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
 | x:2 | dropped | 2 | number | no | 1-2 | ⠃ |
 | x:4 | dropped | 4 | number | no | 1-4-5 | ⠙ |
-| x:6 | dropped | 6 | number | no | 1-2-4 | ⠋ |
+| x:6 | placed | 6 | number | no | 1-2-4 | ⠋ |
 | x:8 | placed | 8 | number | no | 1-2-5 | ⠓ |
 | y:2 | placed | 2 | number | no | 1-2 | ⠃ |
 | y:6 | placed | 6 | number | no | 1-2-4 | ⠋ |
-| y:10 | dropped | 10 | number | no | 1 / 2-4-5 | ⠁⠚ |
+| y:10 | placed | 10 | number | no | 1 / 2-4-5 | ⠁⠚ |
 
 ### clt_pop
 
@@ -434,11 +428,13 @@ Large print: POPULATION. Title braille source: population. Kind: histogram. Conf
 | Name | Status | Text | Mode | Number sign | Dot numbers | Braille |
 |---|---|---|---|---|---|---|
 | title | placed | population | word | no | 1-2-3-4 / 1-3-5 / 1-2-3-4 / 1-3-6 / 1-2-3 / 1 / 2-3-4-5 / 2-4 / 1-3-5 / 1-3-4-5 | ⠏⠕⠏⠥⠇⠁⠞⠊⠕⠝ |
+| y-25 | placed | 25 | number | yes | 3-4-5-6 / 1-2 / 1-5 | ⠼⠃⠑ |
+| y-50 | dropped | 50 | number | yes | 3-4-5-6 / 1-5 / 2-4-5 | ⠼⠑⠚ |
 | bin-0 | placed | 0 | number | yes | 3-4-5-6 / 2-4-5 | ⠼⠚ |
 | bin-1 | placed | 1 | number | yes | 3-4-5-6 / 1 | ⠼⠁ |
 | bin-2 | placed | 2 | number | yes | 3-4-5-6 / 1-2 | ⠼⠃ |
 | bin-3 | placed | 3 | number | yes | 3-4-5-6 / 1-4 | ⠼⠉ |
-| bin-4 | placed | 4 | number | yes | 3-4-5-6 / 1-4-5 | ⠼⠙ |
+| bin-4 | dropped | 4 | number | yes | 3-4-5-6 / 1-4-5 | ⠼⠙ |
 
 ### clt_n1
 
@@ -447,11 +443,13 @@ Large print: ONE DRAW. Title braille source: one draw. Kind: histogram. Config `
 | Name | Status | Text | Mode | Number sign | Dot numbers | Braille |
 |---|---|---|---|---|---|---|
 | title | placed | one draw | word | no | 1-3-5 / 1-3-4-5 / 1-5 / (space) / 1-4-5 / 1-2-3-5 / 1 / 2-4-5-6 | ⠕⠝⠑⠀⠙⠗⠁⠺ |
+| y-25 | placed | 25 | number | yes | 3-4-5-6 / 1-2 / 1-5 | ⠼⠃⠑ |
+| y-50 | dropped | 50 | number | yes | 3-4-5-6 / 1-5 / 2-4-5 | ⠼⠑⠚ |
 | bin-0 | placed | 0 | number | yes | 3-4-5-6 / 2-4-5 | ⠼⠚ |
 | bin-1 | placed | 1 | number | yes | 3-4-5-6 / 1 | ⠼⠁ |
 | bin-2 | placed | 2 | number | yes | 3-4-5-6 / 1-2 | ⠼⠃ |
 | bin-3 | placed | 3 | number | yes | 3-4-5-6 / 1-4 | ⠼⠉ |
-| bin-4 | placed | 4 | number | yes | 3-4-5-6 / 1-4-5 | ⠼⠙ |
+| bin-4 | dropped | 4 | number | yes | 3-4-5-6 / 1-4-5 | ⠼⠙ |
 
 ### clt_n5
 
@@ -460,11 +458,13 @@ Large print: FIVE DRAWS. Title braille source: five draws. Kind: histogram. Conf
 | Name | Status | Text | Mode | Number sign | Dot numbers | Braille |
 |---|---|---|---|---|---|---|
 | title | placed | five draws | word | no | 1-2-4 / 2-4 / 1-2-3-6 / 1-5 / (space) / 1-4-5 / 1-2-3-5 / 1 / 2-4-5-6 / 2-3-4 | ⠋⠊⠧⠑⠀⠙⠗⠁⠺⠎ |
+| y-25 | placed | 25 | number | yes | 3-4-5-6 / 1-2 / 1-5 | ⠼⠃⠑ |
+| y-50 | dropped | 50 | number | yes | 3-4-5-6 / 1-5 / 2-4-5 | ⠼⠑⠚ |
 | bin-0 | placed | 0 | number | yes | 3-4-5-6 / 2-4-5 | ⠼⠚ |
 | bin-1 | placed | 1 | number | yes | 3-4-5-6 / 1 | ⠼⠁ |
 | bin-2 | placed | 2 | number | yes | 3-4-5-6 / 1-2 | ⠼⠃ |
 | bin-3 | placed | 3 | number | yes | 3-4-5-6 / 1-4 | ⠼⠉ |
-| bin-4 | placed | 4 | number | yes | 3-4-5-6 / 1-4-5 | ⠼⠙ |
+| bin-4 | dropped | 4 | number | yes | 3-4-5-6 / 1-4-5 | ⠼⠙ |
 
 ### clt_n30
 
@@ -473,11 +473,13 @@ Large print: THIRTY DRAWS. Title braille source: thirty draws. Kind: histogram. 
 | Name | Status | Text | Mode | Number sign | Dot numbers | Braille |
 |---|---|---|---|---|---|---|
 | title | placed | thirty draws | word | no | 2-3-4-5 / 1-2-5 / 2-4 / 1-2-3-5 / 2-3-4-5 / 1-3-4-5-6 / (space) / 1-4-5 / 1-2-3-5 / 1 / 2-4-5-6 / 2-3-4 | ⠞⠓⠊⠗⠞⠽⠀⠙⠗⠁⠺⠎ |
+| y-25 | placed | 25 | number | yes | 3-4-5-6 / 1-2 / 1-5 | ⠼⠃⠑ |
+| y-50 | dropped | 50 | number | yes | 3-4-5-6 / 1-5 / 2-4-5 | ⠼⠑⠚ |
 | bin-0 | placed | 0 | number | yes | 3-4-5-6 / 2-4-5 | ⠼⠚ |
 | bin-1 | placed | 1 | number | yes | 3-4-5-6 / 1 | ⠼⠁ |
 | bin-2 | placed | 2 | number | yes | 3-4-5-6 / 1-2 | ⠼⠃ |
 | bin-3 | placed | 3 | number | yes | 3-4-5-6 / 1-4 | ⠼⠉ |
-| bin-4 | placed | 4 | number | yes | 3-4-5-6 / 1-4-5 | ⠼⠙ |
+| bin-4 | dropped | 4 | number | yes | 3-4-5-6 / 1-4-5 | ⠼⠙ |
 
 ### tile_linear
 

@@ -19,15 +19,15 @@ t runs from 0 to 2 pi. The curve is not a function of x: a vertical line meets i
 
 ## Labels that were placed
 
-title, axis-x, axis-y, x:1
+title, start, axis-x, y:1
 
 ## Labels that did not fit
 
-start, x:-1, y:-1, y:1
+axis-y, x:-1, x:1, y:-1
 
 ## Scale
 
-- About 17.02 mm per x unit and 17.02 mm per y unit.
+- About 19.05 mm per x unit and 19.05 mm per y unit.
 - The two scales match, so a slope of 1 feels like 45 degrees.
 
 ## Course

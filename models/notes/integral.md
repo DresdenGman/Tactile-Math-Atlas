@@ -1,10 +1,10 @@
 # INTEGRAL
 
-The area under y = x^2 from 0 to 4, as a field of raised dots under the cord. The exact area is 64/3.
+The area under y = x^2 from 0 to 4, as a field of raised dots under the cord, from the left cone to the right cone. The exact area is 64/3. Large print and braille in the empty upper left read AREA.
 
 Formula: integral of x^2 from 0 to 4 = 64/3
 
-The cord is y = x^2. The stipple fills the region from the horizontal axis up to the cord, between x = 0 and x = 4. The integral of x^2 on that interval is 64/3, about 21.33. The cones mark the two ends. The vertical scale is fit to the window, so a slope is not 45 degrees. AP Calculus AB and BC, Course and Exam Description, Effective Fall 2019, Unit 6: Integration and Accumulation of Change. The area reading is reused in Unit 8: Applications of Integration.
+The cord is y = x^2. Raised dots fill the region from the axis up to the cord between x = 0 and x = 4, including the thin part near x = 0. Large print AREA and braille area name that texture; they sit in the empty upper left, not as an unlabeled swatch. The integral is 64/3. The cones mark the ends. The vertical scale is fit to the window. AP Calculus AB and BC, Course and Exam Description, Effective Fall 2019, Unit 6: Integration and Accumulation of Change. The area reading is reused in Unit 8: Applications of Integration.
 
 ## Print
 
@@ -19,15 +19,15 @@ The cord is y = x^2. The stipple fills the region from the horizontal axis up to
 
 ## Labels that were placed
 
-title, key-curve, key-area, axis-x, axis-y, x:1, x:2, y:4, y:8
+title, area-key, axis-x, x:1, y:4, y:8, y:16
 
 ## Labels that did not fit
 
-x:3, x:4, y:16
+axis-y, x:2, x:3, x:4
 
 ## Scale
 
-- About 16.40 mm per x unit and 1.81 mm per y unit.
+- About 19.60 mm per x unit and 3.11 mm per y unit.
 - The two scales are not equal. The shape was fit to the window. See the math note.
 
 ## Course

@@ -132,7 +132,7 @@ def test_polar_samples_and_parametric_direction():
     para = build(by_id("parametric"))
     assert para.meta["arrows"][0]["dx"] == pytest.approx(-0.7071, abs=1e-3)
     assert para.meta["arrows"][0]["dy"] == pytest.approx(0.7071, abs=1e-3)
-    assert "start" in para.meta["placed_labels"] or "start" in para.meta["dropped_labels"]
+    assert "start" in para.meta["placed_labels"]
     assert "bead" in "".join(para.meta["textures"]) or "beads" in para.meta["textures"]
 
 
@@ -157,6 +157,45 @@ def test_clt_plates_share_the_mean():
     # The n=30 mound is narrower than the population: fewer occupied positions
     # would be wrong to require, because binning differs. The variance is.
     assert Fraction(n30.meta["histogram"]["sample_variance_exact"]) < Fraction(pop.meta["histogram"]["variance_exact"])
+
+
+def test_area_reaches_the_thin_end_and_rectangles_stay_apart():
+    area = build(by_id("integral"))
+    lo, hi = area.meta["stipple_x_math"]
+    assert lo < 0.5
+    assert hi > 3.5
+    assert "area-key" in area.meta["placed_labels"]
+    for model_id in ("riemann_left", "riemann_right", "riemann_mid"):
+        geoms = build(by_id(model_id)).meta["rectangle_geometry"]
+        assert len(geoms) == 4
+        assert all(row["width_mm"] >= 6 for row in geoms)
+        assert all(row["gap_mm"] >= 2 for row in geoms)
+        lengths = [row["length_mm"] for row in geoms]
+        assert all(b - a >= 2.5 for a, b in zip(lengths, lengths[1:]))
+    left_geoms = build(by_id("riemann_left")).meta["rectangle_geometry"]
+    assert left_geoms[0]["kind"] == "zero-marker"
+    assert left_geoms[0]["length_mm"] >= 7
+
+
+def test_sampling_bars_share_one_scale_and_change_shape():
+    scales = []
+    counts = []
+    for model_id in ("clt_pop", "clt_n1", "clt_n5", "clt_n30"):
+        hist = build(by_id(model_id)).meta["histogram"]
+        scales.append(hist["mm_per_probability"])
+        counts.append(len(hist["probabilities"]))
+        assert hist["bar_gap_mm"] >= 2
+        assert hist["bar_width_mm"] >= 2
+        assert len(set(hist["bar_lengths_mm"])) > 1
+        order = sorted(range(len(hist["probabilities"])), key=lambda i: hist["probabilities"][i])
+        lengths = [hist["bar_lengths_mm"][i] for i in order]
+        assert lengths == sorted(lengths)
+    assert scales[0] == scales[1] == scales[2] == scales[3]
+    assert counts[3] >= 5
+    card = build(by_id("polar_cardioid"))
+    assert "angle-270" in card.meta["placed_labels"]
+    assert "grid" in card.meta["textures"]
+    assert "cord" in card.meta["textures"]
 
 
 def test_course_strings_name_the_ced_units():

@@ -4,13 +4,13 @@ The sampling distribution of the mean for samples of size 1. It matches the popu
 
 Formula: sampling distribution of the mean, n = 1
 
-Computed as the population itself. Mean 21/20, variance 579/400. No random sample was drawn. AP Statistics, CED Effective Fall 2026, Unit 2, topic 2.12. Fall 2019 CED: Unit 5, topic 5.7 Sampling Distributions for Sample Means.
+The same five probabilities as the population, drawn in bins of width 1/5 so the axis matches the n = 5 and n = 30 plates. Bar length uses the shared scale. Mean 21/20, variance 579/400. No random sample was drawn. AP Statistics, CED Effective Fall 2026, Unit 2, topic 2.12. Fall 2019 CED: Unit 5, topic 5.7.
 
 ## Print
 
 - Process: FDM. A 0.4 mm nozzle, 0.16 mm or 0.20 mm layers, PLA.
 - Orientation: label side up. The dovetails and the notch are designed for that orientation. No supports.
-- Bounding box, including the right-hand tongues: 125.2 by 120.0 by 20.0 mm.
+- Bounding box, including the right-hand tongues: 125.2 by 120.0 by 5.7 mm.
 - Optional color change at z = 4.00 mm, so everything above the slab is a second, high-contrast filament. One pause colors the cord, the braille, and the large print together.
 - Braille sits on the top face. Do not mirror the plate.
 - Walls: 4 perimeters. Top layers: at least 5, so the 0.6 mm dots are solid. Infill 20 percent is enough for the slab.
@@ -19,11 +19,11 @@ Computed as the population itself. Mean 21/20, variance 579/400. No random sampl
 
 ## Labels that were placed
 
-title, bin-0, bin-1, bin-2, bin-3, bin-4
+title, y-25, bin-0, bin-1, bin-2, bin-3
 
 ## Labels that did not fit
 
-(none)
+y-50, bin-4
 
 ## Course
 

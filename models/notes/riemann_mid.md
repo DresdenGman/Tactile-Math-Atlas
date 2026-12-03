@@ -4,7 +4,7 @@ Four flat rectangles for the midpoint Riemann sum of y = x^2 on [0, 4]. The sum 
 
 Formula: midpoint Riemann sum of x^2 on [0, 4], n = 4
 
-Heights are the function at the midpoints 0.5, 1.5, 2.5, and 3.5: 0.25, 2.25, 6.25, and 12.25. The sum is 21. The exact integral is 64/3, about 21.33. AP Calculus AB and BC, CED Effective Fall 2019, Unit 6, topic 6.2.
+Heights are the function at the midpoints 0.5, 1.5, 2.5, and 3.5: 0.25, 2.25, 6.25, and 12.25. The sum is 21. The exact integral is 64/3, about 21.33. A filled rectangle shorter than 6 mm is drawn at 6 mm, and each filled rectangle is at least 3 mm taller than the one before it, so the first two are a little taller than those true heights. AP Calculus AB and BC, CED Effective Fall 2019, Unit 6, topic 6.2.
 
 ## Print
 
@@ -19,15 +19,15 @@ Heights are the function at the midpoints 0.5, 1.5, 2.5, and 3.5: 0.25, 2.25, 6.
 
 ## Labels that were placed
 
-title, key-curve, axis-x, axis-y, x:1, x:2, y:4, y:8
+title, axis-x, x:1, y:4, y:8, y:16
 
 ## Labels that did not fit
 
-x:3, x:4, y:16
+axis-y, x:2, x:3, x:4
 
 ## Scale
 
-- About 16.40 mm per x unit and 1.81 mm per y unit.
+- About 19.60 mm per x unit and 3.11 mm per y unit.
 - The two scales are not equal. The shape was fit to the window. See the math note.
 
 ## Course

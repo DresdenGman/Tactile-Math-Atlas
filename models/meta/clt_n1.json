@@ -5,19 +5,22 @@
   "title_braille": "one draw",
   "formula": "sampling distribution of the mean, n = 1",
   "summary": "The sampling distribution of the mean for samples of size 1. It matches the population plate, because one draw is just one value from the population.",
-  "math_note": "Computed as the population itself. Mean 21/20, variance 579/400. No random sample was drawn. AP Statistics, CED Effective Fall 2026, Unit 2, topic 2.12. Fall 2019 CED: Unit 5, topic 5.7 Sampling Distributions for Sample Means.",
+  "math_note": "The same five probabilities as the population, drawn in bins of width 1/5 so the axis matches the n = 5 and n = 30 plates. Bar length uses the shared scale. Mean 21/20, variance 579/400. No random sample was drawn. AP Statistics, CED Effective Fall 2026, Unit 2, topic 2.12. Fall 2019 CED: Unit 5, topic 5.7.",
   "numeric_indicator": true,
   "isotropic": false,
   "cap_mm": 7.2,
   "color_change_z_mm": 4.0,
-  "dropped_labels": [],
+  "dropped_labels": [
+    "y-50",
+    "bin-4"
+  ],
   "placed_labels": [
     "title",
+    "y-25",
     "bin-0",
     "bin-1",
     "bin-2",
-    "bin-3",
-    "bin-4"
+    "bin-3"
   ],
   "warnings": [],
   "bbox_mm": [
@@ -26,9 +29,9 @@
     0.0,
     125.2,
     120.0,
-    20.0
+    5.65
   ],
-  "volume_mm3": 61283.95,
+  "volume_mm3": 58070.12,
   "chain": true,
   "textures": [
     "axis",
@@ -37,6 +40,7 @@
     "braille",
     "home",
     "scale",
+    "stipple",
     "text",
     "window"
   ],
@@ -68,11 +72,11 @@
     "mean_exact": "21/20",
     "variance_exact": "579/400",
     "centers": [
-      0,
-      1,
-      2,
-      3,
-      4
+      0.1,
+      1.1,
+      2.1,
+      3.1,
+      3.9
     ],
     "probabilities": [
       0.45,
@@ -81,14 +85,26 @@
       0.1,
       0.05
     ],
-    "bar_heights_mm": [
-      16.0,
-      8.889,
-      5.333,
-      3.556,
-      1.778
+    "bar_lengths_mm": [
+      35.055,
+      19.475,
+      11.685,
+      7.79,
+      3.895
     ],
-    "height_note": "Each plate scales its tallest bar to about 16 mm. Heights cannot be compared across plates. A positive bin is at least 1.7 mm. Bins under probability 0.005 are omitted.",
+    "bar_heights_mm": [
+      35.055,
+      19.475,
+      11.685,
+      7.79,
+      3.895
+    ],
+    "mm_per_probability": 77.9,
+    "scale_probability": 0.5,
+    "baseline_y_mm": 55.05,
+    "bar_width_mm": 2.05,
+    "bar_gap_mm": 2.05,
+    "height_note": "Bar length, measured up the plate from the baseline, is probability on one shared scale: 50 percent is full length. The population plate and the n = 1, 5, and 30 plates use that scale. A bar shorter than 2.4 mm is drawn at 2.4 mm. Bins under probability 0.01 are omitted.",
     "method": "exact integer convolution of the weights (9, 5, 3, 2, 1); no random seed",
     "sample_mean_exact": "21/20",
     "sample_variance_exact": "579/400"
@@ -284,7 +300,79 @@
       "d": 1.55
     },
     {
-      "x": 22.775,
+      "x": 6.2,
+      "y": 57.22500000000001,
+      "cell": 0,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 8.6,
+      "y": 62.025000000000006,
+      "cell": 0,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 8.6,
+      "y": 59.62500000000001,
+      "cell": 0,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 8.6,
+      "y": 57.22500000000001,
+      "cell": 0,
+      "dot": 6,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 12.7,
+      "y": 62.025000000000006,
+      "cell": 1,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 12.7,
+      "y": 59.62500000000001,
+      "cell": 1,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 19.2,
+      "y": 62.025000000000006,
+      "cell": 2,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 21.599999999999998,
+      "y": 59.62500000000001,
+      "cell": 2,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 26.775,
       "y": 40.75,
       "cell": 0,
       "dot": 3,
@@ -293,7 +381,7 @@
       "d": 1.55
     },
     {
-      "x": 25.174999999999997,
+      "x": 29.174999999999997,
       "y": 45.55,
       "cell": 0,
       "dot": 4,
@@ -302,7 +390,7 @@
       "d": 1.55
     },
     {
-      "x": 25.174999999999997,
+      "x": 29.174999999999997,
       "y": 43.15,
       "cell": 0,
       "dot": 5,
@@ -311,7 +399,7 @@
       "d": 1.55
     },
     {
-      "x": 25.174999999999997,
+      "x": 29.174999999999997,
       "y": 40.75,
       "cell": 0,
       "dot": 6,
@@ -320,7 +408,7 @@
       "d": 1.55
     },
     {
-      "x": 29.275,
+      "x": 33.275,
       "y": 43.15,
       "cell": 1,
       "dot": 2,
@@ -329,7 +417,7 @@
       "d": 1.55
     },
     {
-      "x": 31.674999999999997,
+      "x": 35.675,
       "y": 45.55,
       "cell": 1,
       "dot": 4,
@@ -338,7 +426,7 @@
       "d": 1.55
     },
     {
-      "x": 31.674999999999997,
+      "x": 35.675,
       "y": 43.15,
       "cell": 1,
       "dot": 5,
@@ -347,7 +435,7 @@
       "d": 1.55
     },
     {
-      "x": 43.275,
+      "x": 47.275,
       "y": 40.75,
       "cell": 0,
       "dot": 3,
@@ -356,7 +444,7 @@
       "d": 1.55
     },
     {
-      "x": 45.675,
+      "x": 49.675,
       "y": 45.55,
       "cell": 0,
       "dot": 4,
@@ -365,7 +453,7 @@
       "d": 1.55
     },
     {
-      "x": 45.675,
+      "x": 49.675,
       "y": 43.15,
       "cell": 0,
       "dot": 5,
@@ -374,7 +462,7 @@
       "d": 1.55
     },
     {
-      "x": 45.675,
+      "x": 49.675,
       "y": 40.75,
       "cell": 0,
       "dot": 6,
@@ -383,7 +471,7 @@
       "d": 1.55
     },
     {
-      "x": 49.775,
+      "x": 53.775,
       "y": 45.55,
       "cell": 1,
       "dot": 1,
@@ -392,7 +480,7 @@
       "d": 1.55
     },
     {
-      "x": 63.775,
+      "x": 67.775,
       "y": 40.75,
       "cell": 0,
       "dot": 3,
@@ -401,7 +489,7 @@
       "d": 1.55
     },
     {
-      "x": 66.175,
+      "x": 70.17500000000001,
       "y": 45.55,
       "cell": 0,
       "dot": 4,
@@ -410,7 +498,7 @@
       "d": 1.55
     },
     {
-      "x": 66.175,
+      "x": 70.17500000000001,
       "y": 43.15,
       "cell": 0,
       "dot": 5,
@@ -419,7 +507,7 @@
       "d": 1.55
     },
     {
-      "x": 66.175,
+      "x": 70.17500000000001,
       "y": 40.75,
       "cell": 0,
       "dot": 6,
@@ -428,7 +516,7 @@
       "d": 1.55
     },
     {
-      "x": 70.275,
+      "x": 74.275,
       "y": 45.55,
       "cell": 1,
       "dot": 1,
@@ -437,7 +525,7 @@
       "d": 1.55
     },
     {
-      "x": 70.275,
+      "x": 74.275,
       "y": 43.15,
       "cell": 1,
       "dot": 2,
@@ -446,7 +534,7 @@
       "d": 1.55
     },
     {
-      "x": 84.275,
+      "x": 88.275,
       "y": 40.75,
       "cell": 0,
       "dot": 3,
@@ -455,7 +543,7 @@
       "d": 1.55
     },
     {
-      "x": 86.67500000000001,
+      "x": 90.67500000000001,
       "y": 45.55,
       "cell": 0,
       "dot": 4,
@@ -464,7 +552,7 @@
       "d": 1.55
     },
     {
-      "x": 86.67500000000001,
+      "x": 90.67500000000001,
       "y": 43.15,
       "cell": 0,
       "dot": 5,
@@ -473,7 +561,7 @@
       "d": 1.55
     },
     {
-      "x": 86.67500000000001,
+      "x": 90.67500000000001,
       "y": 40.75,
       "cell": 0,
       "dot": 6,
@@ -482,7 +570,7 @@
       "d": 1.55
     },
     {
-      "x": 90.775,
+      "x": 94.775,
       "y": 45.55,
       "cell": 1,
       "dot": 1,
@@ -491,73 +579,10 @@
       "d": 1.55
     },
     {
-      "x": 93.17500000000001,
+      "x": 97.17500000000001,
       "y": 45.55,
       "cell": 1,
       "dot": 4,
-      "z": 4.0,
-      "h": 0.6,
-      "d": 1.55
-    },
-    {
-      "x": 104.775,
-      "y": 40.75,
-      "cell": 0,
-      "dot": 3,
-      "z": 4.0,
-      "h": 0.6,
-      "d": 1.55
-    },
-    {
-      "x": 107.17500000000001,
-      "y": 45.55,
-      "cell": 0,
-      "dot": 4,
-      "z": 4.0,
-      "h": 0.6,
-      "d": 1.55
-    },
-    {
-      "x": 107.17500000000001,
-      "y": 43.15,
-      "cell": 0,
-      "dot": 5,
-      "z": 4.0,
-      "h": 0.6,
-      "d": 1.55
-    },
-    {
-      "x": 107.17500000000001,
-      "y": 40.75,
-      "cell": 0,
-      "dot": 6,
-      "z": 4.0,
-      "h": 0.6,
-      "d": 1.55
-    },
-    {
-      "x": 111.275,
-      "y": 45.55,
-      "cell": 1,
-      "dot": 1,
-      "z": 4.0,
-      "h": 0.6,
-      "d": 1.55
-    },
-    {
-      "x": 113.67500000000001,
-      "y": 45.55,
-      "cell": 1,
-      "dot": 4,
-      "z": 4.0,
-      "h": 0.6,
-      "d": 1.55
-    },
-    {
-      "x": 113.67500000000001,
-      "y": 43.15,
-      "cell": 1,
-      "dot": 5,
       "z": 4.0,
       "h": 0.6,
       "d": 1.55
