@@ -18,7 +18,7 @@ import pytest
 
 from tactile_math.assemble import build
 from tactile_math.braille import CAPITAL, GRADE1, HYPHEN, LETTERS, NUMERIC
-from tactile_math.geom import mesh_arrays
+from tactile_math.geom import mesh_arrays, write_stl
 from tactile_math.spec import SPEC_PATH
 from tactile_math.ticks import choose_ticks, uses_numeric_indicator
 
@@ -74,7 +74,7 @@ def _run_plate(spec, tmp_path):
     return json.loads(metrics_path.read_text(encoding="utf-8")), stl_path
 
 
-def _compare(spec, tmp_path, vertex_tolerance):
+def _compare(spec, tmp_path, vertex_tolerance, python_stl_pinched=False):
     model = build(spec)
     metrics, stl_path = _run_plate(spec, tmp_path)
     py_volume = float(model.manifold.volume())
@@ -105,7 +105,17 @@ def _compare(spec, tmp_path, vertex_tolerance):
         )
     )
     assert str(solid.status()).endswith("NoError")
-    assert mesh.is_watertight
+    if python_stl_pinched:
+        # Python's own STL of this plate does not reload as watertight: the
+        # mesh has two distinct vertices at one float32 position. That is a
+        # generator defect, not a browser one. The browser must reproduce
+        # it exactly; when Python is fixed this assertion fails on purpose.
+        py_stl = tmp_path / "python.stl"
+        write_stl(str(py_stl), model.manifold, spec["id"])
+        assert not trimesh.load(py_stl, force="mesh").is_watertight
+        assert not mesh.is_watertight
+    else:
+        assert mesh.is_watertight
     assert float(solid.volume()) == pytest.approx(py_volume, rel=1e-4)
     return {
         "python_volume": py_volume,
@@ -149,3 +159,74 @@ def test_braille_signs_match_python():
     assert got["hyphen"] == list(HYPHEN)
     raw = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
     assert raw["letters"] == {ch: list(dots) for ch, dots in LETTERS.items()}
+
+
+AP_IDS = [
+    "integral",
+    "riemann_left",
+    "riemann_right",
+    "riemann_mid",
+    "polar_cardioid",
+    "polar_rose",
+    "parametric",
+    "scatter",
+    "clt_pop",
+    "clt_n1",
+    "clt_n5",
+    "clt_n30",
+]
+
+
+def test_page_reads_the_ap_specs_from_the_catalog():
+    # generate.html builds the AP plates from config/models.json.
+    from tactile_math.catalog import by_id
+
+    dump = json.loads((ROOT / "config" / "models.json").read_text(encoding="utf-8"))
+    by_dump = {entry["id"]: entry for entry in dump}
+    for model_id in AP_IDS:
+        assert by_dump[model_id] == json.loads(json.dumps(by_id(model_id)))
+
+
+# The polar and parametric curves are sampled through cos and sin. V8's
+# Math.cos and Math.sin differ from the platform libm by one unit in the
+# last place on a few percent of the samples (27 of the 480 cardioid angles
+# on the machine this was written on), which moves a handful of vertex
+# merges. Those plates get the same allowance as the quadratic case above.
+# Volume, bounding box, labels, and every braille dot are still compared
+# exactly. The other AP plates use only + - * / and sqrt and must match to
+# the vertex.
+TRIG_PLATES = {"polar_cardioid", "polar_rose", "parametric"}
+
+
+# See _compare. Found while writing this test; it is already true of
+# models/stl/clt_n30.stl on main.
+PINCHED_IN_PYTHON = {"clt_n30"}
+
+
+def _ap_tolerance(model_id):
+    return 20 if model_id in TRIG_PLATES else 0
+
+
+@pytest.mark.parametrize("model_id", AP_IDS)
+def test_ap_plate_matches_python(model_id, tmp_path):
+    from tactile_math.catalog import by_id
+
+    spec = by_id(model_id)
+    report = _compare(
+        spec,
+        tmp_path,
+        vertex_tolerance=_ap_tolerance(model_id),
+        python_stl_pinched=model_id in PINCHED_IN_PYTHON,
+    )
+    print(f"{model_id} parity", json.dumps(report))
+
+
+@pytest.mark.parametrize("model_id", ["integral", "parametric", "scatter", "clt_n5"])
+def test_ap_plate_nemeth_matches_python(model_id, tmp_path):
+    # The experimental Nemeth build adds the nemeth_label and switches the
+    # tick numbers. The committed plates stay UEB.
+    from tactile_math.catalog import by_id
+
+    spec = {**by_id(model_id), "braille_code": "nemeth"}
+    report = _compare(spec, tmp_path, vertex_tolerance=_ap_tolerance(model_id))
+    print(f"{model_id} nemeth parity", json.dumps(report))

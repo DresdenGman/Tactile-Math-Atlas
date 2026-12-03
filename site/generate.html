@@ -11,8 +11,8 @@
   <header>
     <p class="eyebrow">Teacher tool</p>
     <h1>Make a plate</h1>
-    <p class="lede">Type a function of x. The download is a watertight STL in the same layout as <code>tactile-math custom</code>: notch, clipped corner, home dome, axes, whole-number ticks, Grade 1 braille, dovetails, and the line texture you pick.</p>
-    <p class="status">No student has used a plate from this page. Nothing here has been printed or checked by a certified braille transcriber. The repository test compares this builder with the Python generator for at least one function. That is a geometry check, not a user test.</p>
+    <p class="lede">Type a function of x, or pick one of the twelve AP Calculus and AP Statistics plates. The download is a watertight STL in the same layout as the Python generator: notch, clipped corner, home dome, Grade 1 braille, and dovetails. A function of x gets axes, whole-number ticks, and the line texture you pick. An AP plate is built from the same catalog entry as <code>tactile-math generate</code>.</p>
+    <p class="status">No student has used a plate from this page. Nothing here has been printed or checked by a certified braille transcriber. The repository test compares this builder with the Python generator for two functions of x and for all twelve AP plates. That is a geometry check, not a user test.</p>
     <nav aria-label="Site">
       <a href="index.html">Gallery</a>
       <a href="generate.html" aria-current="page">Make a plate</a>
@@ -21,6 +21,19 @@
   </header>
   <main>
     <form id="form">
+      <label class="wide">Plate
+        <select id="plate">
+          <option value="custom" selected>Your function of x</option>
+        </select>
+      </label>
+      <label>Braille code for the tick numbers
+        <select id="code">
+          <option value="ueb" selected>UEB Grade 1, the default</option>
+          <option value="nemeth">Nemeth, experimental</option>
+        </select>
+      </label>
+      <fieldset id="custom-fields">
+      <legend>Your function of x</legend>
       <label>Expression
         <input id="expr" value="sin(x)" autocomplete="off" spellcheck="false" required>
       </label>
@@ -29,12 +42,6 @@
       </label>
       <label>Braille title, Grade 1 words
         <input id="braille" value="sine" maxlength="18" autocomplete="off" required>
-      </label>
-      <label>Braille code for the tick numbers
-        <select id="code">
-          <option value="ueb" selected>UEB Grade 1, the default</option>
-          <option value="nemeth">Nemeth, experimental</option>
-        </select>
       </label>
       <label>Math label, readout only
         <input id="mathlabel" value="y = x^2" autocomplete="off" spellcheck="false">
@@ -54,6 +61,7 @@
         <input id="isotropic" type="checkbox" checked>
         Same scale on both axes
       </label>
+      </fieldset>
       <button type="submit">Update drawing</button>
       <button type="button" id="download">Download STL</button>
     </form>
@@ -68,9 +76,10 @@
       <li>A home dome on the near left, and dovetails so the plate can sit in the chain. The gap has not been fitted on a printer.</li>
       <li>Raised large print from DejaVu Sans Bold, and Grade 1 braille underneath it. The braille is lowercase and uncontracted. There is no grade-1 passage indicator.</li>
       <li>Axes, arrowheads, an origin dome when the origin is inside the window, and whole-number ticks. Decimal tick labels are not in the UEB this set uses. Choosing Nemeth switches the tick numbers to the experimental encoder. That encoder is not a certified transcription.</li>
+      <li>An AP plate has the graph of the matching gallery plate: the stippled area, the Riemann rectangles, the polar grid, the arrows and start bead, the made-up scatter points, or the sampling bars on their shared length scale. With Nemeth chosen, it also gets the plate's experimental Nemeth math label, as <code>tactile-math generate --braille-code nemeth</code> does. The gallery files are UEB.</li>
     </ul>
     <h2>How the solid is built</h2>
-    <p>The page uses the official <a href="https://github.com/elalish/manifold">manifold-3d</a> WebAssembly build, version 3.5.5, the same library version as the Python package. The file is stored in this site. It is not loaded from a CDN. Pyodide cannot import the Python <code>manifold3d</code> extension, which is a native module, so the geometry is driven from <code>spec.json</code>. The Python package reads that same file.</p>
+    <p>The page uses the official <a href="https://github.com/elalish/manifold">manifold-3d</a> WebAssembly build, version 3.5.5, the same library version as the Python package. The file is stored in this site. It is not loaded from a CDN. Pyodide cannot import the Python <code>manifold3d</code> extension, which is a native module, so the geometry is driven from <code>spec.json</code>. The Python package reads that same file. The AP plates read their parameters from <code>config/models.json</code>, which <code>tactile-math generate</code> writes from the catalog.</p>
     <p id="library">The geometry library is loading in this browser.</p>
     <p>Allowed in the expression: numbers, x, pi, e, sin, cos, tan, exp, log, sqrt, abs, and + − * / ^. log is the natural log. The parser does not evaluate arbitrary JavaScript.</p>
     <p>TODO(Dresden): if you want the large-print title and the braille title to be checked by a transcriber before a teacher relies on them, that review has not happened.</p>

@@ -99,7 +99,7 @@ tactile-math custom \
   --out models/custom
 ```
 
-The browser page [`site/generate.html`](site/generate.html) previews a curve and downloads a simplified plate. It can switch tick numbers between UEB and the experimental Nemeth encoder. It does not build the integral, Riemann, polar, parametric, scatter, or sampling plates. Those meshes are Python-only. The Python command is the one the tests check for those plates.
+The browser page [`site/generate.html`](site/generate.html) previews a curve of x and downloads a plate for it. It also builds the twelve AP plates (integral, the three Riemann sums, cardioid, rose, parametric, scatter, and the four sampling plates) from their entries in `config/models.json`. It can switch tick numbers between UEB and the experimental Nemeth encoder. `tests/test_browser_parity.py` builds each of the twelve in Node with the same browser modules and compares the mesh with the Python one: volume, bounding box, every braille dot, and the placed and dropped labels. The vertex counts match exactly except on the cardioid, rose, and parametric plates, which are within 20 vertices because JavaScript's cos and sin round differently from the platform's in the last bit. The Python generator still writes the committed STLs.
 
 ```bash
 python3 -m http.server 8000

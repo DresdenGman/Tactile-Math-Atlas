@@ -65,6 +65,35 @@ test("generator downloads a watertight-sized STL", async ({ page }) => {
   await page.screenshot({ path: path.join(shotDir, "generate.png"), fullPage: true });
 });
 
+// The committed STLs are the Python generator's output. Both writers drop
+// the same zero-area triangles, so a plate built only from + - * / and sqrt
+// has the same triangle count in both. tests/test_browser_parity.py makes the
+// full comparison; this checks the page itself, through the worker.
+for (const id of ["riemann_left", "clt_pop"]) {
+  test(`generator builds the ${id} AP plate like the Python STL`, async ({ page }) => {
+    await page.goto(`/site/generate.html?plate=${id}`);
+    await expect(page.locator("#plate")).toHaveValue(id);
+    await expect(page.locator("#expr")).toBeDisabled();
+    await expect(page.locator("#message")).toContainText("traced from the built solid", { timeout: 60000 });
+    const downloadPromise = page.waitForEvent("download", { timeout: 60000 });
+    await page.getByRole("button", { name: "Download STL" }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe(`${id}.stl`);
+    const file = path.join(shotDir, `${id}.stl`);
+    await download.saveAs(file);
+    const count = fs.readFileSync(file).readUInt32LE(80);
+    expect(fs.statSync(file).size).toBe(84 + count * 50);
+    const committed = fs.readFileSync(path.resolve("models", "stl", `${id}.stl`)).readUInt32LE(80);
+    expect(count).toBe(committed);
+    const plate = await page.evaluate(() => window.__lastPlate);
+    expect(plate.id).toBe(id);
+    expect(plate.status.endsWith("NoError")).toBe(true);
+    expect(plate.triangles).toBe(count);
+    await page.screenshot({ path: path.join(shotDir, `generate-${id}.png`), fullPage: true });
+    fs.unlinkSync(file);
+  });
+}
+
 test("listen creates web audio nodes", async ({ page }) => {
   await page.goto("/site/listen.html");
   const slider = page.getByRole("slider", { name: "Position along the curve" });

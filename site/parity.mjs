@@ -7,7 +7,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { SIGNS } from "./js/braille.js";
 import { nemethExpression } from "./js/nemeth.js";
 import { loadManifold } from "./js/engine.js";
-import { buildGraph } from "./js/plate.js";
+import { buildPlate } from "./js/build.js";
 import { chooseTicks } from "./js/ticks.js";
 
 const [mode, ...rest] = process.argv.slice(2);
@@ -38,7 +38,7 @@ if (mode === "plate") {
   const specFile = JSON.parse(await readFile(new URL("./spec.json", import.meta.url), "utf8"));
   const glyphs = JSON.parse(await readFile(new URL("./glyphs.json", import.meta.url), "utf8"));
   const wasm = await loadManifold();
-  const { stl, metrics } = buildGraph(wasm, specFile, glyphs, spec);
+  const { stl, metrics } = buildPlate(wasm, specFile, glyphs, spec);
   await writeFile(stlPath, Buffer.from(stl));
   await writeFile(metricsPath, JSON.stringify(metrics));
   process.stdout.write(JSON.stringify({
