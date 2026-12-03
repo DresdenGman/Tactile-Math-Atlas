@@ -1,0 +1,5 @@
+manifold-3d 3.5.5
+Official WebAssembly build of the Manifold geometry library.
+https://github.com/elalish/manifold
+https://www.npmjs.com/package/manifold-3d
+License: Apache-2.0. The LICENSE file in this folder is the upstream license.

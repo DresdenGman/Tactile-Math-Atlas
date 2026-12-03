@@ -20,24 +20,24 @@ for (const model of models) {
   links.className = "links";
   const stl = document.createElement("a");
   stl.href = model.stl;
-  stl.textContent = "STL";
+  stl.textContent = `${model.title} STL`;
   stl.download = "";
   links.append(stl);
   if (model.audio) {
     const audio = document.createElement("a");
     audio.href = model.audio;
-    audio.textContent = "Spoken";
+    audio.textContent = `${model.title} spoken`;
     links.append(audio);
   }
   if (model.sonify) {
     const tone = document.createElement("a");
     tone.href = model.sonify;
-    tone.textContent = "Tone";
+    tone.textContent = `${model.title} tone`;
     links.append(tone);
   }
   const view = document.createElement("button");
   view.type = "button";
-  view.textContent = "3D";
+  view.textContent = `${model.title} 3D`;
   view.addEventListener("click", () => openViewer(model));
   links.append(view);
   card.append(img, h, formula, links);

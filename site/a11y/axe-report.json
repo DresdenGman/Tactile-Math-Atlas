@@ -1,0 +1,23 @@
+{
+  "generatedBy": "tests/browser/site.spec.js",
+  "reports": [
+    {
+      "page": "gallery",
+      "url": "http://127.0.0.1:8765/site/index.html",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "page": "generate",
+      "url": "http://127.0.0.1:8765/site/generate.html",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "page": "listen",
+      "url": "http://127.0.0.1:8765/site/listen.html",
+      "violationCount": 0,
+      "violations": []
+    }
+  ]
+}

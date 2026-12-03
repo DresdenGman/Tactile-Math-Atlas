@@ -1,5 +1,10 @@
 """Shared dimensions.
 
+The numbers live in ``site/spec.json``. This module reads that file so the
+browser builder and the Python generator cannot drift apart. ``letters`` in
+the same file is the Grade 1 table, owned by ``braille.py`` and checked by
+the tests; it is not a plate dimension.
+
 Rigid-plastic braille follows the ranges in the 2010 ADA Standards for
 Accessible Design, section 703.3.1, which match the BANA Guidelines for the
 Creation of Braille Signage (approved October 2023). Paper braille (NLS
@@ -15,50 +20,70 @@ neighboring dots. Line spacing is the classic 0.400 inch.
 
 from __future__ import annotations
 
-SPEC = {
-    "plate_w": 120.0,
-    "plate_d": 120.0,
-    "plate_h": 4.0,
-    "dot_diameter": 1.55,
-    "dot_height": 0.60,
-    "dot_spacing": 2.40,
-    "cell_spacing": 6.50,
-    "line_spacing": 10.16,
-    "min_feature": 1.50,
-    "dovetail_depth": 5.2,
-    "dovetail_base": 9.5,
-    "dovetail_tip": 13.5,
-    "dovetail_clearance": 0.35,
-    "dovetail_ys": [38.0, 86.0],
-    "notch": [100.0, 0.0, 16.0, 4.8],
-    "clip": 11.0,
-    "home_xy": [10.5, 8.0],
-    "home_radius": 2.15,
-    "window": [6.0, 99.0, 18.0],
-    "window_wall": 1.8,
-    "scale_bar": [32.0, 108.2, 20.0, 2.3],
-    "scale_caption_xy": [56.0, 103.2],
-    "title_braille_x": 20.0,
-    "title_print_x": 20.0,
-    "edge_margin": 5.0,
-    "print_braille_gap": 9.5,
-    "title_cap": 7.2,
-    "title_max_width": 88.0,
-    "cord_radius": 1.30,
-    "bead_radius": 1.55,
-    "bead_spacing": 6.4,
-    "axis_width": 2.0,
-    "axis_height": 1.35,
-    "tick_each_side": 4.0,
-    "hatch_length": 7.0,
-    "hatch_width": 1.7,
-    "hatch_spacing": 4.2,
-    "curve_height": 2.55,
-    "bed_max": 150.0,
-    "height_max": 40.0,
-}
+import json
+from pathlib import Path
+
+# site/spec.json is the one copy. parents[2] is the repository root when this
+# file lives at src/tactile_math/spec.py.
+SPEC_PATH = Path(__file__).resolve().parents[2] / "site" / "spec.json"
+
+# Keys the geometry reads. Anything else in the JSON (the braille table) stays
+# out of SPEC so a generate rewrite cannot treat it as a millimeter.
+_DIMENSIONS = (
+    "plate_w",
+    "plate_d",
+    "plate_h",
+    "dot_diameter",
+    "dot_height",
+    "dot_spacing",
+    "cell_spacing",
+    "line_spacing",
+    "min_feature",
+    "dovetail_depth",
+    "dovetail_base",
+    "dovetail_tip",
+    "dovetail_clearance",
+    "dovetail_ys",
+    "notch",
+    "clip",
+    "home_xy",
+    "home_radius",
+    "window",
+    "window_wall",
+    "scale_bar",
+    "scale_caption_xy",
+    "title_braille_x",
+    "title_print_x",
+    "edge_margin",
+    "print_braille_gap",
+    "title_cap",
+    "title_max_width",
+    "cord_radius",
+    "bead_radius",
+    "bead_spacing",
+    "axis_width",
+    "axis_height",
+    "tick_each_side",
+    "hatch_length",
+    "hatch_width",
+    "hatch_spacing",
+    "curve_height",
+    "bed_max",
+    "height_max",
+)
+
+
+def _load() -> dict:
+    raw = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
+    missing = [key for key in _DIMENSIONS if key not in raw]
+    if missing:
+        raise RuntimeError(f"{SPEC_PATH} is missing {missing}")
+    return {key: raw[key] for key in _DIMENSIONS}
+
+
+SPEC = _load()
 
 
 def public_spec() -> dict:
     """JSON-serializable copy for the browser generator and the tests."""
-    return {k: (list(v) if isinstance(v, tuple) else v) for k, v in SPEC.items()}
+    return {k: (list(v) if isinstance(v, list) else v) for k, v in SPEC.items()}

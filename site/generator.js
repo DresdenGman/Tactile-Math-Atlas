@@ -1,290 +1,258 @@
-const spec = await fetch("spec.json").then((r) => r.json());
+import { cellsFor } from "./js/braille.js";
+import { compile, linspace } from "./js/expr.js";
+import { tokenize } from "./js/text.js";
+import { chooseTicks, usesNumericIndicator } from "./js/ticks.js";
+
+const specFile = await fetch("spec.json").then((r) => r.json());
+const glyphs = await fetch("glyphs.json").then((r) => r.json());
+
 const form = document.querySelector("#form");
 const message = document.querySelector("#message");
+const summary = document.querySelector("#summary");
 const canvas = document.querySelector("#preview");
 const ctx = canvas.getContext("2d");
-let last = null;
+const downloadBtn = document.querySelector("#download");
+const listenLink = document.querySelector("#listen-link");
+const libraryStatus = document.querySelector("#library");
 
-const FUNCS = {
-  sin: Math.sin,
-  cos: Math.cos,
-  tan: Math.tan,
-  exp: Math.exp,
-  log: Math.log,
-  sqrt: Math.sqrt,
-  abs: Math.abs,
+const worker = new Worker(new URL("./js/plate-worker.js", import.meta.url), { type: "module" });
+let requestId = 0;
+const pending = new Map();
+
+worker.addEventListener("message", (event) => {
+  if (event.data.ready === true) {
+    libraryStatus.textContent = "The geometry library is loaded in this browser. No network call is required to build a plate.";
+    return;
+  }
+  if (event.data.ready === false) {
+    libraryStatus.textContent = `The geometry library did not load. ${event.data.error}`;
+    return;
+  }
+  const job = pending.get(event.data.id);
+  if (!job) return;
+  pending.delete(event.data.id);
+  job(event.data);
+});
+
+const params = new URLSearchParams(location.search);
+const field = (id, key, fallback) => {
+  const node = document.querySelector(id);
+  if (params.has(key)) node.value = params.get(key);
+  else if (fallback !== undefined && !node.value) node.value = fallback;
 };
+field("#expr", "expr");
+field("#title", "title");
+field("#braille", "braille");
+field("#xmin", "xmin");
+field("#xmax", "xmax");
+field("#ymin", "ymin");
+field("#ymax", "ymax");
+if (params.has("texture")) document.querySelector("#texture").value = params.get("texture");
+if (params.get("stretch") === "1") document.querySelector("#isotropic").checked = false;
 
-function compile(source) {
-  const tokens = source.replaceAll("^", "**").match(/\*\*|[A-Za-z_]\w*|\d*\.\d+|\d+|[+\-*/()]/g);
-  if (!tokens) throw new Error("empty expression");
-  let i = 0;
-  const peek = () => tokens[i];
-  const eat = (t) => {
-    if (tokens[i] !== t) throw new Error(`expected ${t}`);
-    i += 1;
+function numberValue(id) {
+  const value = Number(document.querySelector(id).value);
+  if (!Number.isFinite(value)) throw new Error("Each bound needs a finite number.");
+  return value;
+}
+
+function readRequest() {
+  const expr = document.querySelector("#expr").value.trim();
+  const title = document.querySelector("#title").value;
+  const braille = document.querySelector("#braille").value;
+  const xmin = numberValue("#xmin");
+  const xmax = numberValue("#xmax");
+  const ymin = numberValue("#ymin");
+  const ymax = numberValue("#ymax");
+  const texture = document.querySelector("#texture").value;
+  const isotropic = document.querySelector("#isotropic").checked;
+  if (!(xmin < xmax) || !(ymin < ymax)) throw new Error("The minimum must be less than the maximum.");
+  compile(expr);
+  if (!title.trim()) throw new Error("The large-print title is empty.");
+  for (const token of tokenize(title, glyphs.ligatures)) {
+    if (!glyphs.glyphs[token]) throw new Error(`The large-print title cannot include ${JSON.stringify(token)}. Use letters, digits, spaces, and hyphens.`);
+  }
+  cellsFor(specFile.letters, braille, "word", false);
+  const xticks = chooseTicks(xmin, xmax);
+  const yticks = chooseTicks(ymin, ymax);
+  return {
+    id: slug(braille || title),
+    kind: "graph",
+    title_print: title,
+    title_braille: braille,
+    xmin, xmax, ymin, ymax,
+    isotropic,
+    numeric_indicator: usesNumericIndicator(xmin, xmax, ymin, ymax),
+    origin: true,
+    xticks, yticks,
+    key: [],
+    points: [],
+    series: [{ expr, texture, name: "custom" }],
   };
-  function parseExpr() { return parseSum(); }
-  function parseSum() {
-    let node = parseProd();
-    while (peek() === "+" || peek() === "-") {
-      const op = tokens[i++];
-      const right = parseProd();
-      node = { op, left: node, right };
-    }
-    return node;
-  }
-  function parseProd() {
-    let node = parsePow();
-    while (peek() === "*" || peek() === "/") {
-      const op = tokens[i++];
-      const right = parsePow();
-      node = { op, left: node, right };
-    }
-    return node;
-  }
-  function parsePow() {
-    let node = parseUnary();
-    if (peek() === "**") {
-      i += 1;
-      node = { op: "**", left: node, right: parsePow() };
-    }
-    return node;
-  }
-  function parseUnary() {
-    if (peek() === "-") {
-      i += 1;
-      return { op: "neg", left: parseUnary() };
-    }
-    if (peek() === "+") {
-      i += 1;
-      return parseUnary();
-    }
-    return parsePrimary();
-  }
-  function parsePrimary() {
-    const t = peek();
-    if (t === "(") {
-      eat("(");
-      const node = parseExpr();
-      eat(")");
-      return node;
-    }
-    if (/^[A-Za-z_]/.test(t)) {
-      i += 1;
-      if (peek() === "(") {
-        if (!FUNCS[t]) throw new Error(`unknown function ${t}`);
-        eat("(");
-        const arg = parseExpr();
-        eat(")");
-        return { op: "call", name: t, left: arg };
-      }
-      if (!["x", "pi", "e"].includes(t)) throw new Error(`unknown name ${t}`);
-      return { op: "name", name: t };
-    }
-    if (!/^[\d.]/.test(t || "")) throw new Error(`unexpected ${t}`);
-    i += 1;
-    return { op: "num", value: Number(t) };
-  }
-  const tree = parseExpr();
-  if (i !== tokens.length) throw new Error("could not read the whole expression");
-  return (x) => evalNode(tree, x);
 }
 
-function evalNode(node, x) {
-  if (node.op === "num") return node.value;
-  if (node.op === "name") return node.name === "x" ? x : node.name === "pi" ? Math.PI : Math.E;
-  if (node.op === "neg") return -evalNode(node.left, x);
-  if (node.op === "call") return FUNCS[node.name](evalNode(node.left, x));
-  const a = evalNode(node.left, x);
-  const b = evalNode(node.right, x);
-  if (node.op === "+") return a + b;
-  if (node.op === "-") return a - b;
-  if (node.op === "*") return a * b;
-  if (node.op === "/") return a / b;
-  if (node.op === "**") return a ** b;
-  throw new Error("bad operator");
+function slug(text) {
+  const clean = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return clean || "plate";
 }
 
-function sample(fn, xmin, xmax) {
-  const pts = [];
-  for (let i = 0; i <= 240; i++) {
-    const x = xmin + (xmax - xmin) * (i / 240);
-    let y;
-    try { y = fn(x); } catch { y = NaN; }
-    if (Number.isFinite(y)) pts.push([x, y]);
+function describe(request) {
+  const sign = request.numeric_indicator
+    ? "The braille numbers include the number sign, because the window stays in one quadrant."
+    : "The braille numbers omit the number sign, because the window uses more than one quadrant.";
+  const xt = request.xticks.filter((v) => v !== 0).join(", ") || "none";
+  const yt = request.yticks.filter((v) => v !== 0).join(", ") || "none";
+  return `Whole-number x ticks that will be labeled, besides the origin: ${xt}. Y ticks: ${yt}. A tick at 0 is the origin dome, not a number. ${sign}`;
+}
+
+function listenHref(request) {
+  const q = new URLSearchParams({
+    expr: request.series[0].expr,
+    xmin: String(request.xmin),
+    xmax: String(request.xmax),
+    ymin: String(request.ymin),
+    ymax: String(request.ymax),
+  });
+  return `listen.html?${q}`;
+}
+
+function mapWindow(request, data) {
+  const dx = request.xmax - request.xmin;
+  const dy = request.ymax - request.ymin;
+  const w = data.x1 - data.x0;
+  const h = data.y1 - data.y0;
+  if (request.isotropic) {
+    const scale = Math.min(w / dx, h / dy);
+    return {
+      sx: scale,
+      sy: scale,
+      ox: data.x0 + (w - scale * dx) / 2,
+      oy: data.y0 + (h - scale * dy) / 2,
+    };
   }
-  return pts;
+  return { sx: w / dx, sy: h / dy, ox: data.x0, oy: data.y0 };
 }
 
-const letters = spec.letters;
-const DOT = { 1: [0, 0], 2: [0, -1], 3: [0, -2], 4: [1, 0], 5: [1, -1], 6: [1, -2] };
-
-function brailleDots(word) {
-  const dots = [];
-  const text = word.toLowerCase();
-  let cell = 0;
-  for (const ch of text) {
-    if (ch === " ") { cell += 1; continue; }
-    const pattern = letters[ch];
-    if (!pattern) throw new Error(`cannot braille ${ch}`);
-    for (const n of pattern) {
-      const [dx, dy] = DOT[n];
-      dots.push([
-        20 + cell * spec.cell_spacing + dx * spec.dot_spacing,
-        10.6 + dy * spec.dot_spacing,
-      ]);
-    }
-    cell += 1;
-  }
-  return dots;
-}
-
-function draw(mathPts, dots) {
+function draw(request) {
+  const fn = compile(request.series[0].expr);
+  const samples = linspace(request.xmin, request.xmax, 240).map((x) => [x, fn(x)]);
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = "#f7f4ee";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   const s = 5.2;
-  const X = (x) => 30 + x * s;
-  const Y = (y) => canvas.height - 30 - y * s;
+  const X = (x) => 36 + x * s;
+  const Y = (y) => canvas.height - 36 - y * s;
   ctx.strokeStyle = "#1a1e26";
-  ctx.strokeRect(X(0), Y(120), 120 * s, 120 * s);
-  ctx.fillStyle = "#163f8c";
+  ctx.lineWidth = 2;
   ctx.beginPath();
-  mathPts.forEach(([x, y], i) => {
-    const px = X(x);
-    const py = Y(y);
-    if (i === 0) ctx.moveTo(px, py);
-    else ctx.lineTo(px, py);
-  });
+  ctx.moveTo(X(0), Y(0));
+  ctx.lineTo(X(120), Y(0));
+  ctx.lineTo(X(120), Y(120 - specFile.clip));
+  ctx.lineTo(X(120 - specFile.clip), Y(120));
+  ctx.lineTo(X(0), Y(120));
+  ctx.closePath();
   ctx.stroke();
+  const [nx, , nw, nd] = specFile.notch;
+  ctx.strokeRect(X(nx), Y(nd), nw * s, nd * s);
   ctx.fillStyle = "#1a1e26";
-  for (const [x, y] of dots) {
-    ctx.beginPath();
-    ctx.arc(X(x), Y(y), 2.2, 0, Math.PI * 2);
-    ctx.fill();
+  ctx.beginPath();
+  ctx.arc(X(specFile.home_xy[0]), Y(specFile.home_xy[1]), specFile.home_radius * s * 0.7, 0, Math.PI * 2);
+  ctx.fill();
+  const data = estimateData();
+  const map = mapWindow(request, data);
+  const xy = (x, y) => [map.ox + (x - request.xmin) * map.sx, map.oy + (y - request.ymin) * map.sy];
+  ctx.strokeStyle = "#1a1e26";
+  ctx.lineWidth = 1.5;
+  const xOfYAxis = request.xmin <= 0 && 0 <= request.xmax ? 0 : request.xmin;
+  const yOfXAxis = request.ymin <= 0 && 0 <= request.ymax ? 0 : request.ymin;
+  const [verticalX] = xy(xOfYAxis, request.ymin);
+  const [, horizontalY] = xy(request.xmin, yOfXAxis);
+  ctx.beginPath();
+  ctx.moveTo(X(data.x0), Y(horizontalY));
+  ctx.lineTo(X(data.x1), Y(horizontalY));
+  ctx.moveTo(X(verticalX), Y(data.y0));
+  ctx.lineTo(X(verticalX), Y(data.y1));
+  ctx.stroke();
+  ctx.strokeStyle = "#163f8c";
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  let moved = false;
+  for (const [x, y] of samples) {
+    if (!Number.isFinite(y)) { moved = false; continue; }
+    const [px, py] = xy(x, y);
+    if (px < data.x0 || px > data.x1 || py < data.y0 || py > data.y1) { moved = false; continue; }
+    if (!moved) { ctx.moveTo(X(px), Y(py)); moved = true; }
+    else ctx.lineTo(X(px), Y(py));
   }
+  ctx.stroke();
+  canvas.setAttribute("aria-label", `Flat drawing of a plate for y = ${request.series[0].expr}. This is not a render of the STL.`);
 }
 
-function buildStl(platePts, dots) {
-  const tris = [];
-  const push = (a, b, c) => tris.push([a, b, c]);
-  function box(x, y, z, sx, sy, sz) {
-    const p = [
-      [x, y, z], [x + sx, y, z], [x + sx, y + sy, z], [x, y + sy, z],
-      [x, y, z + sz], [x + sx, y, z + sz], [x + sx, y + sy, z + sz], [x, y + sy, z + sz],
-    ];
-    const faces = [[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], [0, 1, 5], [0, 5, 4], [1, 2, 6], [1, 6, 5], [2, 3, 7], [2, 7, 6], [3, 0, 4], [3, 4, 7]];
-    for (const f of faces) push(p[f[0]], p[f[1]], p[f[2]]);
-  }
-  box(0, 0, 0, 120, 120, spec.plate_h);
-  const z0 = spec.plate_h - 0.2;
-  const z1 = spec.plate_h + 2.2;
-  for (let i = 0; i < platePts.length - 1; i++) {
-    const [x0p, y0p] = platePts[i];
-    const [x1p, y1p] = platePts[i + 1];
-    let tx = x1p - x0p;
-    let ty = y1p - y0p;
-    const len = Math.hypot(tx, ty) || 1;
-    tx /= len; ty /= len;
-    const nx = -ty * 1.2;
-    const ny = tx * 1.2;
-    const a = [x0p + nx, y0p + ny, z0];
-    const b = [x0p - nx, y0p - ny, z0];
-    const c = [x1p - nx, y1p - ny, z0];
-    const d = [x1p + nx, y1p + ny, z0];
-    const a2 = [a[0], a[1], z1];
-    const b2 = [b[0], b[1], z1];
-    const c2 = [c[0], c[1], z1];
-    const d2 = [d[0], d[1], z1];
-    push(a, b, c); push(a, c, d);
-    push(a2, d2, c2); push(a2, c2, b2);
-    push(a, d, d2); push(a, d2, a2);
-    push(b, b2, c2); push(b, c2, c);
-  }
-  for (const [x, y] of dots) {
-    const r = spec.dot_diameter / 2;
-    const z = spec.plate_h;
-    const h = spec.dot_height;
-    const top = [x, y, z + h];
-    const b0 = [x - r, y - r, z];
-    const b1 = [x + r, y - r, z];
-    const b2 = [x + r, y + r, z];
-    const b3 = [x - r, y + r, z];
-    push(b0, b1, top); push(b1, b2, top); push(b2, b3, top); push(b3, b0, top);
-    push(b0, b2, b1); push(b0, b3, b2);
-  }
-  const buffer = new ArrayBuffer(84 + tris.length * 50);
-  const view = new DataView(buffer);
-  const header = "tactile-math-atlas browser preview";
-  for (let i = 0; i < 80; i++) view.setUint8(i, i < header.length ? header.charCodeAt(i) : 32);
-  view.setUint32(80, tris.length, true);
-  let offset = 84;
-  for (const tri of tris) {
-    const [a, b, c] = tri;
-    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
-    const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
-    let nx = uy * vz - uz * vy;
-    let ny = uz * vx - ux * vz;
-    let nz = ux * vy - uy * vx;
-    const nlen = Math.hypot(nx, ny, nz) || 1;
-    nx /= nlen; ny /= nlen; nz /= nlen;
-    for (const n of [nx, ny, nz, ...a, ...b, ...c]) {
-      view.setFloat32(offset, n, true);
-      offset += 4;
-    }
-    view.setUint16(offset, 0, true);
-    offset += 2;
-  }
-  return new Blob([buffer], { type: "model/stl" });
-}
-
-function current() {
-  const expr = document.querySelector("#expr").value;
-  const xmin = Number(document.querySelector("#xmin").value);
-  const xmax = Number(document.querySelector("#xmax").value);
-  const ymin = Number(document.querySelector("#ymin").value);
-  const ymax = Number(document.querySelector("#ymax").value);
-  const word = document.querySelector("#braille").value.trim();
-  if (!(xmax > xmin) || !(ymax > ymin)) throw new Error("max must be greater than min");
-  const fn = compile(expr);
-  const samples = sample(fn, xmin, xmax).filter(([, y]) => y >= ymin - 1 && y <= ymax + 1);
-  if (samples.length < 2) throw new Error("the function produced no points in this window");
-  const x0 = 30, y0 = 42, x1 = 108, y1 = 100;
-  const platePts = samples.map(([x, y]) => {
-    const px = x0 + (x - xmin) / (xmax - xmin) * (x1 - x0);
-    const py = y0 + (Math.min(ymax, Math.max(ymin, y)) - ymin) / (ymax - ymin) * (y1 - y0);
-    return [px, py];
-  });
-  const dots = brailleDots(word || "plate");
-  return { platePts, dots, expr };
-}
-
-function update() {
-  try {
-    last = current();
-    draw(last.platePts, last.dots);
-    message.textContent = "Preview updated. The download is a simplified plate, not the tested Python mesh.";
-  } catch (error) {
-    last = null;
-    message.textContent = error.message;
-  }
+function estimateData() {
+  // Same clearance the solid uses when the title keeps the default cap.
+  const r = specFile.dot_diameter / 2;
+  const dot1 = specFile.edge_margin + r + 2 * specFile.dot_spacing;
+  const baseline = dot1 + r + specFile.print_braille_gap;
+  const printTop = baseline + specFile.title_cap;
+  const y0 = Math.max(34, printTop + specFile.print_braille_gap + 1);
+  return { x0: 28, y0, x1: 110, y1: 93, ox: 28, oy: y0 };
 }
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  update();
-});
-document.querySelector("#download").addEventListener("click", () => {
-  if (!last) update();
-  if (!last) return;
-  const blob = buildStl(last.platePts, last.dots);
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "custom-plate.stl";
-  a.click();
-  URL.revokeObjectURL(url);
+  try {
+    const request = readRequest();
+    draw(request);
+    summary.textContent = describe(request);
+    listenLink.href = listenHref(request);
+    message.textContent = "The drawing is updated. Download builds the watertight STL. That can take a few seconds.";
+    downloadBtn.disabled = false;
+    downloadBtn.dataset.ready = "1";
+  } catch (error) {
+    message.textContent = error.message;
+    downloadBtn.disabled = true;
+  }
 });
 
-update();
+downloadBtn.addEventListener("click", () => {
+  let request;
+  try {
+    request = readRequest();
+  } catch (error) {
+    message.textContent = error.message;
+    return;
+  }
+  downloadBtn.disabled = true;
+  message.textContent = "Building the plate. The page may pause while the solid is joined.";
+  const id = ++requestId;
+  pending.set(id, (data) => {
+    downloadBtn.disabled = false;
+    if (!data.ok) {
+      message.textContent = data.error;
+      return;
+    }
+    const metrics = data.metrics;
+    const blob = new Blob([data.stl], { type: "model/stl" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${request.id}.stl`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    window.__lastPlate = {
+      triangles: metrics.triangles,
+      vertices: metrics.vertices,
+      volume: metrics.volume,
+      status: metrics.status,
+      bytes: data.stl.byteLength,
+    };
+    const [x0, y0, z0, x1, y1, z1] = metrics.bbox.map((v) => v.toFixed(2));
+    message.textContent = `Downloaded ${request.id}.stl. Status ${metrics.status}. Volume ${metrics.volume.toFixed(1)} cubic millimeters. Bounds x ${x0} to ${x1}, y ${y0} to ${y1}, z ${z0} to ${z1} millimeters. Labels placed: ${metrics.placed.join(", ") || "none"}. Dropped: ${metrics.dropped.join(", ") || "none"}.`;
+  });
+  worker.postMessage({ id, spec: request });
+});
+
+form.requestSubmit();
+libraryStatus.textContent = "The geometry library is loading in this browser.";
