@@ -487,6 +487,9 @@ def _number_label(plate: Plate, text: str, cx: float, dot1: float, name: str):
     plate._braille(text, "number", True, cx - cell_width(len(cells)) / 2, dot1, name=name, force=False)
 
 
+SPARSE_BAR_WIDTH = 6.2
+
+
 def _histogram(spec: dict):
     plate = Plate(spec)
     _expand_plot(plate)
@@ -517,15 +520,27 @@ def _histogram(spec: dict):
     bar_w = slot - gap
     if bar_w < 2.0 or gap < 2.0:
         raise RuntimeError(f"{spec['id']} bars would be {bar_w:.2f} mm wide with a {gap:.2f} mm gap")
+    # A bar with no neighbor in the next slot gets wider, up to the 6 mm
+    # raised width the Riemann rectangles use, while keeping the 2 mm gap to
+    # the nearest bar. Adjacent one-fifth bins (n = 5 and 30) stay at the slot
+    # width: on the shared 0 to 4 axis there is no room for more.
+    xs = [left + (float(row["center"]) / span) * (right - left) for row in rows]
+    widths = []
+    for i, cx in enumerate(xs):
+        room = min(abs(cx - other) for j, other in enumerate(xs) if j != i) - gap
+        edge = 2.0 * (SPEC["plate_w"] - 2.0 - cx)
+        widths.append(round(max(bar_w, min(SPARSE_BAR_WIDTH, room, edge)), 3))
+    gaps = [xs[i + 1] - xs[i] - (widths[i] + widths[i + 1]) / 2 for i in range(len(xs) - 1)]
+    if min(gaps) < 2.0:
+        raise RuntimeError(f"{spec['id']} bars would be {min(gaps):.2f} mm apart")
     heights = []
     centers = []
     probs = []
-    for row in rows:
+    for row, cx, bw in zip(rows, xs, widths):
         length = full * (float(row["probability"]) / scale)
         if length < 2.4:
             length = 2.4
-        cx = left + (float(row["center"]) / span) * (right - left)
-        plate.add(box(cx - bar_w / 2, baseline, plate.h - 0.15, bar_w, length, 1.15), "bar")
+        plate.add(box(cx - bw / 2, baseline, plate.h - 0.15, bw, length, 1.15), "bar")
         if length >= 7.0:
             bumps = []
             y = baseline + 2.4
@@ -534,8 +549,8 @@ def _histogram(spec: dict):
                 y += 3.4
             if bumps:
                 plate.add(unite(bumps), "stipple")
-        plate.block([[cx, baseline], [cx, baseline + length]], bar_w / 2 + 1.2)
-        plate.plan.append(("rect", (cx - bar_w / 2, baseline, cx + bar_w / 2, baseline + length), "bar"))
+        plate.block([[cx, baseline], [cx, baseline + length]], bw / 2 + 1.2)
+        plate.plan.append(("rect", (cx - bw / 2, baseline, cx + bw / 2, baseline + length), "bar"))
         heights.append(round(length, 3))
         centers.append(row["center"])
         probs.append(row["probability"])
@@ -577,8 +592,10 @@ def _histogram(spec: dict):
         "mm_per_probability": round(full / scale, 3),
         "scale_probability": scale,
         "baseline_y_mm": round(baseline, 3),
-        "bar_width_mm": round(bar_w, 3),
-        "bar_gap_mm": round(slot - bar_w, 3),
+        "bar_width_mm": round(min(widths), 3),
+        "bar_widths_mm": widths,
+        "bar_gap_mm": round(min(gaps), 3),
+        "width_note": "Bar width is not data. Bars in adjacent one-fifth bins are the slot width less a 2.05 mm gap. A bar with no neighbor in the next slot is widened up to 6.2 mm, keeping at least 2 mm to the nearest bar.",
         "height_note": "Bar length, measured up the plate from the baseline, is probability on one shared scale: 50 percent is full length. The population plate and the n = 1, 5, and 30 plates use that scale. A bar shorter than 2.4 mm is drawn at 2.4 mm. Bins under probability 0.01 are omitted.",
         "method": "exact integer convolution of the weights (9, 5, 3, 2, 1); no random seed",
     }
