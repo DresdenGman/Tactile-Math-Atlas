@@ -1,0 +1,9 @@
+This is the quadratic plate. Large print: QUADRATIC. Braille: quadratic.
+The cord is y equals x squared. It sits on the origin dome and rises on both sides.
+Start at the dome. Move left. The cord leaves the axis and climbs. Come back to the dome and move right. It climbs the same way. The two sides match. That symmetry is the even shape of a square.
+The bottom is flat compared with the steep ends. The flat place is the minimum, and it is the origin.
+The cord never goes below the horizontal axis.
+Ticks mark units. Braille numbers, where they fit, have no number sign.
+The tone file is the same parabola: pitch is low at the middle and rises toward either end, because the file plays from left to right.
+
+This plate is a prototype. It has not been tested with students.

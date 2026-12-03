@@ -1,0 +1,150 @@
+{
+  "id": "tile_sine",
+  "kind": "tile",
+  "title_print": "SINE",
+  "title_braille": "sine",
+  "formula": "y = sin x",
+  "summary": "Drop-in tile of one period of sine.",
+  "math_note": "Pairs with the swap frame. Cosine is not a separate tile in this set.",
+  "numeric_indicator": false,
+  "isotropic": true,
+  "cap_mm": null,
+  "color_change_z_mm": 1.7,
+  "dropped_labels": [],
+  "placed_labels": [
+    "title"
+  ],
+  "warnings": [],
+  "bbox_mm": [
+    0.0,
+    0.0,
+    0.0,
+    74.0,
+    52.0,
+    5.15
+  ],
+  "volume_mm3": 12318.24,
+  "chain": false,
+  "fits": "frame",
+  "textures": [
+    "axis",
+    "base",
+    "braille",
+    "cord"
+  ],
+  "mm_per_x": 8.462,
+  "mm_per_y": 8.462,
+  "braille_spec": {
+    "dot_diameter_mm": 1.55,
+    "dot_height_mm": 0.6,
+    "dot_spacing_mm": 2.4,
+    "cell_spacing_mm": 6.5,
+    "line_spacing_mm": 10.16
+  },
+  "dots": [
+    {
+      "x": 8.0,
+      "y": 9.1,
+      "cell": 0,
+      "dot": 2,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 8.0,
+      "y": 6.7,
+      "cell": 0,
+      "dot": 3,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 10.4,
+      "y": 11.5,
+      "cell": 0,
+      "dot": 4,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 14.5,
+      "y": 9.1,
+      "cell": 1,
+      "dot": 2,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 16.9,
+      "y": 11.5,
+      "cell": 1,
+      "dot": 4,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 21.0,
+      "y": 11.5,
+      "cell": 2,
+      "dot": 1,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 21.0,
+      "y": 6.7,
+      "cell": 2,
+      "dot": 3,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 23.4,
+      "y": 11.5,
+      "cell": 2,
+      "dot": 4,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 23.4,
+      "y": 9.1,
+      "cell": 2,
+      "dot": 5,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 27.5,
+      "y": 11.5,
+      "cell": 3,
+      "dot": 1,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 29.9,
+      "y": 9.1,
+      "cell": 3,
+      "dot": 5,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    }
+  ],
+  "stl": "models/stl/tile_sine.stl",
+  "script": "audio/scripts/tile_sine.txt",
+  "narration_wav": "audio/narration/tile_sine.wav",
+  "sonify_wav": "audio/sonify/tile_sine.wav",
+  "note": "models/notes/tile_sine.md"
+}

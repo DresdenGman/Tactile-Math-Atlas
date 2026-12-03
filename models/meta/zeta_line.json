@@ -1,0 +1,327 @@
+{
+  "id": "zeta_line",
+  "kind": "zeta_line",
+  "title_print": "ZETA LINE",
+  "title_braille": "zeta line",
+  "formula": "|zeta(1/2 + i t)| for t from 10 to 40",
+  "summary": "How large the Riemann zeta function is along the critical line. Each cone is a zero, where the cord comes down to the axis.",
+  "math_note": "Computed with mpmath at 12 decimal places. Zeros are detected as local minima below 0.2, not copied from a table. The first six in this window are the well-known ones near 14.13, 21.02, 25.01, 30.42, 32.94, and 37.59. Vertical scale is fit to the window. This is a picture of the modulus, not a proof of anything about the zeros.",
+  "numeric_indicator": true,
+  "isotropic": false,
+  "cap_mm": 7.2,
+  "color_change_z_mm": 4.0,
+  "dropped_labels": [
+    "axis-x",
+    "x:20",
+    "x:30"
+  ],
+  "placed_labels": [
+    "title",
+    "axis-y"
+  ],
+  "warnings": [],
+  "bbox_mm": [
+    0.0,
+    0.0,
+    0.0,
+    125.2,
+    120.0,
+    8.2
+  ],
+  "volume_mm3": 59624.8,
+  "chain": true,
+  "textures": [
+    "arrow",
+    "axis",
+    "base",
+    "braille",
+    "cord",
+    "home",
+    "point",
+    "scale",
+    "text",
+    "window"
+  ],
+  "braille_spec": {
+    "dot_diameter_mm": 1.55,
+    "dot_height_mm": 0.6,
+    "dot_spacing_mm": 2.4,
+    "cell_spacing_mm": 6.5,
+    "line_spacing_mm": 10.16
+  },
+  "window": {
+    "xmin": 10,
+    "xmax": 40,
+    "ymin": -0.15,
+    "ymax": 3.2953421576344684
+  },
+  "zeros_t": [
+    14.14,
+    21.04,
+    25.0,
+    30.4,
+    32.92,
+    37.6
+  ],
+  "mm_per_x": 2.733,
+  "mm_per_y": 15.804,
+  "dots": [
+    {
+      "x": 20.0,
+      "y": 10.575,
+      "cell": 0,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 20.0,
+      "y": 5.7749999999999995,
+      "cell": 0,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 22.4,
+      "y": 8.174999999999999,
+      "cell": 0,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 22.4,
+      "y": 5.7749999999999995,
+      "cell": 0,
+      "dot": 6,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 26.5,
+      "y": 10.575,
+      "cell": 1,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 28.9,
+      "y": 8.174999999999999,
+      "cell": 1,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 33.0,
+      "y": 8.174999999999999,
+      "cell": 2,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 33.0,
+      "y": 5.7749999999999995,
+      "cell": 2,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 35.4,
+      "y": 10.575,
+      "cell": 2,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 35.4,
+      "y": 8.174999999999999,
+      "cell": 2,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 39.5,
+      "y": 10.575,
+      "cell": 3,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 52.5,
+      "y": 10.575,
+      "cell": 5,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 52.5,
+      "y": 8.174999999999999,
+      "cell": 5,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 52.5,
+      "y": 5.7749999999999995,
+      "cell": 5,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 59.0,
+      "y": 8.174999999999999,
+      "cell": 6,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 61.4,
+      "y": 10.575,
+      "cell": 6,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 65.5,
+      "y": 10.575,
+      "cell": 7,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 65.5,
+      "y": 5.7749999999999995,
+      "cell": 7,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 67.9,
+      "y": 10.575,
+      "cell": 7,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 67.9,
+      "y": 8.174999999999999,
+      "cell": 7,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 72.0,
+      "y": 10.575,
+      "cell": 8,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 74.4,
+      "y": 8.174999999999999,
+      "cell": 8,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 16.174999999999997,
+      "y": 86.6,
+      "cell": 0,
+      "dot": 6,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 20.275,
+      "y": 91.39999999999999,
+      "cell": 1,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 20.275,
+      "y": 86.6,
+      "cell": 1,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 22.674999999999997,
+      "y": 91.39999999999999,
+      "cell": 1,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 22.674999999999997,
+      "y": 88.99999999999999,
+      "cell": 1,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 22.674999999999997,
+      "y": 86.6,
+      "cell": 1,
+      "dot": 6,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    }
+  ],
+  "stl": "models/stl/zeta_line.stl",
+  "script": "audio/scripts/zeta_line.txt",
+  "narration_wav": "audio/narration/zeta_line.wav",
+  "sonify_wav": "audio/sonify/zeta_line.wav",
+  "note": "models/notes/zeta_line.md"
+}

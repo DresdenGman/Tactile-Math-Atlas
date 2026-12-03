@@ -1,0 +1,150 @@
+{
+  "id": "tile_cubic",
+  "kind": "tile",
+  "title_print": "CUBIC",
+  "title_braille": "cubic",
+  "formula": "y = x^3",
+  "summary": "Drop-in tile of the cubic.",
+  "math_note": "Pairs with the cubic plate and with the swap frame.",
+  "numeric_indicator": false,
+  "isotropic": true,
+  "cap_mm": null,
+  "color_change_z_mm": 1.7,
+  "dropped_labels": [],
+  "placed_labels": [
+    "title"
+  ],
+  "warnings": [],
+  "bbox_mm": [
+    0.0,
+    0.0,
+    0.0,
+    74.0,
+    52.0,
+    5.15
+  ],
+  "volume_mm3": 12183.61,
+  "chain": false,
+  "fits": "frame",
+  "textures": [
+    "axis",
+    "base",
+    "braille",
+    "cord"
+  ],
+  "mm_per_x": 3.235,
+  "mm_per_y": 3.235,
+  "braille_spec": {
+    "dot_diameter_mm": 1.55,
+    "dot_height_mm": 0.6,
+    "dot_spacing_mm": 2.4,
+    "cell_spacing_mm": 6.5,
+    "line_spacing_mm": 10.16
+  },
+  "dots": [
+    {
+      "x": 8.0,
+      "y": 11.5,
+      "cell": 0,
+      "dot": 1,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 10.4,
+      "y": 11.5,
+      "cell": 0,
+      "dot": 4,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 14.5,
+      "y": 11.5,
+      "cell": 1,
+      "dot": 1,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 14.5,
+      "y": 6.7,
+      "cell": 1,
+      "dot": 3,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 16.9,
+      "y": 6.7,
+      "cell": 1,
+      "dot": 6,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 21.0,
+      "y": 11.5,
+      "cell": 2,
+      "dot": 1,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 21.0,
+      "y": 9.1,
+      "cell": 2,
+      "dot": 2,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 27.5,
+      "y": 9.1,
+      "cell": 3,
+      "dot": 2,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 29.9,
+      "y": 11.5,
+      "cell": 3,
+      "dot": 4,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 34.0,
+      "y": 11.5,
+      "cell": 4,
+      "dot": 1,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 36.4,
+      "y": 11.5,
+      "cell": 4,
+      "dot": 4,
+      "z": 3.2,
+      "h": 0.6,
+      "d": 1.55
+    }
+  ],
+  "stl": "models/stl/tile_cubic.stl",
+  "script": "audio/scripts/tile_cubic.txt",
+  "narration_wav": "audio/narration/tile_cubic.wav",
+  "sonify_wav": "audio/sonify/tile_cubic.wav",
+  "note": "models/notes/tile_cubic.md"
+}

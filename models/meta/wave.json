@@ -1,0 +1,161 @@
+{
+  "id": "wave",
+  "kind": "surface",
+  "title_print": "WAVE",
+  "title_braille": "wave",
+  "formula": "z = sin(x) cos(y)",
+  "summary": "A rolling surface. Peaks and pits alternate. Tracing a row feels like a sine wave; the next row has flipped.",
+  "math_note": "Separable product. Along y = 0, z = sin x. Along x = pi/2, z = cos y. The tone file is the slice nearest y = 0.",
+  "numeric_indicator": false,
+  "isotropic": false,
+  "cap_mm": 7.2,
+  "color_change_z_mm": 4.0,
+  "dropped_labels": [],
+  "placed_labels": [
+    "title"
+  ],
+  "warnings": [],
+  "bbox_mm": [
+    0.0,
+    0.0,
+    0.0,
+    125.2,
+    120.0,
+    16.1
+  ],
+  "volume_mm3": 78662.0,
+  "chain": true,
+  "textures": [
+    "base",
+    "braille",
+    "home",
+    "post",
+    "scale",
+    "surface",
+    "text",
+    "window"
+  ],
+  "braille_spec": {
+    "dot_diameter_mm": 1.55,
+    "dot_height_mm": 0.6,
+    "dot_spacing_mm": 2.4,
+    "cell_spacing_mm": 6.5,
+    "line_spacing_mm": 10.16
+  },
+  "window": {
+    "xmin": -3.1416,
+    "xmax": 3.1416,
+    "ymin": -3.1416,
+    "ymax": 3.1416
+  },
+  "zmin": -0.9995,
+  "zmax": 0.9995,
+  "relief_mm": 11,
+  "slice_y": -0.0806,
+  "dots": [
+    {
+      "x": 20.0,
+      "y": 8.174999999999999,
+      "cell": 0,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 22.4,
+      "y": 10.575,
+      "cell": 0,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 22.4,
+      "y": 8.174999999999999,
+      "cell": 0,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 22.4,
+      "y": 5.7749999999999995,
+      "cell": 0,
+      "dot": 6,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 26.5,
+      "y": 10.575,
+      "cell": 1,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 33.0,
+      "y": 10.575,
+      "cell": 2,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 33.0,
+      "y": 8.174999999999999,
+      "cell": 2,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 33.0,
+      "y": 5.7749999999999995,
+      "cell": 2,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 35.4,
+      "y": 5.7749999999999995,
+      "cell": 2,
+      "dot": 6,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 39.5,
+      "y": 10.575,
+      "cell": 3,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 41.9,
+      "y": 8.174999999999999,
+      "cell": 3,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    }
+  ],
+  "stl": "models/stl/wave.stl",
+  "script": "audio/scripts/wave.txt",
+  "narration_wav": "audio/narration/wave.wav",
+  "sonify_wav": "audio/sonify/wave.wav",
+  "note": "models/notes/wave.md"
+}

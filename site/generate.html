@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make a plate · Tactile Math Atlas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#form">Skip to the form</a>
+  <header>
+    <p class="eyebrow">Teacher tool · simplified mesh</p>
+    <h1>Make a plate</h1>
+    <p class="lede">Type a function of x. The page draws it and downloads an STL using the same plate size and the same braille table as the Python generator.</p>
+    <p class="status">The file from this page is a preview mesh: a slab, two axes, a cord, and a braille title. It is not the manifold the tests check. For that, run <code>tactile-math custom</code> from the repository.</p>
+    <nav aria-label="Site">
+      <a href="index.html">Gallery</a>
+      <a href="generate.html">Make a plate</a>
+    </nav>
+  </header>
+  <main>
+    <form id="form">
+      <label>Expression
+        <input id="expr" value="sin(x)" autocomplete="off" spellcheck="false">
+      </label>
+      <label>Braille title
+        <input id="braille" value="sine" maxlength="18">
+      </label>
+      <label>x min <input id="xmin" type="number" step="any" value="-3.14"></label>
+      <label>x max <input id="xmax" type="number" step="any" value="3.14"></label>
+      <label>y min <input id="ymin" type="number" step="any" value="-1.4"></label>
+      <label>y max <input id="ymax" type="number" step="any" value="1.4"></label>
+      <button type="submit">Update</button>
+      <button type="button" id="download">Download STL</button>
+    </form>
+    <p id="message" role="status"></p>
+    <canvas id="preview" width="720" height="720" aria-label="Top view of the plate"></canvas>
+  </main>
+  <footer>
+    <p>Allowed: numbers, x, pi, e, sin, cos, tan, exp, log, sqrt, abs, and + − * / ^. log is the natural log.</p>
+  </footer>
+  <script type="module" src="generator.js"></script>
+</body>
+</html>
