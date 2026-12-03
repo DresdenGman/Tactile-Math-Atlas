@@ -9,35 +9,64 @@
 <body>
   <a class="skip" href="#form">Skip to the form</a>
   <header>
-    <p class="eyebrow">Teacher tool · simplified mesh</p>
+    <p class="eyebrow">Teacher tool</p>
     <h1>Make a plate</h1>
-    <p class="lede">Type a function of x. The page draws it and downloads an STL using the same plate size and the same braille table as the Python generator.</p>
-    <p class="status">The file from this page is a preview mesh: a slab, two axes, a cord, and a braille title. It is not the manifold the tests check. For that, run <code>tactile-math custom</code> from the repository.</p>
+    <p class="lede">Type a function of x. The download is a watertight STL in the same layout as <code>tactile-math custom</code>: notch, clipped corner, home dome, axes, whole-number ticks, Grade 1 braille, dovetails, and the line texture you pick.</p>
+    <p class="status">No student has used a plate from this page. Nothing here has been printed or checked by a certified braille transcriber. The repository test compares this builder with the Python generator for at least one function. That is a geometry check, not a user test.</p>
     <nav aria-label="Site">
       <a href="index.html">Gallery</a>
-      <a href="generate.html">Make a plate</a>
+      <a href="generate.html" aria-current="page">Make a plate</a>
+      <a href="listen.html">Listen</a>
     </nav>
   </header>
   <main>
     <form id="form">
       <label>Expression
-        <input id="expr" value="sin(x)" autocomplete="off" spellcheck="false">
+        <input id="expr" value="sin(x)" autocomplete="off" spellcheck="false" required>
       </label>
-      <label>Braille title
-        <input id="braille" value="sine" maxlength="18">
+      <label>Large-print title
+        <input id="title" value="SINE" maxlength="24" autocomplete="off" required>
       </label>
-      <label>x min <input id="xmin" type="number" step="any" value="-3.14"></label>
-      <label>x max <input id="xmax" type="number" step="any" value="3.14"></label>
-      <label>y min <input id="ymin" type="number" step="any" value="-1.4"></label>
-      <label>y max <input id="ymax" type="number" step="any" value="1.4"></label>
-      <button type="submit">Update</button>
+      <label>Braille title, Grade 1
+        <input id="braille" value="sine" maxlength="18" autocomplete="off" required>
+      </label>
+      <label>Line texture
+        <select id="texture">
+          <option value="cord">Smooth cord</option>
+          <option value="beads">Beads</option>
+          <option value="hatch">Crossbars</option>
+        </select>
+      </label>
+      <label>x min <input id="xmin" type="number" step="any" value="-3.14" required></label>
+      <label>x max <input id="xmax" type="number" step="any" value="3.14" required></label>
+      <label>y min <input id="ymin" type="number" step="any" value="-1.4" required></label>
+      <label>y max <input id="ymax" type="number" step="any" value="1.4" required></label>
+      <label class="check">
+        <input id="isotropic" type="checkbox" checked>
+        Same scale on both axes
+      </label>
+      <button type="submit">Update drawing</button>
       <button type="button" id="download">Download STL</button>
     </form>
     <p id="message" role="status"></p>
-    <canvas id="preview" width="720" height="720" aria-label="Top view of the plate"></canvas>
+    <p id="summary"></p>
+    <p><a id="listen-link" href="listen.html">Listen to this curve</a></p>
+    <canvas id="preview" width="720" height="720" role="img" aria-label="Flat drawing of the plate"></canvas>
+    <h2>What the file contains</h2>
+    <ul>
+      <li>A 120 mm square, 4 mm thick, with a near-edge notch and a clipped far corner.</li>
+      <li>A home dome on the near left, and dovetails so the plate can sit in the chain. The gap has not been fitted on a printer.</li>
+      <li>Raised large print from DejaVu Sans Bold, and Grade 1 braille underneath it. The braille is lowercase and uncontracted. There is no grade-1 passage indicator.</li>
+      <li>Axes, arrowheads, an origin dome when the origin is inside the window, and whole-number ticks. Decimal tick labels are not in the braille this set uses.</li>
+    </ul>
+    <h2>How the solid is built</h2>
+    <p>The page uses the official <a href="https://github.com/elalish/manifold">manifold-3d</a> WebAssembly build, version 3.5.5, the same library version as the Python package. The file is stored in this site. It is not loaded from a CDN. Pyodide cannot import the Python <code>manifold3d</code> extension, which is a native module, so the geometry is driven from <code>spec.json</code>. The Python package reads that same file.</p>
+    <p id="library">The geometry library is loading in this browser.</p>
+    <p>Allowed in the expression: numbers, x, pi, e, sin, cos, tan, exp, log, sqrt, abs, and + − * / ^. log is the natural log. The parser does not evaluate arbitrary JavaScript.</p>
+    <p>TODO(Dresden): if you want the large-print title and the braille title to be checked by a transcriber before a teacher relies on them, that review has not happened.</p>
   </main>
   <footer>
-    <p>Allowed: numbers, x, pi, e, sin, cos, tan, exp, log, sqrt, abs, and + − * / ^. log is the natural log.</p>
+    <p>Dresden Goehner. Code MIT. Models CC BY 4.0. This page has not been tried with a blind or low-vision student.</p>
   </footer>
   <script type="module" src="generator.js"></script>
 </body>

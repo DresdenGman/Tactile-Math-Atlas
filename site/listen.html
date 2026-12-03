@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listen to a curve · Tactile Math Atlas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#trace">Skip to the graph</a>
+  <header>
+    <p class="eyebrow">Student tool · sound only</p>
+    <h1>Listen to a curve</h1>
+    <p class="lede">Move across the graph with a finger or the arrow keys. Pitch follows the height of the curve. A hiss means the value is negative. A click is a tick. A bright two-note sound is a zero. A short rising phrase is a high point, and a falling phrase is a low point.</p>
+    <p class="status">No blind or low-vision student has used this page. A person has not run VoiceOver, TalkBack, or NVDA on it. The automated check is axe-core. Do not treat this as a finished classroom instrument.</p>
+    <nav aria-label="Site">
+      <a href="index.html">Gallery</a>
+      <a href="generate.html">Make a plate</a>
+      <a href="listen.html" aria-current="page">Listen</a>
+    </nav>
+  </header>
+  <main>
+    <form id="form">
+      <label>Expression
+        <input id="expr" value="sin(x)" autocomplete="off" spellcheck="false" required>
+      </label>
+      <label>x min <input id="xmin" type="number" step="any" value="-3.14" required></label>
+      <label>x max <input id="xmax" type="number" step="any" value="3.14" required></label>
+      <label>y min <input id="ymin" type="number" step="any" value="-1.4" required></label>
+      <label>y max <input id="ymax" type="number" step="any" value="1.4" required></label>
+      <button type="submit">Update the curve</button>
+    </form>
+    <p id="message" role="status"></p>
+    <p id="summary"></p>
+    <p id="how">Drag left and right on the graph, or focus it and use Left and Right arrow keys. Shift makes a smaller step. Home and End jump to the ends. Up and Down move a larger step. The horizontal position chooses x. The sound is the curve's y at that x, not how high your finger is on the screen. Headphones make the left-to-right pan easier to hear.</p>
+    <div
+      id="trace"
+      class="trace"
+      role="slider"
+      tabindex="0"
+      aria-orientation="horizontal"
+      aria-label="Position along the curve"
+      aria-describedby="how"
+      aria-valuemin="-3.14"
+      aria-valuemax="3.14"
+      aria-valuenow="-3.14"
+      aria-valuetext="x = -3.14">
+      <svg id="plot" aria-hidden="true"></svg>
+    </div>
+    <p id="readout" class="readout" aria-hidden="true"></p>
+    <p id="live" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div class="actions">
+      <button type="button" id="play">Play across</button>
+      <button type="button" id="stop">Stop sound</button>
+      <a id="plate-link" href="generate.html">Make a plate of this curve</a>
+    </div>
+    <h2>What the sounds mean</h2>
+    <ul>
+      <li>Pitch: low at the bottom of the axis window, high at the top. About 220 Hz to 880 Hz.</li>
+      <li>Stereo: the tone moves from the left ear to the right ear as x increases.</li>
+      <li>Hiss: the value is negative. The pitch keeps playing under the hiss.</li>
+      <li>Click: an x tick, or the curve crossing a y tick. The origin is not a click.</li>
+      <li>Two bright notes: the curve crosses zero.</li>
+      <li>Three rising notes: a local high point. Three falling notes: a local low point.</li>
+    </ul>
+    <h2>Where this idea comes from</h2>
+    <p>The pitch-for-height, left-to-right pan, and noise-when-negative cues are the public description of <a href="https://help.desmos.com/hc/en-us/articles/37064105800333-Audio-Trace">Desmos audio trace</a>. Desmos also changes the timbre when x is positive and plays a pop where curves intersect. This page does not do those two, and it does not use Desmos code. <a href="https://www.perkins.org/resource/understanding-desmos-sonification-lessons/">Perkins</a> teaches that Desmos trace next to a tactile graph.</p>
+    <p><a href="https://support.sas.com/software/products/graphics-accelerator/">SAS Graphics Accelerator</a> is a separate product. Its documentation describes keyboard exploration of a graph, with pitch for the vertical value, including arrow keys to move point by point. This page is not that extension and does not load it.</p>
+    <p><a href="https://www.highcharts.com/docs/sonification/mapping">Highcharts sonification</a> maps pitch to y by default, and the Highcharts accessibility module adds keyboard navigation of chart points. This page does not use Highcharts.</p>
+    <p>The tone is synthesized in the browser with the Web Audio API. The script is stored with this site. There is no CDN request for the sound.</p>
+    <h2>What has not been done</h2>
+    <p>A person has not walked this page with VoiceOver, TalkBack, or NVDA. The slider exposes x as its value and a live region repeats the coordinates. Some screen readers may speak both. That has not been checked. TODO(Dresden): run the trace with a screen reader you use, write down the exact announcement, and decide whether the live region should stay. The study plan in the repository has not been run, and no blind or low-vision student has heard this.</p>
+  </main>
+  <footer>
+    <p>Dresden Goehner. A prototype. Not a user study.</p>
+  </footer>
+  <script type="module" src="listen.js"></script>
+</body>
+</html>

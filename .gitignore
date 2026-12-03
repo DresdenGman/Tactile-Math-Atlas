@@ -5,3 +5,8 @@ __pycache__/
 *.egg-info/
 .DS_Store
 models/custom/
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+site/screenshots/downloaded.stl

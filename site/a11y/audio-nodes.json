@@ -1,0 +1,12 @@
+{
+  "state": "running",
+  "osc": "OscillatorNode",
+  "harm": "OscillatorNode",
+  "noise": "AudioBufferSourceNode",
+  "gains": [
+    "GainNode",
+    "GainNode",
+    "GainNode",
+    "GainNode"
+  ]
+}

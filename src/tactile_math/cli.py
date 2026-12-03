@@ -58,7 +58,9 @@ def _cmd_validate(_args) -> int:
 
 def _cmd_custom(args) -> int:
     from .geom import write_stl
+    from .ticks import choose_ticks, uses_numeric_indicator
 
+    words = {"cord": "cord", "beads": "line of beads", "hatch": "ladder of crossbars"}
     spec = {
         "id": args.id,
         "kind": "graph",
@@ -72,14 +74,14 @@ def _cmd_custom(args) -> int:
         "ymin": args.ymin,
         "ymax": args.ymax,
         "isotropic": not args.stretch,
-        "numeric_indicator": False,
+        "numeric_indicator": uses_numeric_indicator(args.xmin, args.xmax, args.ymin, args.ymax),
         "origin": True,
         "chain": False,
-        "xticks": [],
-        "yticks": [],
+        "xticks": choose_ticks(args.xmin, args.xmax),
+        "yticks": choose_ticks(args.ymin, args.ymax),
         "key": [],
         "points": [],
-        "series": [{"expr": args.expr, "texture": "cord", "name": "custom"}],
+        "series": [{"expr": args.expr, "texture": args.texture, "name": "custom"}],
     }
     model = build(spec)
     dest = Path(args.out)
@@ -87,7 +89,7 @@ def _cmd_custom(args) -> int:
     write_stl(str(dest / f"{args.id}.stl"), model.manifold, args.id)
     script = (
         f"This is a custom plate. The large print reads {args.title}. "
-        f"The braille reads: {args.braille}. The cord is y equals {args.expr}. "
+        f"The braille reads: {args.braille}. The {words[args.texture]} is y equals {args.expr}. "
         "Scales and the window were chosen for this file. "
         "This plate is a prototype. It has not been tested with students.\n"
     )
@@ -129,6 +131,7 @@ def main(argv=None) -> int:
     c.add_argument("--id", default="custom")
     c.add_argument("--out", default="models/custom")
     c.add_argument("--stretch", action="store_true")
+    c.add_argument("--texture", default="cord", choices=["cord", "beads", "hatch"])
     c.set_defaults(func=_cmd_custom)
 
     a = sub.add_parser("all", help="generate, then render")
