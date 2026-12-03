@@ -2,6 +2,8 @@
 
 A plan for a later study. It has not been approved by a school, a teacher, or an ethics board. It has not been run. The CSV files in `testing/` are headers only.
 
+Print check, screen-reader scripts, and a transcriber packet are in [docs/testing/](testing/). They do not replace this protocol. Do not test with a minor unless the safeguards under "Who this is for" and "What a participant is told" are in place: written consent from a parent or guardian, assent from the student, and either of them can stop the session.
+
 TODO(Dresden): name the supervising adult.
 
 ## Who this is for

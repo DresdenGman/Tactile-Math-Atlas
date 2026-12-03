@@ -92,6 +92,10 @@ python3 -m http.server 8000
 # open http://localhost:8000/site/
 ```
 
+## Testing packets
+
+Print check, screen-reader scripts, and the transcriber review are in [docs/testing/](docs/testing/). Printable copies are in [docs/testing/pdf/](docs/testing/pdf/). The sheets are blank. They are not results. Any session with a student, including a minor, follows [docs/USER_TESTING_PROTOCOL.md](docs/USER_TESTING_PROTOCOL.md).
+
 ## Print, short version
 
 - FDM, 0.4 mm nozzle, 0.16 or 0.20 mm layers, PLA, label side up, no supports.
