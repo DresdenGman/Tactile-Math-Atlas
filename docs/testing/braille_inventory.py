@@ -14,9 +14,8 @@ Check the committed table against a fresh build::
 
     python docs/testing/braille_inventory.py --check
 
-``pytest -q`` collects ``tests/`` only (see ``pyproject.toml``), so this
-check is not part of that default run. Run it with the command above, or
-with ``pytest docs/testing/test_braille_inventory.py``.
+``pytest -q`` collects ``tests/`` and ``docs/testing`` (see
+``pyproject.toml``), so this check runs in CI.
 """
 
 from __future__ import annotations
@@ -242,6 +241,15 @@ def render_section(inventory: dict) -> str:
     modes = sorted({row["mode"] for plate in inventory["plates"] for row in plate["labels"]})
     lines.append(
         "Encoder modes passed for the rows below: " + ", ".join(f"`{mode}`" for mode in modes) + "."
+    )
+    lines.append("")
+    lines.append(
+        "This table is the default build, `braille_code` `ueb`. "
+        "`tactile-math generate --braille-code nemeth` (and the same flag on `custom` and `all`, "
+        "and the matching control on `site/generate.html`) switches numbers and a few formula labels "
+        "to an experimental Nemeth encoder. That flag is not what these cells are. "
+        "The committed plates stay Grade 1 UEB. The Nemeth encoder is not a certified transcription. "
+        "See `docs/DESIGN.md`."
     )
     lines.append("")
     lines.append(

@@ -2531,6 +2531,2603 @@
       ]
     },
     {
+      "id": "integral",
+      "kind": "area",
+      "title_print": "INTEGRAL",
+      "title_braille": "integral",
+      "numeric_indicator": false,
+      "labels": [
+        {
+          "name": "title",
+          "status": "placed",
+          "text": "integral",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              3,
+              4,
+              5
+            ],
+            [
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              2,
+              4,
+              5
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            [
+              1
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "dots": "2-4 / 1-3-4-5 / 2-3-4-5 / 1-5 / 1-2-4-5 / 1-2-3-5 / 1 / 1-2-3",
+          "braille": "⠊⠝⠞⠑⠛⠗⠁⠇",
+          "note": ""
+        },
+        {
+          "name": "key-curve",
+          "status": "placed",
+          "text": "curve",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              3,
+              6
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            [
+              1,
+              2,
+              3,
+              6
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "dots": "1-4 / 1-3-6 / 1-2-3-5 / 1-2-3-6 / 1-5",
+          "braille": "⠉⠥⠗⠧⠑",
+          "note": ""
+        },
+        {
+          "name": "key-area",
+          "status": "placed",
+          "text": "area",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1
+            ]
+          ],
+          "dots": "1 / 1-2-3-5 / 1-5 / 1",
+          "braille": "⠁⠗⠑⠁",
+          "note": ""
+        },
+        {
+          "name": "axis-x",
+          "status": "placed",
+          "text": "x",
+          "mode": "letter",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              6
+            ],
+            [
+              1,
+              3,
+              4,
+              6
+            ]
+          ],
+          "dots": "6 / 1-3-4-6",
+          "braille": "⠠⠭",
+          "note": ""
+        },
+        {
+          "name": "axis-y",
+          "status": "placed",
+          "text": "y",
+          "mode": "letter",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              6
+            ],
+            [
+              1,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "dots": "6 / 1-3-4-5-6",
+          "braille": "⠠⠽",
+          "note": ""
+        },
+        {
+          "name": "x:1",
+          "status": "placed",
+          "text": "1",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1
+            ]
+          ],
+          "dots": "1",
+          "braille": "⠁",
+          "note": ""
+        },
+        {
+          "name": "x:2",
+          "status": "placed",
+          "text": "2",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2
+            ]
+          ],
+          "dots": "1-2",
+          "braille": "⠃",
+          "note": ""
+        },
+        {
+          "name": "x:3",
+          "status": "dropped",
+          "text": "3",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              4
+            ]
+          ],
+          "dots": "1-4",
+          "braille": "⠉",
+          "note": ""
+        },
+        {
+          "name": "x:4",
+          "status": "dropped",
+          "text": "4",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "dots": "1-4-5",
+          "braille": "⠙",
+          "note": ""
+        },
+        {
+          "name": "y:4",
+          "status": "placed",
+          "text": "4",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "dots": "1-4-5",
+          "braille": "⠙",
+          "note": ""
+        },
+        {
+          "name": "y:8",
+          "status": "placed",
+          "text": "8",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2,
+              5
+            ]
+          ],
+          "dots": "1-2-5",
+          "braille": "⠓",
+          "note": ""
+        },
+        {
+          "name": "y:16",
+          "status": "dropped",
+          "text": "16",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1
+            ],
+            [
+              1,
+              2,
+              4
+            ]
+          ],
+          "dots": "1 / 1-2-4",
+          "braille": "⠁⠋",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "riemann_left",
+      "kind": "riemann",
+      "title_print": "LEFT SUM",
+      "title_braille": "left sum",
+      "numeric_indicator": false,
+      "labels": [
+        {
+          "name": "title",
+          "status": "placed",
+          "text": "left sum",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              2,
+              3,
+              4,
+              5
+            ],
+            [],
+            [
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              6
+            ],
+            [
+              1,
+              3,
+              4
+            ]
+          ],
+          "dots": "1-2-3 / 1-5 / 1-2-4 / 2-3-4-5 / (space) / 2-3-4 / 1-3-6 / 1-3-4",
+          "braille": "⠇⠑⠋⠞⠀⠎⠥⠍",
+          "note": ""
+        },
+        {
+          "name": "key-curve",
+          "status": "placed",
+          "text": "curve",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              3,
+              6
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            [
+              1,
+              2,
+              3,
+              6
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "dots": "1-4 / 1-3-6 / 1-2-3-5 / 1-2-3-6 / 1-5",
+          "braille": "⠉⠥⠗⠧⠑",
+          "note": ""
+        },
+        {
+          "name": "axis-x",
+          "status": "placed",
+          "text": "x",
+          "mode": "letter",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              6
+            ],
+            [
+              1,
+              3,
+              4,
+              6
+            ]
+          ],
+          "dots": "6 / 1-3-4-6",
+          "braille": "⠠⠭",
+          "note": ""
+        },
+        {
+          "name": "axis-y",
+          "status": "placed",
+          "text": "y",
+          "mode": "letter",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              6
+            ],
+            [
+              1,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "dots": "6 / 1-3-4-5-6",
+          "braille": "⠠⠽",
+          "note": ""
+        },
+        {
+          "name": "x:1",
+          "status": "placed",
+          "text": "1",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1
+            ]
+          ],
+          "dots": "1",
+          "braille": "⠁",
+          "note": ""
+        },
+        {
+          "name": "x:2",
+          "status": "placed",
+          "text": "2",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2
+            ]
+          ],
+          "dots": "1-2",
+          "braille": "⠃",
+          "note": ""
+        },
+        {
+          "name": "x:3",
+          "status": "dropped",
+          "text": "3",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              4
+            ]
+          ],
+          "dots": "1-4",
+          "braille": "⠉",
+          "note": ""
+        },
+        {
+          "name": "x:4",
+          "status": "dropped",
+          "text": "4",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "dots": "1-4-5",
+          "braille": "⠙",
+          "note": ""
+        },
+        {
+          "name": "y:4",
+          "status": "placed",
+          "text": "4",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "dots": "1-4-5",
+          "braille": "⠙",
+          "note": ""
+        },
+        {
+          "name": "y:8",
+          "status": "placed",
+          "text": "8",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2,
+              5
+            ]
+          ],
+          "dots": "1-2-5",
+          "braille": "⠓",
+          "note": ""
+        },
+        {
+          "name": "y:16",
+          "status": "dropped",
+          "text": "16",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1
+            ],
+            [
+              1,
+              2,
+              4
+            ]
+          ],
+          "dots": "1 / 1-2-4",
+          "braille": "⠁⠋",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "riemann_right",
+      "kind": "riemann",
+      "title_print": "RIGHT SUM",
+      "title_braille": "right sum",
+      "numeric_indicator": false,
+      "labels": [
+        {
+          "name": "title",
+          "status": "placed",
+          "text": "right sum",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              2,
+              4,
+              5
+            ],
+            [
+              1,
+              2,
+              5
+            ],
+            [
+              2,
+              3,
+              4,
+              5
+            ],
+            [],
+            [
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              6
+            ],
+            [
+              1,
+              3,
+              4
+            ]
+          ],
+          "dots": "1-2-3-5 / 2-4 / 1-2-4-5 / 1-2-5 / 2-3-4-5 / (space) / 2-3-4 / 1-3-6 / 1-3-4",
+          "braille": "⠗⠊⠛⠓⠞⠀⠎⠥⠍",
+          "note": ""
+        },
+        {
+          "name": "key-curve",
+          "status": "placed",
+          "text": "curve",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              3,
+              6
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            [
+              1,
+              2,
+              3,
+              6
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "dots": "1-4 / 1-3-6 / 1-2-3-5 / 1-2-3-6 / 1-5",
+          "braille": "⠉⠥⠗⠧⠑",
+          "note": ""
+        },
+        {
+          "name": "axis-x",
+          "status": "placed",
+          "text": "x",
+          "mode": "letter",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              6
+            ],
+            [
+              1,
+              3,
+              4,
+              6
+            ]
+          ],
+          "dots": "6 / 1-3-4-6",
+          "braille": "⠠⠭",
+          "note": ""
+        },
+        {
+          "name": "axis-y",
+          "status": "placed",
+          "text": "y",
+          "mode": "letter",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              6
+            ],
+            [
+              1,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "dots": "6 / 1-3-4-5-6",
+          "braille": "⠠⠽",
+          "note": ""
+        },
+        {
+          "name": "x:1",
+          "status": "placed",
+          "text": "1",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1
+            ]
+          ],
+          "dots": "1",
+          "braille": "⠁",
+          "note": ""
+        },
+        {
+          "name": "x:2",
+          "status": "placed",
+          "text": "2",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2
+            ]
+          ],
+          "dots": "1-2",
+          "braille": "⠃",
+          "note": ""
+        },
+        {
+          "name": "x:3",
+          "status": "dropped",
+          "text": "3",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              4
+            ]
+          ],
+          "dots": "1-4",
+          "braille": "⠉",
+          "note": ""
+        },
+        {
+          "name": "x:4",
+          "status": "dropped",
+          "text": "4",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "dots": "1-4-5",
+          "braille": "⠙",
+          "note": ""
+        },
+        {
+          "name": "y:4",
+          "status": "placed",
+          "text": "4",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "dots": "1-4-5",
+          "braille": "⠙",
+          "note": ""
+        },
+        {
+          "name": "y:8",
+          "status": "placed",
+          "text": "8",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2,
+              5
+            ]
+          ],
+          "dots": "1-2-5",
+          "braille": "⠓",
+          "note": ""
+        },
+        {
+          "name": "y:16",
+          "status": "dropped",
+          "text": "16",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1
+            ],
+            [
+              1,
+              2,
+              4
+            ]
+          ],
+          "dots": "1 / 1-2-4",
+          "braille": "⠁⠋",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "riemann_mid",
+      "kind": "riemann",
+      "title_print": "MID SUM",
+      "title_braille": "mid sum",
+      "numeric_indicator": false,
+      "labels": [
+        {
+          "name": "title",
+          "status": "placed",
+          "text": "mid sum",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              3,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              4,
+              5
+            ],
+            [],
+            [
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              6
+            ],
+            [
+              1,
+              3,
+              4
+            ]
+          ],
+          "dots": "1-3-4 / 2-4 / 1-4-5 / (space) / 2-3-4 / 1-3-6 / 1-3-4",
+          "braille": "⠍⠊⠙⠀⠎⠥⠍",
+          "note": ""
+        },
+        {
+          "name": "key-curve",
+          "status": "placed",
+          "text": "curve",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              3,
+              6
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            [
+              1,
+              2,
+              3,
+              6
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "dots": "1-4 / 1-3-6 / 1-2-3-5 / 1-2-3-6 / 1-5",
+          "braille": "⠉⠥⠗⠧⠑",
+          "note": ""
+        },
+        {
+          "name": "axis-x",
+          "status": "placed",
+          "text": "x",
+          "mode": "letter",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              6
+            ],
+            [
+              1,
+              3,
+              4,
+              6
+            ]
+          ],
+          "dots": "6 / 1-3-4-6",
+          "braille": "⠠⠭",
+          "note": ""
+        },
+        {
+          "name": "axis-y",
+          "status": "placed",
+          "text": "y",
+          "mode": "letter",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              6
+            ],
+            [
+              1,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "dots": "6 / 1-3-4-5-6",
+          "braille": "⠠⠽",
+          "note": ""
+        },
+        {
+          "name": "x:1",
+          "status": "placed",
+          "text": "1",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1
+            ]
+          ],
+          "dots": "1",
+          "braille": "⠁",
+          "note": ""
+        },
+        {
+          "name": "x:2",
+          "status": "placed",
+          "text": "2",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2
+            ]
+          ],
+          "dots": "1-2",
+          "braille": "⠃",
+          "note": ""
+        },
+        {
+          "name": "x:3",
+          "status": "dropped",
+          "text": "3",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              4
+            ]
+          ],
+          "dots": "1-4",
+          "braille": "⠉",
+          "note": ""
+        },
+        {
+          "name": "x:4",
+          "status": "dropped",
+          "text": "4",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "dots": "1-4-5",
+          "braille": "⠙",
+          "note": ""
+        },
+        {
+          "name": "y:4",
+          "status": "placed",
+          "text": "4",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "dots": "1-4-5",
+          "braille": "⠙",
+          "note": ""
+        },
+        {
+          "name": "y:8",
+          "status": "placed",
+          "text": "8",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2,
+              5
+            ]
+          ],
+          "dots": "1-2-5",
+          "braille": "⠓",
+          "note": ""
+        },
+        {
+          "name": "y:16",
+          "status": "dropped",
+          "text": "16",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1
+            ],
+            [
+              1,
+              2,
+              4
+            ]
+          ],
+          "dots": "1 / 1-2-4",
+          "braille": "⠁⠋",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "polar_cardioid",
+      "kind": "polar",
+      "title_print": "CARDIOID",
+      "title_braille": "cardioid",
+      "numeric_indicator": false,
+      "labels": [
+        {
+          "name": "title",
+          "status": "placed",
+          "text": "cardioid",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              4
+            ],
+            [
+              1
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              3,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "dots": "1-4 / 1 / 1-2-3-5 / 1-4-5 / 2-4 / 1-3-5 / 2-4 / 1-4-5",
+          "braille": "⠉⠁⠗⠙⠊⠕⠊⠙",
+          "note": ""
+        },
+        {
+          "name": "angle-0",
+          "status": "placed",
+          "text": "0",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "dots": "2-4-5",
+          "braille": "⠚",
+          "note": ""
+        },
+        {
+          "name": "angle-90",
+          "status": "placed",
+          "text": "90",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "dots": "2-4 / 2-4-5",
+          "braille": "⠊⠚",
+          "note": ""
+        },
+        {
+          "name": "angle-180",
+          "status": "placed",
+          "text": "180",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1
+            ],
+            [
+              1,
+              2,
+              5
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "dots": "1 / 1-2-5 / 2-4-5",
+          "braille": "⠁⠓⠚",
+          "note": ""
+        },
+        {
+          "name": "angle-270",
+          "status": "dropped",
+          "text": "270",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              4,
+              5
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "dots": "1-2 / 1-2-4-5 / 2-4-5",
+          "braille": "⠃⠛⠚",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "polar_rose",
+      "kind": "polar",
+      "title_print": "ROSE",
+      "title_braille": "rose",
+      "numeric_indicator": false,
+      "labels": [
+        {
+          "name": "title",
+          "status": "placed",
+          "text": "rose",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            [
+              1,
+              3,
+              5
+            ],
+            [
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "dots": "1-2-3-5 / 1-3-5 / 2-3-4 / 1-5",
+          "braille": "⠗⠕⠎⠑",
+          "note": ""
+        },
+        {
+          "name": "angle-0",
+          "status": "placed",
+          "text": "0",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "dots": "2-4-5",
+          "braille": "⠚",
+          "note": ""
+        },
+        {
+          "name": "angle-90",
+          "status": "placed",
+          "text": "90",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "dots": "2-4 / 2-4-5",
+          "braille": "⠊⠚",
+          "note": ""
+        },
+        {
+          "name": "angle-180",
+          "status": "placed",
+          "text": "180",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1
+            ],
+            [
+              1,
+              2,
+              5
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "dots": "1 / 1-2-5 / 2-4-5",
+          "braille": "⠁⠓⠚",
+          "note": ""
+        },
+        {
+          "name": "angle-270",
+          "status": "placed",
+          "text": "270",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              4,
+              5
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "dots": "1-2 / 1-2-4-5 / 2-4-5",
+          "braille": "⠃⠛⠚",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "parametric",
+      "kind": "parametric",
+      "title_print": "PARAMETRIC",
+      "title_braille": "parametric",
+      "numeric_indicator": false,
+      "labels": [
+        {
+          "name": "title",
+          "status": "placed",
+          "text": "parametric",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            [
+              1
+            ],
+            [
+              1,
+              3,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "dots": "1-2-3-4 / 1 / 1-2-3-5 / 1 / 1-3-4 / 1-5 / 2-3-4-5 / 1-2-3-5 / 2-4 / 1-4",
+          "braille": "⠏⠁⠗⠁⠍⠑⠞⠗⠊⠉",
+          "note": ""
+        },
+        {
+          "name": "start",
+          "status": "dropped",
+          "text": "start",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              2,
+              3,
+              4
+            ],
+            [
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              1
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            [
+              2,
+              3,
+              4,
+              5
+            ]
+          ],
+          "dots": "2-3-4 / 2-3-4-5 / 1 / 1-2-3-5 / 2-3-4-5",
+          "braille": "⠎⠞⠁⠗⠞",
+          "note": ""
+        },
+        {
+          "name": "axis-x",
+          "status": "placed",
+          "text": "x",
+          "mode": "letter",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              6
+            ],
+            [
+              1,
+              3,
+              4,
+              6
+            ]
+          ],
+          "dots": "6 / 1-3-4-6",
+          "braille": "⠠⠭",
+          "note": ""
+        },
+        {
+          "name": "axis-y",
+          "status": "placed",
+          "text": "y",
+          "mode": "letter",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              6
+            ],
+            [
+              1,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "dots": "6 / 1-3-4-5-6",
+          "braille": "⠠⠽",
+          "note": ""
+        },
+        {
+          "name": "x:-1",
+          "status": "dropped",
+          "text": "-1",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              3,
+              6
+            ],
+            [
+              1
+            ]
+          ],
+          "dots": "3-6 / 1",
+          "braille": "⠤⠁",
+          "note": ""
+        },
+        {
+          "name": "x:1",
+          "status": "placed",
+          "text": "1",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1
+            ]
+          ],
+          "dots": "1",
+          "braille": "⠁",
+          "note": ""
+        },
+        {
+          "name": "y:-1",
+          "status": "dropped",
+          "text": "-1",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              3,
+              6
+            ],
+            [
+              1
+            ]
+          ],
+          "dots": "3-6 / 1",
+          "braille": "⠤⠁",
+          "note": ""
+        },
+        {
+          "name": "y:1",
+          "status": "dropped",
+          "text": "1",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1
+            ]
+          ],
+          "dots": "1",
+          "braille": "⠁",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "scatter",
+      "kind": "scatter",
+      "title_print": "SCATTER",
+      "title_braille": "scatter",
+      "numeric_indicator": false,
+      "labels": [
+        {
+          "name": "title",
+          "status": "placed",
+          "text": "scatter",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ]
+          ],
+          "dots": "2-3-4 / 1-4 / 1 / 2-3-4-5 / 2-3-4-5 / 1-5 / 1-2-3-5",
+          "braille": "⠎⠉⠁⠞⠞⠑⠗",
+          "note": ""
+        },
+        {
+          "name": "key-point",
+          "status": "placed",
+          "text": "point",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              3,
+              4,
+              5
+            ],
+            [
+              2,
+              3,
+              4,
+              5
+            ]
+          ],
+          "dots": "1-2-3-4 / 1-3-5 / 2-4 / 1-3-4-5 / 2-3-4-5",
+          "braille": "⠏⠕⠊⠝⠞",
+          "note": ""
+        },
+        {
+          "name": "key-line",
+          "status": "placed",
+          "text": "line",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              3,
+              4,
+              5
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "dots": "1-2-3 / 2-4 / 1-3-4-5 / 1-5",
+          "braille": "⠇⠊⠝⠑",
+          "note": ""
+        },
+        {
+          "name": "made-up",
+          "status": "placed",
+          "text": "made up",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              3,
+              4
+            ],
+            [
+              1
+            ],
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [],
+            [
+              1,
+              3,
+              6
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "dots": "1-3-4 / 1 / 1-4-5 / 1-5 / (space) / 1-3-6 / 1-2-3-4",
+          "braille": "⠍⠁⠙⠑⠀⠥⠏",
+          "note": ""
+        },
+        {
+          "name": "axis-x",
+          "status": "placed",
+          "text": "x",
+          "mode": "letter",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              6
+            ],
+            [
+              1,
+              3,
+              4,
+              6
+            ]
+          ],
+          "dots": "6 / 1-3-4-6",
+          "braille": "⠠⠭",
+          "note": ""
+        },
+        {
+          "name": "axis-y",
+          "status": "dropped",
+          "text": "y",
+          "mode": "letter",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              6
+            ],
+            [
+              1,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "dots": "6 / 1-3-4-5-6",
+          "braille": "⠠⠽",
+          "note": ""
+        },
+        {
+          "name": "x:2",
+          "status": "dropped",
+          "text": "2",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2
+            ]
+          ],
+          "dots": "1-2",
+          "braille": "⠃",
+          "note": ""
+        },
+        {
+          "name": "x:4",
+          "status": "dropped",
+          "text": "4",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "dots": "1-4-5",
+          "braille": "⠙",
+          "note": ""
+        },
+        {
+          "name": "x:6",
+          "status": "dropped",
+          "text": "6",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2,
+              4
+            ]
+          ],
+          "dots": "1-2-4",
+          "braille": "⠋",
+          "note": ""
+        },
+        {
+          "name": "x:8",
+          "status": "placed",
+          "text": "8",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2,
+              5
+            ]
+          ],
+          "dots": "1-2-5",
+          "braille": "⠓",
+          "note": ""
+        },
+        {
+          "name": "y:2",
+          "status": "placed",
+          "text": "2",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2
+            ]
+          ],
+          "dots": "1-2",
+          "braille": "⠃",
+          "note": ""
+        },
+        {
+          "name": "y:6",
+          "status": "placed",
+          "text": "6",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2,
+              4
+            ]
+          ],
+          "dots": "1-2-4",
+          "braille": "⠋",
+          "note": ""
+        },
+        {
+          "name": "y:10",
+          "status": "dropped",
+          "text": "10",
+          "mode": "number",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "dots": "1 / 2-4-5",
+          "braille": "⠁⠚",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "clt_pop",
+      "kind": "histogram",
+      "title_print": "POPULATION",
+      "title_braille": "population",
+      "numeric_indicator": true,
+      "labels": [
+        {
+          "name": "title",
+          "status": "placed",
+          "text": "population",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              5
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              6
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              3,
+              5
+            ],
+            [
+              1,
+              3,
+              4,
+              5
+            ]
+          ],
+          "dots": "1-2-3-4 / 1-3-5 / 1-2-3-4 / 1-3-6 / 1-2-3 / 1 / 2-3-4-5 / 2-4 / 1-3-5 / 1-3-4-5",
+          "braille": "⠏⠕⠏⠥⠇⠁⠞⠊⠕⠝",
+          "note": ""
+        },
+        {
+          "name": "bin-0",
+          "status": "placed",
+          "text": "0",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "dots": "3-4-5-6 / 2-4-5",
+          "braille": "⠼⠚",
+          "note": ""
+        },
+        {
+          "name": "bin-1",
+          "status": "placed",
+          "text": "1",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1
+            ]
+          ],
+          "dots": "3-4-5-6 / 1",
+          "braille": "⠼⠁",
+          "note": ""
+        },
+        {
+          "name": "bin-2",
+          "status": "placed",
+          "text": "2",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-2",
+          "braille": "⠼⠃",
+          "note": ""
+        },
+        {
+          "name": "bin-3",
+          "status": "placed",
+          "text": "3",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-4",
+          "braille": "⠼⠉",
+          "note": ""
+        },
+        {
+          "name": "bin-4",
+          "status": "placed",
+          "text": "4",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-4-5",
+          "braille": "⠼⠙",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "clt_n1",
+      "kind": "histogram",
+      "title_print": "ONE DRAW",
+      "title_braille": "one draw",
+      "numeric_indicator": true,
+      "labels": [
+        {
+          "name": "title",
+          "status": "placed",
+          "text": "one draw",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              3,
+              5
+            ],
+            [
+              1,
+              3,
+              4,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [],
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            [
+              1
+            ],
+            [
+              2,
+              4,
+              5,
+              6
+            ]
+          ],
+          "dots": "1-3-5 / 1-3-4-5 / 1-5 / (space) / 1-4-5 / 1-2-3-5 / 1 / 2-4-5-6",
+          "braille": "⠕⠝⠑⠀⠙⠗⠁⠺",
+          "note": ""
+        },
+        {
+          "name": "bin-0",
+          "status": "placed",
+          "text": "0",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "dots": "3-4-5-6 / 2-4-5",
+          "braille": "⠼⠚",
+          "note": ""
+        },
+        {
+          "name": "bin-1",
+          "status": "placed",
+          "text": "1",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1
+            ]
+          ],
+          "dots": "3-4-5-6 / 1",
+          "braille": "⠼⠁",
+          "note": ""
+        },
+        {
+          "name": "bin-2",
+          "status": "placed",
+          "text": "2",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-2",
+          "braille": "⠼⠃",
+          "note": ""
+        },
+        {
+          "name": "bin-3",
+          "status": "placed",
+          "text": "3",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-4",
+          "braille": "⠼⠉",
+          "note": ""
+        },
+        {
+          "name": "bin-4",
+          "status": "placed",
+          "text": "4",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-4-5",
+          "braille": "⠼⠙",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "clt_n5",
+      "kind": "histogram",
+      "title_print": "FIVE DRAWS",
+      "title_braille": "five draws",
+      "numeric_indicator": true,
+      "labels": [
+        {
+          "name": "title",
+          "status": "placed",
+          "text": "five draws",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              2,
+              3,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [],
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            [
+              1
+            ],
+            [
+              2,
+              4,
+              5,
+              6
+            ],
+            [
+              2,
+              3,
+              4
+            ]
+          ],
+          "dots": "1-2-4 / 2-4 / 1-2-3-6 / 1-5 / (space) / 1-4-5 / 1-2-3-5 / 1 / 2-4-5-6 / 2-3-4",
+          "braille": "⠋⠊⠧⠑⠀⠙⠗⠁⠺⠎",
+          "note": ""
+        },
+        {
+          "name": "bin-0",
+          "status": "placed",
+          "text": "0",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "dots": "3-4-5-6 / 2-4-5",
+          "braille": "⠼⠚",
+          "note": ""
+        },
+        {
+          "name": "bin-1",
+          "status": "placed",
+          "text": "1",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1
+            ]
+          ],
+          "dots": "3-4-5-6 / 1",
+          "braille": "⠼⠁",
+          "note": ""
+        },
+        {
+          "name": "bin-2",
+          "status": "placed",
+          "text": "2",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-2",
+          "braille": "⠼⠃",
+          "note": ""
+        },
+        {
+          "name": "bin-3",
+          "status": "placed",
+          "text": "3",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-4",
+          "braille": "⠼⠉",
+          "note": ""
+        },
+        {
+          "name": "bin-4",
+          "status": "placed",
+          "text": "4",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-4-5",
+          "braille": "⠼⠙",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "clt_n30",
+      "kind": "histogram",
+      "title_print": "THIRTY DRAWS",
+      "title_braille": "thirty draws",
+      "numeric_indicator": true,
+      "labels": [
+        {
+          "name": "title",
+          "status": "placed",
+          "text": "thirty draws",
+          "mode": "word",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              1,
+              2,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            [
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              1,
+              3,
+              4,
+              5,
+              6
+            ],
+            [],
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ],
+            [
+              1
+            ],
+            [
+              2,
+              4,
+              5,
+              6
+            ],
+            [
+              2,
+              3,
+              4
+            ]
+          ],
+          "dots": "2-3-4-5 / 1-2-5 / 2-4 / 1-2-3-5 / 2-3-4-5 / 1-3-4-5-6 / (space) / 1-4-5 / 1-2-3-5 / 1 / 2-4-5-6 / 2-3-4",
+          "braille": "⠞⠓⠊⠗⠞⠽⠀⠙⠗⠁⠺⠎",
+          "note": ""
+        },
+        {
+          "name": "bin-0",
+          "status": "placed",
+          "text": "0",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "dots": "3-4-5-6 / 2-4-5",
+          "braille": "⠼⠚",
+          "note": ""
+        },
+        {
+          "name": "bin-1",
+          "status": "placed",
+          "text": "1",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1
+            ]
+          ],
+          "dots": "3-4-5-6 / 1",
+          "braille": "⠼⠁",
+          "note": ""
+        },
+        {
+          "name": "bin-2",
+          "status": "placed",
+          "text": "2",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-2",
+          "braille": "⠼⠃",
+          "note": ""
+        },
+        {
+          "name": "bin-3",
+          "status": "placed",
+          "text": "3",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-4",
+          "braille": "⠼⠉",
+          "note": ""
+        },
+        {
+          "name": "bin-4",
+          "status": "placed",
+          "text": "4",
+          "mode": "number",
+          "numeric_indicator": true,
+          "cells": [
+            [
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "dots": "3-4-5-6 / 1-4-5",
+          "braille": "⠼⠙",
+          "note": ""
+        }
+      ]
+    },
+    {
       "id": "tile_linear",
       "kind": "tile",
       "title_print": "LINEAR",

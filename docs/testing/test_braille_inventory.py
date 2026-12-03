@@ -1,10 +1,6 @@
 """The committed braille table matches a fresh run of the generator.
 
-Run from the repository root, with the package installed::
-
-    pytest docs/testing/test_braille_inventory.py
-
-The default ``pytest -q`` run collects ``tests/`` only.
+``pytest -q`` collects this file because ``docs/testing`` is on ``testpaths``.
 """
 
 from __future__ import annotations
