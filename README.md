@@ -1,8 +1,10 @@
 # Tactile Math Atlas
 
-Parametric, 3D-printable math plates for blind and low-vision high-school and college students, with a spoken tour and a tone that traces the same curve.
+Parametric, 3D-printable math plates for blind and low-vision high-school and college students, with a spoken tour and a fixed left-to-right tone of each curve.
 
-![The full set, as renders of the meshes](media/renders/hero.png)
+![Six plates, as renders of the meshes](media/renders/hero.png)
+
+The full set, from above, is in [media/renders/hero-grid.png](media/renders/hero-grid.png). Each plate also has a top view, `media/renders/<id>-top.png`.
 
 These pictures are renders of the meshes. They are not photographs of prints. Nothing in this repository has been tried with a student.
 
@@ -35,7 +37,7 @@ Dresden Goehner leads [QuietFrame](https://github.com/DresdenGman/AIGlasses_for_
 
 Tactile Math Atlas is a separate prototype, started because graphs are still mostly something you have to see. Other work, for context only: the [Grid Extreme Risk Toolkit](https://github.com/DresdenGman/Grid-Extreme-Risk-Toolkit-GERT-), the ColdSnap paper (under review), EPSILON, and [dresdengoehner.com](https://www.dresdengoehner.com/).
 
-TODO(Dresden): if you want a sentence here in your own voice about why math, rather than navigation, write it. Do not invent a classroom story.
+TODO(Dresden): why math, in your own words.
 
 ## Gallery
 
@@ -108,7 +110,9 @@ Words are Grade 1 Unified English Braille: uncontracted, lowercase, no grade-1 p
 
 Large print is DejaVu Sans Bold, sized so the capital I stem is at least 1.5 mm. The title and the braille are separated by 9.5 mm.
 
-The tone files follow the left-to-right, pitch-for-height idea used by [Desmos audio trace](https://help.desmos.com/hc/en-us/articles/37064105800333-Audio-Trace). A hiss plays while the value is negative. The synthesis is original. It is a fixed sweep, not a finger-tracked instrument.
+The tone files are a fixed left-to-right sweep. Pitch follows height. A hiss plays while the value is negative. That mapping is the one [Desmos audio trace](https://help.desmos.com/hc/en-us/articles/37064105800333-Audio-Trace) documents. The synthesis is original. It does not follow a finger.
+
+Math labels are Grade 1 UEB, not Nemeth. In US K-12, math is often Nemeth inside UEB. Which code these plates should use is an open decision for a teacher of the visually impaired. See [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Repository
 

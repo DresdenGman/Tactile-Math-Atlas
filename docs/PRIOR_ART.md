@@ -1,93 +1,80 @@
 # Prior art
 
-What this project learned from, with links. Code and meshes here are original. Where a license was checked, it is named. Where it was not, the file says so, and nothing was copied.
+Checked by fetching the pages on 2026-12-03. A link that did not return readable text is marked unverified and is not used as a source. Nothing in `models/stl/` is copied from these projects.
 
 ## Tactile math you can already print
 
-**Joan Horvath and Rich Cameron, Nonscriptum.** OpenSCAD models for calculus, trigonometry, and geometry, CC BY 4.0, meant to be edited as text so a blind or low-vision user can own the file and not only the print. The activity guide is explicit that Desmos already covers a lot of accessible graphing, and that their models belong with the books.
+**Joan Horvath and Rich Cameron, Nonscriptum.** The studio page names them as co-founders. The TADA page "Section C: 3D Printable STEM Resources" says they published roughly 100 math and science models in OpenSCAD, under Creative Commons Attribution 4.0, and that the models are not meant to stand alone without the books. The GitHub API lists `whosawhatsis/Geometry` as CC-BY-4.0.
 
-- https://github.com/whosawhatsis/Geometry
-- https://tada.wssb.wa.gov/activities/advanced/3DPrintable_STEM_Resources.html
 - https://www.nonscriptum.com/
+- https://tada.wssb.wa.gov/activities/advanced/3DPrintable_STEM_Resources.html
+- https://github.com/whosawhatsis/Geometry
 
-This repository takes the text-first idea (a function in, a plate out) and does not take their models. Attribution if you use theirs: Joan Horvath and Rich Cameron, plus the repository link, as their license asks.
+This repository does not include their models.
 
-**Tactile Universe, University of Portsmouth.** Astronomy models, lesson plans, and a holder, published under Creative Commons, with notes on how to be in a room with blind and low-vision visitors.
+**Tactile Universe.** The models page lists STL files for galaxies, a holder, lesson plans, and a best-practices guide for engaging with blind and low-vision visitors, and says the resources are under a Creative Commons license.
 
 - https://tactileuniverse.org/models/
 
-The lesson-next-to-the-mesh habit, and the idea that a model needs a way to sit in the hand, are from this kind of project. The dovetail chain is not their holder.
-
-**See3D.** A printing service and a directory, not a single model. Their resource list is a map of the field.
+**See3D.** The common-models page is a directory. It lists Nonscriptum under Math and BTactile among blindness-specific repositories.
 
 - https://see3d.org/common-models/
 
-**tactile-graphics/3d-printing-tools.** Apache-2.0 toolchain from a bitmap to OpenSCAD to STL. A different route: trace a picture, rather than sample an equation. Not vendored.
+**tactile-graphics/3d-printing-tools.** The GitHub API lists the license as Apache-2.0 and the description as tools for generating 3D models of tactile graphics. No source from that repo is vendored here.
 
 - https://github.com/tactile-graphics/3d-printing-tools
 
-**Makers Making Change, 3D-Printed Braille Labels.** OpenSCAD labels, including Nemeth numbers, plus a print guide. The license file was not at the path this repo checked, so none of their code is included. The idea that a braille label is its own small print, with its own settings, is credited here.
+**Makers Making Change, 3D-Printed Braille Labels.** The repository exists. The GitHub API returns no license field. No code from it is included.
 
 - https://github.com/makersmakingchange/3D-Printed-Braille-Labels
 
-## Libraries and standards, not models
+## Libraries and standards
 
-**BTactile.** A metalibrary of tactile graphics and prints for touch readers, including material for secondary and college classes. Some entries are in European languages.
+**BTactile.** `https://btactile.com/about` returned a page shell and no readable article text on this check (unverified as a standalone source). The Accessible Graphics repositories page, which did load, describes BTactile as a metalibrary of tactile graphics and 3D prints for touch readers, and notes that some models include braille in European languages.
 
-- https://btactile.com/about
-- Listed from https://accessiblegraphics.org/anzagg/3d-printing/repositories/
+- https://accessiblegraphics.org/anzagg/3d-printing/repositories/
 
-**APH Tactile Graphics Image Library**, and the wider American Printing House catalog (Graphic Aid for Mathematics, Draftsman, and the rest). Free account, real production graphics, not a GitHub repo.
+**American Printing House.** The homepage loaded and titles itself "APH Home | American Printing House." Product names are not repeated here, because they were not on that homepage text.
 
 - https://www.aph.org/
 
-**Benetech and the DIAGRAM Center.** Image-description guidelines, including math diagrams, and the people who sat on tactile standards groups. The specific math-diagram page is a description guide, not a 3D file.
+**DIAGRAM Center.** `https://diagramcenter.org/specific-guidelines-g.html` and `https://diagramcenter.org/about/working-groups.html` did not load on this check (certificate hostname mismatch, then HTTP 500). Unverified. Not used as a source.
 
-- https://diagramcenter.org/specific-guidelines-g.html
-- https://diagramcenter.org/about/working-groups.html
+**BANA.** These three URLs returned a PDF or an HTML page:
 
-**BANA.** The two documents the dimensions in `docs/DESIGN.md` actually follow:
+- Guidelines and Standards for Tactile Graphics, 2022 (PDF): https://www.brailleauthority.org/sites/default/files/tg/Tactile%20Graphics%20Standards%20and%20Guidelines%202022.pdf
+- Guidelines for the Creation of Braille Signage, the PDF path used in the design notes: https://www.brailleauthority.org/sites/default/files/2024-01/BANA%20Guidelines%20for%20the%20Creation%20of%20Braille%20Signage%20Approved%2010-2023.pdf
+- Size and spacing overview: https://www.brailleauthority.org/size-and-spacing-braille-characters
 
-- Guidelines and Standards for Tactile Graphics, 2022: https://www.brailleauthority.org/sites/default/files/tg/Tactile%20Graphics%20Standards%20and%20Guidelines%202022.pdf
-- Guidelines for the Creation of Braille Signage, approved October 2023: https://www.brailleauthority.org/sites/default/files/2024-01/BANA%20Guidelines%20for%20the%20Creation%20of%20Braille%20Signage%20Approved%2010-2023.pdf
-- Size and spacing overview, including the paper figures from NLS Specification 800: https://www.brailleauthority.org/size-and-spacing-braille-characters
-
-**ICEB, The Rules of Unified English Braille.** The letter dots.
+**ICEB.** The UEB page loaded. It describes Unified English Braille and links the Rules of Unified English Braille, Third Edition, 2024.
 
 - https://www.iceb.org/ueb.html
 
 ## Sound with a graphic
 
-**Desmos audio trace.** Pitch is height, stereo position is left to right, noise when the value is negative, a pop at an intersection. Perkins teaches it next to a tactile graph, not instead of one.
+**Desmos audio trace.** The help page loaded. It says the sound moves from left to right, pitch rises and falls with the graph, and a static effect plays when y is negative.
 
 - https://help.desmos.com/hc/en-us/articles/37064105800333-Audio-Trace
+
+**Perkins School for the Blind.** "Understanding Desmos: Sonification lessons" loaded. It pairs audio tracing with a tactile graph and lists the same cues: pitch for height, stereo for left to right, static below the axis.
+
 - https://www.perkins.org/resource/understanding-desmos-sonification-lessons/
 
-The tone files here use that mapping. They do not use Desmos audio.
+The tone files here use that left-to-right, pitch-for-height mapping. They are a fixed sweep. They are not Desmos audio.
 
-**TactileLink, iF Design.** A 3D-printed frame plus sonification for raised-line graphics in a classroom where one teacher cannot sit with every student. An award-winning argument that the audio and the object are one design.
+**TactileLink.** The iF Design page at the winner-ranking URL loaded. It describes a tactile-graphic platform for blind students that pairs raised-line graphics with sonification, and names low-cost 3D-printed frames. Design credit on the page: ANDesign Studio (Nuoran Chen, Yilin Niu, Siming (Susie) Jin, Zhequn Wu), client Jacobs Institute for Design Innovation. The page body retrieved here does not state an award year.
 
 - https://ifdesign.com/en/winner-ranking/project/tactilelink/702033
 
-This project does not have their sensing layer. The empty label window is the humble version of "the object should be able to start the audio later."
+This project has no sensing layer. The empty label window is only a flat place for a later sticker.
 
-## Awards worth knowing about, not awards this project has
+## Competitions named as context
 
-Listed so a student designer can see the bar. None of these were given to this repository.
+Details and what each page actually said on 2026-12-03 are in `docs/COMPETITIONS.md`. This set has not been entered and has not won anything.
 
-- Cooper Hewitt National High School Design Competition, 2018 brief "make the everyday accessible." Winners Emily Bryson and Natasja Enriquez, Art-Share, a tactile art kit. https://www.cooperhewitt.org/design-competition/ and https://www.cooperhewitt.org/2018-design-competition/
-- iF DESIGN STUDENT AWARD. https://ifdesign.com/en/if-design-student-award
-- Index Award, "design to improve life." https://theindexproject.org/award
+- Cooper Hewitt National High School Design Competition. The about page names Emily Bryson and Natasja Enriquez as the 2018 winners and calls their design Art-Share, a tactile art-making kit. The 2018 competition page also names them as the winners and describes their sketch as the Igbo tool.
+  - https://www.cooperhewitt.org/design-competition/
+  - https://www.cooperhewitt.org/2018-design-competition/
+- iF DESIGN STUDENT AWARD 2027: https://ifdesign.com/en/if-design-student-award
 
-## What was reused, and what was not
-
-| Source | License seen | Used how |
-|---|---|---|
-| DejaVu Sans Bold | Bitstream Vera, plus public-domain DejaVu changes | Letter outlines. Notice in `NOTICE.md`. Font file not vendored. |
-| Inter | SIL OFL | Poster type only. Font not vendored. |
-| eSpeak NG | GPL-3.0, run as a separate program | Narration WAVs. |
-| manifold3d, NumPy, mpmath, Matplotlib, Trimesh, Pillow, PyYAML | Their own licenses, installed from PyPI | Libraries, not copied source. |
-| Three.js | MIT, loaded from a CDN | Optional 3D view. Not vendored. |
-| Nonscriptum, Tactile Universe, Makers Making Change, tactile-graphics/3d-printing-tools | CC BY 4.0, CC, Apache-2.0, license not confirmed | Read. Not copied. |
-
-No STL in `models/stl/` comes from another repository.
+The Index Award site did not resolve on this check. It is not cited.

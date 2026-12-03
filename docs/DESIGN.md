@@ -14,7 +14,7 @@ Every full plate has the same chrome:
 - Braille title, then large print above it.
 - A 20 mm scale bar and the large-print digits 20.
 - An empty square frame, 18 mm, for a future sticker. The STL does not contain a QR code or an NFC antenna.
-- Two dovetails. The pair sits at y = 38 mm and y = 86 mm, not symmetric, so a flipped plate will not chain. The slot is 0.35 mm larger per side than the tongue. This clearance is a guess for a 0.4 mm nozzle. TODO(Dresden): print two plates and write down whether they slide. If they do not, change `dovetail_clearance` in `src/tactile_math/spec.py` and regenerate. Do not sand braille to make a joint fit.
+- Two dovetails. The pair sits at y = 38 mm and y = 86 mm, not symmetric, so a flipped plate will not chain. The slot is 0.35 mm larger per side than the tongue. This clearance is a guess for a 0.4 mm nozzle. TODO(Dresden): record whether the dovetails slide.
 
 The swap frame is the same chrome plus a bay. Tiles are 74 × 52 × 3.2 mm, with three holes and a larger clipped corner than the bay's solid corner, so the corner cannot bind. Radial pin clearance is 0.50 mm (pin radius 1.85, hole radius 2.35). Also untested.
 
@@ -51,17 +51,21 @@ Constants in `spec.py`:
 
 The brief asked for a dot height around 0.5 mm, which is the paper figure. These objects are rigid plastic, so the generator uses 0.60 mm, the bottom of the signage range. Dots are spherical caps, not cylinders, because the signage guideline asks for a domed profile (guideline 5.1).
 
-Cell pitch is 6.50 mm rather than the paper 6.2 mm so fused filament has less chance of bridging neighbors. A transcriber who wants literary pitch can change one constant and regenerate. TODO(Dresden): ask a braille reader which pitch they actually prefer before a study. Do not guess from a successful-looking render.
+Cell pitch is 6.50 mm rather than the paper 6.2 mm so fused filament has less chance of bridging neighbors. A transcriber who wants literary pitch can change one constant and regenerate. TODO(Dresden): preferred dot pitch and height.
 
 Labels are Grade 1 UEB, lowercase, uncontracted. There is no grade-1 passage indicator. Axis letters are capitalized (dot 6, then the letter), which is why they do not also carry the grade-1 indicator. Negatives use the hyphen, dots 3-6, without a dot-5 prefix. BANA's Cartesian example calls that omission out and asks for a transcriber's note (2022, example 6-10, rule 6.6.1.3). This file is that note. It is not a certification.
 
 Multi-quadrant graphs omit the numeric indicator on the axes (6.6.2). The binomial counts and the zeta magnitudes are one-quadrant plots, so they keep it (6.6.2.1). A reader who knows literary braille will feel the digit for 0 as the same shape as the letter j. That is what the omission does. The scripts say so on the linear plate.
 
-Some labels are dropped when they would land on a cord. The note for each plate lists them under "Labels that did not fit." The y-axis letter is dropped on the exponential, tangent, and normal plates. The word "touch" is dropped on the tangent plate; the cone is still there. TODO(Dresden): a transcriber should decide whether a missing y label needs a key instead.
+Some labels are dropped when they would land on a cord. The note for each plate lists them under "Labels that did not fit." The y-axis letter is dropped on the exponential, tangent, and normal plates. The word "touch" is dropped on the tangent plate; the cone is still there. TODO(Dresden): whether dropped axis labels need a key.
 
 Large print is DejaVu Sans Bold. The generator refuses a size whose capital I is thinner than 1.5 mm. Titles are sized to fit an 88 mm width at a 7.2 mm cap, which clears that stem. The 9.5 mm gap between braille and raised print is the signage separation (guideline 5.3), applied to the title pair. Tick labels are not given another 9.5 mm from the axis, because a graph would not fit. They are kept off the cord by a smaller pad. That is the tactile-graphics rule (clear space, section 2.11) rather than the signage rule, and the two are not the same document.
 
-Nemeth Code is not implemented. BANA 2022 presents both UEB and Nemeth for technical graphics. US high-school math is often Nemeth inside UEB. TODO(Dresden): decide with a teacher of the visually impaired before anyone calls these labels finished.
+## Open question: UEB or Nemeth
+
+The labels in this set are Grade 1 UEB. BANA's 2022 tactile-graphics guidance presents technical graphics in UEB and, separately, in Nemeth within UEB. In US K-12, mathematics is often Nemeth. This repository does not choose between them.
+
+TODO(Dresden): UEB or Nemeth for the math labels, with a teacher of the visually impaired.
 
 ## Math, per plate
 
@@ -73,7 +77,7 @@ Scales are in the generated notes. Isotropic plates use the same millimeters per
 - **Sine and cosine.** One period, −π to π, isotropic, so the wave is long relative to its height. That is the true shape, not an exaggerated textbook sketch. Sine is the cord. Cosine is the beads.
 - **Exponential and log.** exp(x) and ln(x), plus y = x as the ladder. Log is only drawn for x > 0. The exponential leaves the top of the window. Equal scales are what make the mirror claim true. `log` in the expression language is the natural log.
 - **Tangent.** y = x² and y = 2x − 1. They meet at (1, 1). The derivative of x² is 2x.
-- **Normal.** Three densities, means 0, σ = 0.5 (ladder, braille "half"), σ = 1 (cord, "one"), σ = 1.5 (beads, "wide"). Heights are the actual density values, so the narrow bell is tall. Vertical scale is fit to the window. The area under each curve is 1. A finger cannot total that area. The plate shows height and spread only. The words half / one / wide are a compromise: a decimal in braille plus the 9.5 mm gap did not fit in the key band. TODO(Dresden): if a reader needs the digits 0.5 and 1.5 in braille, the key has to move to a second plate.
+- **Normal.** Three densities, means 0, σ = 0.5 (ladder, braille "half"), σ = 1 (cord, "one"), σ = 1.5 (beads, "wide"). Heights are the actual density values, so the narrow bell is tall. Vertical scale is fit to the window. The area under each curve is 1. A finger cannot total that area. The plate shows height and spread only. The words half / one / wide are a compromise: a decimal in braille plus the 9.5 mm gap did not fit in the key band. TODO(Dresden): whether 0.5 and 1.5 need to be braille digits.
 - **Binomial.** P(K = k) for n = 10, p = 0.5. Bar height is proportional to the probability, with a 1.7 mm minimum so a near-zero bar still exists. That floor exaggerates the tails. The cord behind the bars is the Normal(5, 2.5) density in its own lane, not a wire floating over the blocks. Blocks encode probability as vertical height. The cord encodes the same idea as position on the plate. The narration says both.
 - **Paraboloid.** z = x² + y². The center is the floor. Relief is 12 mm. The horizontal scale and the height scale are not equal. The post at the near left has rings at about one third, two thirds, and the full relief.
 - **Saddle.** z = x² − y². The cone marks the pass. It is a finder, not a spike in the function. Display height shifts the raw range so the low corners sit on the floor of the relief.
@@ -87,7 +91,7 @@ Expressions are parsed with a small allow-list (`expr.py`). The generator does n
 
 Each trace is a stereo WAV. Time runs left to right. Frequency runs two octaves from 196 Hz, mapped across the vertical range of that file. A quiet noise layer plays while the value is negative, and a short click marks a sign change. Bar charts are separate notes. Several series on one plate play in order, with a gap, not on top of each other.
 
-This mapping is the one Desmos documents for audio trace, and the one Perkins School for the Blind teaches against tactile graphs. The samples are not copied from either. A fixed file cannot follow a finger that pauses. That would need a sensor or a teacher pressing play. Round 2, not this version.
+This mapping is the one Desmos documents for audio trace, and the one Perkins School for the Blind teaches against tactile graphs. The samples are not copied from either. The file is a fixed sweep. It does not follow a finger. A sensor, or a teacher pressing play, would be a later version.
 
 Spoken files are eSpeak NG, en-us, 148 words per minute. They are intelligible and flat. They are not a substitute for a person.
 

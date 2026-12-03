@@ -41,7 +41,7 @@ def poster() -> None:
     d.text((90, 130), "Tactile Math Atlas", font=_font(92, True), fill=INK)
     d.text(
         (90, 250),
-        "Parametric plates for feeling a function,\nwith a tone that moves as the finger does.",
+        "Parametric plates for feeling a function.\nA fixed tone plays each curve from left to right.",
         font=_font(36),
         fill=MUTED,
         spacing=8,
@@ -74,12 +74,15 @@ def poster() -> None:
         fill=MUTED,
         spacing=8,
     )
-    _paste(im, "normal.png", (70, 1680, 520, 460))
-    _paste(im, "binomial.png", (640, 1680, 520, 460))
-    _paste(im, "saddle.png", (1210, 1680, 520, 460))
-    d.text((90, 2200), "Dresden Goehner", font=_font(32, True), fill=INK)
-    d.text((90, 2250), "github.com/DresdenGman/Tactile-Math-Atlas", font=_font(28), fill=MUTED)
-    d.text((90, 2300), "Code MIT  ·  Models and media CC BY 4.0  ·  No student data yet", font=_font(26), fill=MUTED)
+    row_y = y + 280
+    _paste(im, "normal.png", (70, row_y, 540, 420))
+    _paste(im, "binomial.png", (630, row_y, 540, 420))
+    _paste(im, "saddle.png", (1190, row_y, 540, 420))
+    foot = row_y + 440
+    d.text((90, foot), "Dresden Goehner", font=_font(32, True), fill=INK)
+    d.text((90, foot + 48), "github.com/DresdenGman/Tactile-Math-Atlas", font=_font(28), fill=MUTED)
+    d.text((90, foot + 92), "Code MIT  ·  Models and media CC BY 4.0  ·  No student data yet", font=_font(26), fill=MUTED)
+    im = im.crop((0, 0, w, min(h, foot + 160)))
     im.save(OUT / "poster.png", quality=95)
 
 
@@ -94,7 +97,7 @@ def infographic() -> None:
         ("1  Hold", "Notch toward you.\nClipped corner, far right.\nHome dome, near left."),
         ("2  Name", "Braille, then print\nabove it. The gap\nis 9.5 mm."),
         ("3  Trace", "Low bars are axes.\nCord, beads, or ladder\nis the function."),
-        ("4  Listen", "Tone moves left to right.\nHigher pitch, higher up.\nNoise means below."),
+        ("4  Listen", "A fixed tone, left to right.\nHigher pitch, higher up.\nNoise means below."),
     ]
     for i, (title, body) in enumerate(blocks):
         x = 70 + (i % 4) * 430
@@ -155,7 +158,7 @@ def banner() -> None:
     d.text((60, 340), "Feel the function.", font=_font(40), fill=COBALT)
     d.text(
         (60, 420),
-        "3D-printable graphs for blind and\nlow-vision students, with a tone\nthat traces the same curve.",
+        "3D-printable graphs for blind and\nlow-vision students. A fixed tone\nplays each curve left to right.",
         font=_font(28),
         fill=MUTED,
         spacing=8,

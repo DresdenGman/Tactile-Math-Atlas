@@ -10,7 +10,7 @@ from pathlib import Path
 from .assemble import build
 from .catalog import MODELS, by_id
 from .generate import ROOT, generate
-from .render import hero, render_model
+from .render import hero, hero_grid, render_model
 
 
 def _cmd_generate(args) -> int:
@@ -29,11 +29,14 @@ def _cmd_render(args) -> int:
     for spec in specs:
         model = build(spec)
         dest = out / f"{spec['id']}.png"
-        render_model(model, str(dest))
-        made.append((spec["title_print"].title(), str(dest)))
+        render_model(model, str(dest), view="beauty")
+        render_model(model, str(out / f"{spec['id']}-top.png"), view="top")
+        made.append((spec["title_print"].title(), str(out / f"{spec['id']}-top.png")))
         print(spec["id"])
     if not only:
-        hero(made, str(out / "hero.png"))
+        beauty = [(name, str(out / f"{spec['id']}.png")) for spec, (name, _) in zip(specs, made)]
+        hero(beauty, str(out / "hero.png"))
+        hero_grid(made, str(out / "hero-grid.png"))
         print("hero")
     return 0
 

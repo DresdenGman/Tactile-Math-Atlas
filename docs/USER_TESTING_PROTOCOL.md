@@ -2,7 +2,7 @@
 
 A plan for a later study. It has not been approved by a school, a teacher, or an ethics board. It has not been run. The CSV files in `testing/` are headers only.
 
-TODO(Dresden): name the adult who will actually supervise, and get whatever permission your school requires before anyone is invited. If the supervisor is not you, they should read this and change it.
+TODO(Dresden): name the supervising adult.
 
 ## Who this is for
 
@@ -26,7 +26,7 @@ Read this aloud, and offer it in large print and as a file a screen reader can o
 >
 > The plates are a prototype. They have not been checked by a braille transcriber. If a label feels wrong, that is useful information, not your mistake.
 
-TODO(Dresden): add the supervisor's name and a contact, and a sentence about where the paper consent forms will be kept. Do not store names in this git repository.
+TODO(Dresden): where paper consent forms will be kept.
 
 ## Setup
 

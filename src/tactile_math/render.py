@@ -13,24 +13,24 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from .geom import mesh_arrays
 
 COLORS = {
-    "base": np.array([0.86, 0.82, 0.74]),
-    "window": np.array([0.62, 0.46, 0.24]),
-    "scale": np.array([0.22, 0.24, 0.27]),
-    "text": np.array([0.10, 0.11, 0.13]),
-    "braille": np.array([0.08, 0.08, 0.10]),
-    "axis": np.array([0.18, 0.20, 0.24]),
-    "arrow": np.array([0.18, 0.20, 0.24]),
-    "tick": np.array([0.18, 0.20, 0.24]),
-    "cord": np.array([0.13, 0.28, 0.62]),
-    "beads": np.array([0.70, 0.32, 0.16]),
-    "hatch": np.array([0.11, 0.40, 0.34]),
-    "origin": np.array([0.55, 0.14, 0.16]),
-    "point": np.array([0.62, 0.16, 0.16]),
-    "home": np.array([0.55, 0.14, 0.16]),
-    "bar": np.array([0.16, 0.30, 0.55]),
-    "surface": np.array([0.20, 0.42, 0.62]),
-    "post": np.array([0.28, 0.24, 0.20]),
-    "pin": np.array([0.36, 0.30, 0.22]),
+    "base": np.array([0.94, 0.91, 0.84]),
+    "window": np.array([0.72, 0.38, 0.10]),
+    "scale": np.array([0.08, 0.08, 0.10]),
+    "text": np.array([0.05, 0.05, 0.07]),
+    "braille": np.array([0.04, 0.04, 0.06]),
+    "axis": np.array([0.08, 0.09, 0.11]),
+    "arrow": np.array([0.08, 0.09, 0.11]),
+    "tick": np.array([0.08, 0.09, 0.11]),
+    "cord": np.array([0.05, 0.22, 0.78]),
+    "beads": np.array([0.86, 0.28, 0.06]),
+    "hatch": np.array([0.00, 0.48, 0.32]),
+    "origin": np.array([0.78, 0.08, 0.12]),
+    "point": np.array([0.82, 0.08, 0.10]),
+    "home": np.array([0.78, 0.08, 0.12]),
+    "bar": np.array([0.08, 0.24, 0.70]),
+    "surface": np.array([0.10, 0.32, 0.62]),
+    "post": np.array([0.16, 0.12, 0.10]),
+    "pin": np.array([0.28, 0.16, 0.08]),
 }
 
 _FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
@@ -53,17 +53,18 @@ def _shade(normal: np.ndarray, albedo: np.ndarray) -> np.ndarray:
     fill = fill / np.linalg.norm(fill)
     rim = np.array([0.1, -0.8, 0.25])
     rim = rim / np.linalg.norm(rim)
-    lambert = 0.42 + 0.62 * max(0.0, float(np.dot(n, key))) + 0.22 * max(0.0, float(np.dot(n, fill)))
-    rim_l = 0.18 * max(0.0, float(np.dot(n, rim)))
+    lambert = 0.55 + 0.50 * max(0.0, float(np.dot(n, key))) + 0.16 * max(0.0, float(np.dot(n, fill)))
+    rim_l = 0.10 * max(0.0, float(np.dot(n, rim)))
     # Specular from the key light, view roughly along +forward which we treat as +z in camera.
     half = key + np.array([0.0, 0.0, 1.0])
     half = half / np.linalg.norm(half)
     spec = 0.22 * max(0.0, float(np.dot(n, half))) ** 40
-    color = albedo * lambert + rim_l * np.array([1.0, 0.96, 0.9]) + spec
+    # Keep the albedo's color instead of washing every part toward gray.
+    color = albedo * (0.45 + 0.55 * min(lambert, 1.35)) + rim_l * np.array([1.0, 0.96, 0.9]) + spec
     return np.clip(color, 0, 1)
 
 
-def render_model(model, path: str, width: int = 1200, height: int = 900) -> None:
+def render_model(model, path: str, width: int = 1200, height: int = 900, view: str = "beauty") -> None:
     parts = []
     all_verts = []
     for role, man in model.parts:
@@ -75,33 +76,45 @@ def render_model(model, path: str, width: int = 1200, height: int = 900) -> None
     cloud = np.vstack(all_verts)
     center = (cloud.min(0) + cloud.max(0)) / 2
     extent = float(np.linalg.norm(cloud.max(0) - cloud.min(0)))
-    eye_dir = np.array([0.95, -1.15, 0.78])
-    eye_dir = eye_dir / np.linalg.norm(eye_dir)
-    up = np.array([0.0, 0.0, 1.0])
-    # Pull the camera back until the projected plate fits.
-    dist = extent * 1.15
-    fov = np.deg2rad(30)
-    focal = (height / 2) / np.tan(fov / 2)
-    for _ in range(8):
-        eye = center + eye_dir * dist
+    # Leave a band for the title and the caption. The plate should fill the rest.
+    frame_w = width * 0.92
+    frame_h = height * 0.78
+    if view == "top":
+        eye = center + np.array([0.0, 0.0, extent])
+        right = np.array([1.0, 0.0, 0.0])
+        up_v = np.array([0.0, 1.0, 0.0])
+        forward = np.array([0.0, 0.0, -1.0])
+        span_x = float(cloud[:, 0].max() - cloud[:, 0].min())
+        span_y = float(cloud[:, 1].max() - cloud[:, 1].min())
+        ortho_scale = min(frame_w / max(span_x, 1e-6), frame_h / max(span_y, 1e-6))
+        focal = None
+    else:
+        eye_dir = np.array([0.72, -1.05, 0.95])
+        eye_dir = eye_dir / np.linalg.norm(eye_dir)
+        up = np.array([0.0, 0.0, 1.0])
+        fov = np.deg2rad(28)
+        focal = (height / 2) / np.tan(fov / 2)
+        lo, hi = extent * 0.2, extent * 6.0
+
+        def spans(distance):
+            eye_try = center + eye_dir * distance
+            r, u, f = _look(eye_try, center, up)
+            cam = np.column_stack([(cloud - eye_try) @ r, (cloud - eye_try) @ u, (cloud - eye_try) @ f])
+            z = np.clip(cam[:, 2], 1e-3, None)
+            px = cam[:, 0] / z * focal
+            py = cam[:, 1] / z * focal
+            return float(px.max() - px.min()), float(py.max() - py.min())
+
+        for _ in range(22):
+            mid = (lo + hi) / 2
+            sx, sy = spans(mid)
+            if sx <= frame_w and sy <= frame_h:
+                hi = mid
+            else:
+                lo = mid
+        eye = center + eye_dir * hi
         right, up_v, forward = _look(eye, center, up)
-        cam = np.column_stack(
-            [
-                (cloud - eye) @ right,
-                (cloud - eye) @ up_v,
-                (cloud - eye) @ forward,
-            ]
-        )
-        z = np.clip(cam[:, 2], 1e-3, None)
-        px = cam[:, 0] / z * focal
-        py = cam[:, 1] / z * focal
-        margin = 0.08
-        span = max(px.max() - px.min(), py.max() - py.min())
-        if span < width * (1 - 2 * margin) and span < height * (1 - 2 * margin):
-            break
-        dist *= 1.12
-    eye = center + eye_dir * dist
-    right, up_v, forward = _look(eye, center, up)
+        ortho_scale = None
 
     image = np.zeros((height, width, 3), np.float32)
     # Paper background, slightly warmer at the top.
@@ -118,10 +131,16 @@ def render_model(model, path: str, width: int = 1200, height: int = 900) -> None
                 (verts - eye) @ forward,
             ]
         )
-        z = cam[:, 2]
-        px = cam[:, 0] / z * focal + width / 2
-        py = height / 2 - cam[:, 1] / z * focal
-        return cam, np.column_stack([px, py, z])
+        if ortho_scale is not None:
+            px = cam[:, 0] * ortho_scale + width / 2
+            py = height / 2 - cam[:, 1] * ortho_scale + 16
+            depth = cam[:, 2]
+        else:
+            z = np.clip(cam[:, 2], 1e-3, None)
+            px = cam[:, 0] / z * focal + width / 2
+            py = height / 2 - cam[:, 1] / z * focal + 10
+            depth = z
+        return cam, np.column_stack([px, py, depth])
 
     for role, verts, faces in parts:
         cam, screen = project(verts)
@@ -162,12 +181,12 @@ def render_model(model, path: str, width: int = 1200, height: int = 900) -> None
             if not np.any(mask):
                 continue
             depth = w0 * p0[2] + w1 * p1[2] + w2 * p2[2]
-            view = zbuf[miny : maxy + 1, minx : maxx + 1]
-            update = mask & (depth < view)
+            depth_tile = zbuf[miny : maxy + 1, minx : maxx + 1]
+            update = mask & (depth < depth_tile)
             if not np.any(update):
                 continue
-            view[update] = depth[update]
-            zbuf[miny : maxy + 1, minx : maxx + 1] = view
+            depth_tile[update] = depth[update]
+            zbuf[miny : maxy + 1, minx : maxx + 1] = depth_tile
             tile = image[miny : maxy + 1, minx : maxx + 1]
             tile[update] = color
             image[miny : maxy + 1, minx : maxx + 1] = tile
@@ -192,41 +211,76 @@ def render_model(model, path: str, width: int = 1200, height: int = 900) -> None
     picture = Image.fromarray(rgb, "RGB")
     draw = ImageDraw.Draw(picture)
     try:
-        font = ImageFont.truetype(_FONT, 28)
-        small = ImageFont.truetype(_FONT, 18)
+        font = ImageFont.truetype(_FONT, 42)
+        small = ImageFont.truetype(_FONT, 22)
     except OSError:
         font = ImageFont.load_default()
         small = font
     label = model.meta["title_print"].title()
-    draw.text((36, 28), label, fill=(28, 32, 38), font=font)
-    draw.text((36, height - 46), "Render of the mesh, not a photograph.", fill=(70, 68, 62), font=small)
+    if view == "top":
+        label = f"{label}  ·  top"
+    draw.rectangle((0, 0, width, 64), fill=(244, 240, 230))
+    draw.rectangle((0, height - 48, width, height), fill=(244, 240, 230))
+    draw.text((28, 12), label, fill=(18, 20, 26), font=font)
+    note = "Top view of the mesh, not a photograph." if view == "top" else "Render of the mesh, not a photograph."
+    draw.text((28, height - 38), note, fill=(40, 38, 34), font=small)
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     picture.save(path, quality=92)
 
 
-def hero(paths: list[tuple[str, str]], out: str) -> None:
-    """A contact sheet of the beauty renders."""
-    thumb = 520
-    cols = 5
+def _sheet(paths: list[tuple[str, str]], out: str, title: str, subtitle: str, cols: int, thumb: int) -> None:
     rows = int(np.ceil(len(paths) / cols))
-    margin = 36
-    head = 120
-    canvas = Image.new("RGB", (cols * thumb + margin * 2, rows * (thumb + 36) + head + margin), (244, 240, 230))
+    margin = 28
+    head = 110
+    canvas = Image.new(
+        "RGB",
+        (cols * thumb + margin * 2, rows * (thumb + 28) + head + margin),
+        (244, 240, 230),
+    )
     draw = ImageDraw.Draw(canvas)
     try:
-        font = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", 42)
-        small = ImageFont.truetype(_FONT, 16)
+        font = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", 40)
+        small = ImageFont.truetype(_FONT, 20)
     except OSError:
         font = ImageFont.load_default()
         small = font
-    draw.text((margin, 32), "Tactile Math Atlas", fill=(22, 26, 34), font=font)
-    draw.text((margin, 84), "The full set. Renders of the meshes, not photographs of prints.", fill=(60, 58, 52), font=small)
-    for i, (title, path) in enumerate(paths):
+    draw.text((margin, 24), title, fill=(18, 20, 26), font=font)
+    draw.text((margin, 74), subtitle, fill=(50, 46, 40), font=small)
+    for i, (name, path) in enumerate(paths):
         im = Image.open(path).convert("RGB")
-        im.thumbnail((thumb - 16, thumb - 16))
+        im.thumbnail((thumb - 12, thumb - 12), Image.Resampling.LANCZOS)
         r, c = divmod(i, cols)
         x = margin + c * thumb + (thumb - im.width) // 2
-        y = head + r * (thumb + 36)
+        y = head + r * (thumb + 28)
         canvas.paste(im, (x, y))
-        draw.text((margin + c * thumb + 8, y + im.height + 4), title, fill=(30, 32, 36), font=small)
     canvas.save(out, quality=92)
+
+
+def hero(paths: list[tuple[str, str]], out: str) -> None:
+    """Six large plates. The full grid is a separate file.
+
+    Match on the file stem. Titles collide: the linear plate and the linear
+    tile are both titled Linear.
+    """
+    order = ["linear", "trig", "binomial", "paraboloid", "saddle", "zeta_line"]
+    by_stem = {Path(path).stem: (name, path) for name, path in paths}
+    chosen = [by_stem[stem] for stem in order if stem in by_stem]
+    _sheet(
+        chosen,
+        out,
+        "Tactile Math Atlas",
+        "Six plates. Renders of the meshes, not photographs.",
+        cols=3,
+        thumb=640,
+    )
+
+
+def hero_grid(paths: list[tuple[str, str]], out: str) -> None:
+    _sheet(
+        paths,
+        out,
+        "The full set, top view",
+        "Every plate from above. Renders of the meshes, not photographs.",
+        cols=5,
+        thumb=360,
+    )

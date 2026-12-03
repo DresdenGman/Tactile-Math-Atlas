@@ -4,7 +4,7 @@ Version 0.1 is the chain, the tones, the renders, and the honesty about what is 
 
 ## Round 2, in an order that earns the next step
 
-1. **Print the legend and the linear plate** on a named printer, with the nozzle, layer height, and filament written into the note. Photograph the print and label the photo as a photo. TODO(Dresden): this has to be you, or someone with the printer.
+1. **Print the legend and the linear plate** on a named printer, with the nozzle, layer height, and filament written into the note. Photograph the print and label the photo as a photo. TODO(Dresden): record printer, filament, and layer height.
 2. **Fit the dovetail.** If it binds, change `dovetail_clearance` from the measurement, not from a guess, and regenerate. Same for the tile pins.
 3. **A braille reader and, if possible, a certified transcriber.** Questions to ask, not answers to assume: Is 6.5 mm between cells readable, or do you want 6.2? Is 0.60 mm tall enough on this plastic? Are lowercase titles acceptable? Should the axis numbers be Nemeth? The dropped y labels on three plates need a decision.
 4. **A key card for the normal plate** with 0.5, 1, and 1.5 in braille, if the reader wants digits rather than "half / one / wide."
