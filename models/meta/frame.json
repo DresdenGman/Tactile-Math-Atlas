@@ -1,0 +1,168 @@
+{
+  "id": "frame",
+  "kind": "frame",
+  "title_print": "SWAP FRAME",
+  "title_braille": "frame",
+  "formula": "tile bay",
+  "summary": "A bay that takes one function tile at a time. Three pins and a clipped corner set the orientation.",
+  "math_note": "The tiles are linear, quadratic, cubic, and sine. Clearance is untested on a printer.",
+  "numeric_indicator": false,
+  "isotropic": false,
+  "cap_mm": 7.2,
+  "color_change_z_mm": 4.0,
+  "dropped_labels": [],
+  "placed_labels": [
+    "title"
+  ],
+  "warnings": [],
+  "bbox_mm": [
+    0.0,
+    0.0,
+    0.0,
+    125.2,
+    120.0,
+    5.65
+  ],
+  "volume_mm3": 50395.88,
+  "chain": true,
+  "textures": [
+    "base",
+    "braille",
+    "home",
+    "pin",
+    "scale",
+    "text",
+    "window"
+  ],
+  "braille_spec": {
+    "dot_diameter_mm": 1.55,
+    "dot_height_mm": 0.6,
+    "dot_spacing_mm": 2.4,
+    "cell_spacing_mm": 6.5,
+    "line_spacing_mm": 10.16
+  },
+  "dots": [
+    {
+      "x": 20.0,
+      "y": 10.575,
+      "cell": 0,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 20.0,
+      "y": 8.174999999999999,
+      "cell": 0,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 22.4,
+      "y": 10.575,
+      "cell": 0,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 26.5,
+      "y": 10.575,
+      "cell": 1,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 26.5,
+      "y": 8.174999999999999,
+      "cell": 1,
+      "dot": 2,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 26.5,
+      "y": 5.7749999999999995,
+      "cell": 1,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 28.9,
+      "y": 8.174999999999999,
+      "cell": 1,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 33.0,
+      "y": 10.575,
+      "cell": 2,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 39.5,
+      "y": 10.575,
+      "cell": 3,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 39.5,
+      "y": 5.7749999999999995,
+      "cell": 3,
+      "dot": 3,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 41.9,
+      "y": 10.575,
+      "cell": 3,
+      "dot": 4,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 46.0,
+      "y": 10.575,
+      "cell": 4,
+      "dot": 1,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    },
+    {
+      "x": 48.4,
+      "y": 8.174999999999999,
+      "cell": 4,
+      "dot": 5,
+      "z": 4.0,
+      "h": 0.6,
+      "d": 1.55
+    }
+  ],
+  "stl": "models/stl/frame.stl",
+  "script": "audio/scripts/frame.txt",
+  "narration_wav": "audio/narration/frame.wav",
+  "sonify_wav": null,
+  "note": "models/notes/frame.md"
+}

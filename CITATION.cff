@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "Tactile Math Atlas"
+message: "If you use these models, please cite them."
+type: software
+authors:
+  - family-names: Goehner
+    given-names: Dresden
+repository-code: "https://github.com/DresdenGman/Tactile-Math-Atlas"
+url: "https://www.dresdengoehner.com/"
+license: MIT
+version: 0.1.0
+date-released: "2026-12-03"
+abstract: >-
+  Parametric, 3D-printable tactile math models with narration and
+  sonification for blind and low-vision high-school and college students.
+  Version 0.1 is a prototype. It has not been user-tested.

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tactile Math Atlas</title>
+  <meta name="description" content="Parametric tactile math plates for blind and low-vision students. A prototype. Not yet tested.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#gallery">Skip to the gallery</a>
+  <header>
+    <p class="eyebrow">Prototype · testing planned</p>
+    <h1>Tactile Math Atlas</h1>
+    <p class="lede">Raised graphs you can print, with a spoken tour and a tone that moves left to right as the curve rises and falls.</p>
+    <p class="status">These pictures are renders of the files, not photographs of prints. No student has used this set. The study plan is in the repository and has not been run.</p>
+    <nav aria-label="Site">
+      <a href="index.html">Gallery</a>
+      <a href="generate.html">Make a plate</a>
+      <a href="https://github.com/DresdenGman/Tactile-Math-Atlas">Source</a>
+    </nav>
+  </header>
+  <main id="gallery">
+    <h2>The set</h2>
+    <div class="grid" id="cards" aria-live="polite"></div>
+  </main>
+  <div id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>
+    <div class="panel">
+      <button class="close" type="button" id="viewer-close">Close</button>
+      <p id="viewer-title" class="eyebrow" style="position:absolute;left:12px;top:8px;z-index:2"></p>
+      <canvas id="view"></canvas>
+    </div>
+  </div>
+  <footer>
+    <p>Dresden Goehner. Code MIT. Models and media CC BY 4.0. Braille on the plates is Grade 1 UEB and has not been signed by a certified transcriber.</p>
+  </footer>
+  <script type="module" src="gallery.js"></script>
+</body>
+</html>
