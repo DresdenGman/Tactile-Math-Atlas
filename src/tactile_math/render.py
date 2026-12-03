@@ -244,13 +244,43 @@ def render_model(model, path: str, width: int = 1200, height: int = 900, view: s
     picture.save(path, quality=92)
 
 
+def _trim(im: Image.Image, head: int = 64, foot: int = 48, pad: int = 24) -> Image.Image:
+    """Keep a render's title band and caption, and crop the empty backdrop
+    above and below the plate to a small margin. The backdrop is a
+    vertical gradient, so each row is compared with its own left-edge color."""
+    a = np.asarray(im, dtype=np.int16)
+    body = a[head : a.shape[0] - foot]
+    bg = body[:, :4].mean(axis=1, keepdims=True)
+    mask = np.abs(body - bg).sum(axis=2) > 36
+    rows = np.where(mask.any(axis=1))[0]
+    if len(rows) == 0:
+        return im
+    # Full width, so the title band stays left-aligned with the plate.
+    y0 = max(0, rows[0] - pad) + head
+    y1 = min(body.shape[0], rows[-1] + pad) + head
+    crop = im.crop((0, y0, a.shape[1], y1))
+    out = Image.new("RGB", (a.shape[1], head + crop.height + foot))
+    out.paste(im.crop((0, 0, a.shape[1], head)), (0, 0))
+    out.paste(crop, (0, head))
+    out.paste(im.crop((0, a.shape[0] - foot, a.shape[1], a.shape[0])), (0, head + crop.height))
+    return out
+
+
 def _sheet(paths: list[tuple[str, str]], out: str, title: str, subtitle: str, cols: int, thumb: int) -> None:
-    rows = int(np.ceil(len(paths) / cols))
     margin = 28
     head = 110
+    gap = 16
+    thumbs = []
+    for _name, path in paths:
+        im = _trim(Image.open(path).convert("RGB"))
+        im.thumbnail((thumb - 12, thumb - 12), Image.Resampling.LANCZOS)
+        thumbs.append(im)
+    row_heights = [
+        max(im.height for im in thumbs[r : r + cols]) for r in range(0, len(thumbs), cols)
+    ]
     canvas = Image.new(
         "RGB",
-        (cols * thumb + margin * 2, rows * (thumb + 28) + head + margin),
+        (cols * thumb + margin * 2, head + sum(row_heights) + gap * (len(row_heights) - 1) + margin),
         (244, 240, 230),
     )
     draw = ImageDraw.Draw(canvas)
@@ -258,13 +288,12 @@ def _sheet(paths: list[tuple[str, str]], out: str, title: str, subtitle: str, co
     small = _font(_FONT, 20)
     draw.text((margin, 24), title, fill=(18, 20, 26), font=font)
     draw.text((margin, 74), subtitle, fill=(50, 46, 40), font=small)
-    for i, (name, path) in enumerate(paths):
-        im = Image.open(path).convert("RGB")
-        im.thumbnail((thumb - 12, thumb - 12), Image.Resampling.LANCZOS)
-        r, c = divmod(i, cols)
-        x = margin + c * thumb + (thumb - im.width) // 2
-        y = head + r * (thumb + 28)
-        canvas.paste(im, (x, y))
+    y = head
+    for r, height in enumerate(row_heights):
+        for c, im in enumerate(thumbs[r * cols : (r + 1) * cols]):
+            x = margin + c * thumb + (thumb - im.width) // 2
+            canvas.paste(im, (x, y))
+        y += height + gap
     canvas.save(out, quality=92)
 
 
