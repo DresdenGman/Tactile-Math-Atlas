@@ -70,7 +70,8 @@ def export_model(spec: dict, root: Path, plans: bool = True) -> dict:
 def _speak(script: Path, dest: Path) -> None:
     exe = shutil.which("espeak-ng")
     if not exe:
-        dest.write_text("", encoding="utf-8")
+        # Keep a committed recording rather than truncating it on a machine
+        # without eSpeak NG. A new plate simply has no narration file.
         return
     subprocess.run(
         [exe, "-v", "en-us", "-s", "148", "-g", "3", "-w", str(dest), "-f", str(script)],

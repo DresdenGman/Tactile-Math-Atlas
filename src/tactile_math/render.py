@@ -37,6 +37,23 @@ COLORS = {
 }
 
 _FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+_FONT_BOLD = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+# Arial has the same advance widths as Liberation Sans, so a caption lands in
+# the same place on a macOS checkout.
+_FALLBACK = {
+    _FONT: "/System/Library/Fonts/Supplemental/Arial.ttf",
+    _FONT_BOLD: "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+}
+
+
+def _font(path: str, size: int):
+    for candidate in (path, _FALLBACK.get(path)):
+        if candidate:
+            try:
+                return ImageFont.truetype(candidate, size)
+            except OSError:
+                pass
+    return ImageFont.load_default()
 
 
 def _look(eye, target, up):
@@ -213,12 +230,8 @@ def render_model(model, path: str, width: int = 1200, height: int = 900, view: s
     rgb = (np.clip(image, 0, 1) * 255).astype(np.uint8)
     picture = Image.fromarray(rgb, "RGB")
     draw = ImageDraw.Draw(picture)
-    try:
-        font = ImageFont.truetype(_FONT, 42)
-        small = ImageFont.truetype(_FONT, 22)
-    except OSError:
-        font = ImageFont.load_default()
-        small = font
+    font = _font(_FONT, 42)
+    small = _font(_FONT, 22)
     label = model.meta["title_print"].title()
     if view == "top":
         label = f"{label}  ·  top"
@@ -241,12 +254,8 @@ def _sheet(paths: list[tuple[str, str]], out: str, title: str, subtitle: str, co
         (244, 240, 230),
     )
     draw = ImageDraw.Draw(canvas)
-    try:
-        font = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", 40)
-        small = ImageFont.truetype(_FONT, 20)
-    except OSError:
-        font = ImageFont.load_default()
-        small = font
+    font = _font(_FONT_BOLD, 40)
+    small = _font(_FONT, 20)
     draw.text((margin, 24), title, fill=(18, 20, 26), font=font)
     draw.text((margin, 74), subtitle, fill=(50, 46, 40), font=small)
     for i, (name, path) in enumerate(paths):

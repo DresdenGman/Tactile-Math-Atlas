@@ -17,7 +17,10 @@ from matplotlib import ft2font
 from matplotlib.font_manager import FontProperties
 from matplotlib.textpath import TextPath, TextToPath
 
-FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+try:
+    from tactile_math.text3d import FONT
+except ImportError:  # run without the package installed
+    FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "site" / "glyphs.json"
 CHARSET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 -"
