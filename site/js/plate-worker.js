@@ -1,5 +1,5 @@
 import { loadManifold } from "./engine.js";
-import { buildGraph } from "./plate.js";
+import { buildPlate } from "./build.js";
 
 const specUrl = new URL("../spec.json", import.meta.url);
 const glyphUrl = new URL("../glyphs.json", import.meta.url);
@@ -19,7 +19,7 @@ self.onmessage = async (event) => {
   const id = event.data && event.data.id;
   try {
     const { wasm, specFile, glyphs } = await ready;
-    const { stl, metrics } = buildGraph(wasm, specFile, glyphs, event.data.spec);
+    const { stl, metrics } = buildPlate(wasm, specFile, glyphs, event.data.spec);
     self.postMessage({ id, ok: true, stl, metrics }, [stl]);
   } catch (error) {
     self.postMessage({ id, ok: false, error: error && error.message ? error.message : String(error) });

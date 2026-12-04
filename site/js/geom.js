@@ -156,3 +156,18 @@ export function ribbon(wasm, points, width, height, z0) {
   cs.delete();
   return man;
 }
+
+export function cone(Manifold, x, y, z0, radius, height) {
+  // Blunt cone, as tactile_math.geom.cone: the tip is 0.25 mm across.
+  const cyl = Manifold.cylinder(height, radius, 0.25, 20, false);
+  const man = cyl.translate([x, y, z0]);
+  if (man !== cyl) cyl.delete();
+  return check(man, "cone");
+}
+
+export function sphereAt(Manifold, radius, segments, p) {
+  const sphere = Manifold.sphere(radius, segments);
+  const man = sphere.translate(p);
+  if (man !== sphere) sphere.delete();
+  return man;
+}

@@ -1,9 +1,11 @@
 // One teacher plate: the graph path of tactile_math.assemble, driven by
-// site/spec.json and the DejaVu glyph file. Not the legend, tiles, or surfaces.
+// site/spec.json and the DejaVu glyph file. The AP plates of
+// tactile_math.ap_plates are in ap-plates.js and reuse this Plate. Not the
+// legend, tiles, or surfaces.
 
 import { cellsFor, cellWidth, inkBounds, layoutCells } from "./braille.js";
 import { compile, linspace } from "./expr.js";
-import { box, ccw, cylinderBetween, extrude, ribbon, subtract, tube, unite } from "./geom.js";
+import { box, ccw, cone, extrude, ribbon, sphereAt, subtract, tube, unite } from "./geom.js";
 import { boxHitsPolylines, clipPolyline, resample, walk } from "./paths.js";
 import { meshToStl } from "./stl.js";
 import { fitCap, raisedText } from "./text.js";
@@ -26,7 +28,7 @@ function runs(xs, ys) {
   return out;
 }
 
-class Mapper {
+export class Mapper {
   constructor(xmin, xmax, ymin, ymax, rect, isotropic) {
     this.xmin = xmin;
     this.xmax = xmax;
@@ -71,7 +73,7 @@ class Mapper {
   }
 }
 
-class Plate {
+export class Plate {
   constructor(wasm, dims, glyphs, spec) {
     this.wasm = wasm;
     this.Manifold = wasm.Manifold;
@@ -90,6 +92,10 @@ class Plate {
     this.printBoxes = [];
     this.placed = [];
     this.dropped = [];
+    // Flat outline of what is raised, for the page preview. Same entries as
+    // the Python plan: ["rect", [x0, y0, x1, y1], role], ["dot", x, y, r],
+    // ["line", points, role].
+    this.plan = [];
     const r = dims.dot_diameter / 2;
     this.dot1Y = dims.edge_margin + r + 2 * dims.dot_spacing;
     this.chrome();
@@ -164,6 +170,7 @@ class Plate {
   ring() {
     const { dims, h, CrossSection } = this;
     const [x, y, s] = dims.window;
+    this.plan.push(["rect", [x, y, x + s, y + s], "window"]);
     const wall = dims.window_wall;
     const outer = ccw(CrossSection, [[x, y], [x + s, y], [x + s, y + s], [x, y + s]]);
     const inner = ccw(CrossSection, [
@@ -204,6 +211,7 @@ class Plate {
     this.add(moved, "text");
     this.printTop = baseline + raised.top;
     this.printBoxes.push([x - 0.4, baseline - 0.4, x + raised.width + 0.4, baseline + raised.top + 0.4]);
+    this.plan.push(["rect", this.printBoxes[this.printBoxes.length - 1], "text"]);
     this.metaCap = cap;
     this.braille(this.spec.title_braille, "word", false, dims.title_braille_x, this.dot1Y, "title", true);
   }
@@ -214,13 +222,36 @@ class Plate {
     const moved = raised.man.translate([x, baseline, this.h - 0.1]);
     raised.man.delete();
     this.add(moved, "text");
-    this.printBoxes.push([x - 0.3, baseline - 0.3, x + raised.width + 0.3, baseline + raised.top + 0.3]);
-    return cap;
+    const bounds = [x - 0.3, baseline - 0.3, x + raised.width + 0.3, baseline + raised.top + 0.3];
+    this.printBoxes.push(bounds);
+    this.plan.push(["rect", bounds, "text"]);
+    return bounds;
+  }
+
+  code() {
+    return this.spec.braille_code || "ueb";
+  }
+
+  mapper() {
+    const s = this.spec;
+    return new Mapper(s.xmin, s.xmax, s.ymin, s.ymax, this.data, Boolean(s.isotropic));
+  }
+
+  placeNemethLabel() {
+    // Same rule as Plate.place_nemeth_label: only on an explicit Nemeth build.
+    const label = this.spec.nemeth_label;
+    if (this.code() !== "nemeth" || !label) return;
+    const [x0, , x1, y1] = this.data;
+    this.tryBraille(
+      label, "expression", false,
+      [(x0 + x1) / 2, Math.min(y1 - 1, 90)],
+      [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [-1, 1]],
+      "nemeth-label",
+    );
   }
 
   cells(text, mode, numeric) {
-    const code = this.spec.braille_code || "ueb";
-    return cellsFor(this.letters, text, mode, numeric, code, this.dims.nemeth || null);
+    return cellsFor(this.letters, text, mode, numeric, this.code(), this.dims.nemeth || null);
   }
 
   braille(text, mode, numeric, x, dot1Y, name, force = false) {
@@ -249,6 +280,7 @@ class Plate {
       const moved = sphere.translate([dot.x, dot.y, zc]);
       if (moved !== sphere) sphere.delete();
       this.add(moved, "braille");
+      this.plan.push(["dot", dot.x, dot.y, rBase]);
       this.dots.push({
         x: dot.x, y: dot.y, cell: dot.cell, dot: dot.dot,
         z: h, h: height, d: dims.dot_diameter,
@@ -323,6 +355,7 @@ class Plate {
         const moved = sphere.translate([p[0], p[1], z]);
         if (moved !== sphere) sphere.delete();
         parts.push(moved);
+        this.plan.push(["dot", p[0], p[1], radius]);
       }
       if (parts.length) this.add(unite(Manifold, parts), "beads");
       pad = radius + 2.4;
@@ -341,10 +374,33 @@ class Plate {
     } else if (texture === "axis") {
       this.add(ribbon(this.wasm, points, dims.axis_width, dims.axis_height, zEmbed), "axis");
       pad = dims.axis_width / 2 + 2.2;
+    } else if (texture === "grid") {
+      // Lower and thinner than an axis, so a polar grid is not the curve.
+      this.add(ribbon(this.wasm, points, 1.15, 0.65, zEmbed), "grid");
+      pad = 1.6;
+    } else if (texture === "point") {
+      const mid = points[Math.floor(points.length / 2)];
+      this.add(cone(Manifold, mid[0], mid[1], h - 0.15, 2.1, 4.0), "point");
+      this.plan.push(["dot", mid[0], mid[1], 2.1]);
+      pad = 4.4;
+    } else if (texture === "stipple") {
+      const parts = [];
+      const radius = 0.95;
+      const z = h + 0.15;
+      for (const [p] of walk(points, 4.2, 2.1)) {
+        parts.push(sphereAt(Manifold, radius, 12, [p[0], p[1], z]));
+        this.plan.push(["dot", p[0], p[1], radius]);
+      }
+      if (!parts.length) return;
+      this.add(unite(Manifold, parts), "stipple");
+      pad = radius + 2.2;
     } else {
       throw new Error(texture);
     }
-    if (register) this.block(points, pad);
+    if (register) {
+      this.block(points, pad);
+      this.plan.push(["line", points.map((p) => [p[0], p[1]]), texture]);
+    }
   }
 
   addAxes(mapper) {
@@ -371,6 +427,7 @@ class Plate {
     cs.delete();
     this.add(man, "arrow");
     this.block([base, tip], 3);
+    this.plan.push(["line", [base, tip], "arrow"]);
   }
 
   addTicks(mapper, xAt, yAt) {
@@ -381,27 +438,48 @@ class Plate {
   }
 
   oneTick(mapper, tick, axis, xAt, yAt, numeric, origin) {
-    const value = Number(tick);
-    const text = Number.isInteger(value) ? String(value) : String(value);
+    // Same rules as Plate._one_tick, including the edge-of-window handling.
+    const labelled = tick !== null && typeof tick === "object";
+    let value, text, mode;
+    if (labelled) {
+      value = Number(tick.value);
+      text = String(tick.text);
+      mode = tick.mode || "number";
+    } else {
+      value = Number(tick);
+      text = String(value);
+      mode = "number";
+    }
     if (origin && Math.abs(value) < 1e-8) return;
-    let px, py, a, b, prefs;
+    let px, py, a, b, prefs, lo, hi, at;
     if (axis === "x") {
       px = mapper.xy(value, mapper.ymin <= 0 && 0 <= mapper.ymax ? 0 : mapper.ymin)[0];
       py = xAt;
-      if (!(this.data[0] + 1 < px && px < this.data[2] - 1)) return;
+      [lo, hi, at] = [this.data[0], this.data[2], px];
       a = [px, py - this.dims.tick_each_side];
       b = [px, py + this.dims.tick_each_side];
       prefs = [[0, -1], [0, 1]];
     } else {
       py = mapper.xy(mapper.xmin <= 0 && 0 <= mapper.xmax ? 0 : mapper.xmin, value)[1];
       px = yAt;
-      if (!(this.data[1] + 1 < py && py < this.data[3] - 1)) return;
+      [lo, hi, at] = [this.data[1], this.data[3], py];
       a = [px - this.dims.tick_each_side, py];
       b = [px + this.dims.tick_each_side, py];
       prefs = [[-1, 0], [1, 0]];
     }
-    this.drawTexture([a, b], "axis", true);
-    this.tryBraille(text, "number", numeric, [px, py], prefs, `${axis}:${text}`);
+    if (!(lo - 1 <= at && at <= hi + 1)) return;
+    if (!(lo + 1 < at && at < hi - 1)) {
+      // On the edge of the window: no tick bar. A written-out end label is
+      // tried at that end, stepping inward. A plain number is listed as dropped.
+      if (!labelled) prefs = [];
+      const inward = at < (lo + hi) / 2 ? 1 : -1;
+      if (prefs.length && axis === "x") prefs = prefs.concat([[inward, -1], [inward, 1]]);
+      else if (prefs.length) prefs = prefs.concat([[-1, inward], [1, inward]]);
+    } else {
+      this.drawTexture([a, b], "axis", true);
+    }
+    const useNumeric = numeric && mode === "number";
+    this.tryBraille(text, mode, useNumeric, [px, py], prefs, `${axis}:${text}`);
   }
 
   addOrigin(mapper) {
@@ -413,10 +491,12 @@ class Plate {
     if (moved !== sphere) sphere.delete();
     this.add(moved, "origin");
     this.block([[px, py]], radius + 2.6);
+    this.plan.push(["dot", px, py, radius]);
   }
 
   finish() {
-    const order = ["base", "home", "window", "scale", "text", "braille", "axis", "arrow", "hatch", "beads", "cord", "bar", "origin", "point", "surface", "post", "pin"];
+    // Same union order as Plate.finish in Python.
+    const order = ["base", "home", "window", "scale", "text", "braille", "grid", "axis", "arrow", "stipple", "rect", "hatch", "beads", "bar", "cord", "origin", "point", "surface", "post", "pin"];
     const parts = [];
     for (const role of order) {
       const mans = this.buckets[role];
@@ -425,38 +505,16 @@ class Plate {
         this.buckets[role] = [];
       }
     }
-    for (const mans of Object.values(this.buckets)) {
+    for (const [role, mans] of Object.entries(this.buckets)) {
+      if (order.includes(role)) continue;
       if (mans && mans.length) parts.push(unite(this.Manifold, mans));
     }
     return unite(this.Manifold, parts);
   }
 }
 
-export function buildGraph(wasm, specFile, glyphs, spec) {
-  const plate = new Plate(wasm, specFile, glyphs, spec);
-  const mapper = new Mapper(
-    spec.xmin, spec.xmax, spec.ymin, spec.ymax, plate.data, Boolean(spec.isotropic),
-  );
-  const rect = plate.data.slice();
-  const seriesList = spec.series || [];
-  if (!seriesList.length) throw new Error("the plate needs a series");
-  for (const series of seriesList) {
-    const fn = compile(series.expr);
-    const xs = linspace(spec.xmin, spec.xmax, 400);
-    const ys = xs.map((x) => fn(x));
-    let drew = false;
-    for (const [rx, ry] of runs(xs, ys)) {
-      const mapped = rx.map((x, i) => mapper.xy(x, ry[i]));
-      for (const run of clipPolyline(mapped, rect)) {
-        plate.drawTexture(run, series.texture);
-        drew = true;
-      }
-    }
-    if (!drew) throw new Error(`${spec.id || "plate"} series ${series.name || ""} is outside the window`);
-  }
-  const [xAt, yAt] = plate.addAxes(mapper);
-  if (spec.origin !== false) plate.addOrigin(mapper);
-  plate.addTicks(mapper, xAt, yAt);
+export function finishPlate(plate, mapper, extra = {}) {
+  const spec = plate.spec;
   const solid = plate.finish();
   const status = String(solid.status());
   if (solid.isEmpty() || !status.endsWith("NoError")) {
@@ -477,10 +535,39 @@ export function buildGraph(wasm, specFile, glyphs, spec) {
     dropped: plate.dropped,
     cap: plate.metaCap,
     data: plate.data,
-    mm_per_x: mapper.sx,
-    mm_per_y: mapper.sy,
+    mm_per_x: mapper ? mapper.sx : null,
+    mm_per_y: mapper ? mapper.sy : null,
     dots: plate.dots,
+    plan: plate.plan,
+    ...extra,
   };
   solid.delete();
   return { stl, metrics };
+}
+
+export function buildGraph(wasm, specFile, glyphs, spec) {
+  const plate = new Plate(wasm, specFile, glyphs, spec);
+  const mapper = plate.mapper();
+  const rect = plate.data.slice();
+  const seriesList = spec.series || [];
+  if (!seriesList.length) throw new Error("the plate needs a series");
+  for (const series of seriesList) {
+    const fn = compile(series.expr);
+    const xs = linspace(spec.xmin, spec.xmax, 400);
+    const ys = xs.map((x) => fn(x));
+    let drew = false;
+    for (const [rx, ry] of runs(xs, ys)) {
+      const mapped = rx.map((x, i) => mapper.xy(x, ry[i]));
+      for (const run of clipPolyline(mapped, rect)) {
+        plate.drawTexture(run, series.texture);
+        drew = true;
+      }
+    }
+    if (!drew) throw new Error(`${spec.id || "plate"} series ${series.name || ""} is outside the window`);
+  }
+  const [xAt, yAt] = plate.addAxes(mapper);
+  if (spec.origin !== false) plate.addOrigin(mapper);
+  plate.addTicks(mapper, xAt, yAt);
+  plate.placeNemethLabel();
+  return finishPlate(plate, mapper);
 }

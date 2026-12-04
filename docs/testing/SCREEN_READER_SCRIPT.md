@@ -299,14 +299,16 @@ Observed:
 
 NVDA: E for the next edit, C for the combo box, X for the checkbox, B for the next button. Tab reaches each focusable control. VoiceOver: VO-Right Arrow, or the rotor list for form controls. iOS rotor: Form Controls. TalkBack: swipe right.
 
-The labels wrap the controls, so the accessible name is the label text.
+The labels wrap the controls, so the accessible name is the label text. A wrapped combo box's name may also include its selected option. The function-of-x fields sit in a group, a `fieldset` with the legend "Your function of x". When an AP plate is chosen, the group is disabled, so its fields are dimmed and leave the tab order.
 
 | Control | Name | State after load |
 |---|---|---|
+| Combo box | Plate | selected "Your function of x". Two option groups follow: "AP Calculus", eight plates, and "AP Statistics", four plates. |
+| Combo box | Braille code for the tick numbers | selected "UEB Grade 1, the default". Other option: "Nemeth, experimental". |
+| Group | Your function of x | enabled |
 | Edit | Expression | value `sin(x)` |
 | Edit | Large-print title | value `SINE`, `maxlength` 24 |
 | Edit | Braille title, Grade 1 words | value `sine`, `maxlength` 18 |
-| Combo box | Braille code for the tick numbers | selected "UEB Grade 1, the default". Other option: "Nemeth, experimental". |
 | Edit | Math label, readout only | value `y = x^2` |
 | Combo box | Line texture | selected "Smooth cord". Other options: "Beads", "Crossbars". |
 | Edit, number | x min | `-3.14` |
@@ -326,6 +328,8 @@ Observed:
 - Message: "The drawing is updated. Download builds the watertight STL. That can take a few seconds."
 - Summary: "Whole-number x ticks that will be labeled, besides the origin: -2, 2. Y ticks: -1, 1. A tick at 0 is the origin dome, not a number. The braille numbers omit the number sign, because the window uses more than one quadrant."
 - `#mathcells`: "UEB on this page encodes words and whole-number ticks. It does not encode y = x^2. Switch the braille code to Nemeth to see that experimental cell sequence. The sequence is a readout, not braille on the downloaded plate."
+
+When an AP plate is chosen, the page builds it before drawing. The message is first "Building the plate so the drawing can be traced from the solid. That can take a few seconds." and then "The drawing is traced from the built solid. Download saves that STL." The summary is that plate's catalog summary followed by a sentence about the braille code. The "Listen to this curve" link is hidden for the polar, parametric, scatter, and sampling plates.
 
 That summary is `describe()` for the default window and the default code, UEB. The window crosses zero on both axes, so `usesNumericIndicator` is false. `chooseTicks` keeps the integers inside the open interval and the summary drops 0. The math-label paragraph is the experimental Nemeth readout. With UEB selected it does not encode the expression. It is not braille on the downloaded plate.
 

@@ -1,7 +1,8 @@
 """AP Calculus and AP Statistics plates.
 
-These builders are Python-only. The browser page still builds a cartesian
-y = f(x) plate. See docs/DESIGN.md.
+site/js/ap-plates.js ports these builders to the browser page, step for
+step. tests/test_browser_parity.py compares the two meshes. Change both
+together. See docs/DESIGN.md.
 """
 
 from __future__ import annotations

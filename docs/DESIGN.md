@@ -65,7 +65,7 @@ Large print is DejaVu Sans Bold. The generator refuses a size whose capital I is
 
 The committed plates are Grade 1 UEB. BANA's 2022 tactile-graphics guidance presents technical graphics in UEB and, separately, in Nemeth within UEB. In US K-12, mathematics is often Nemeth. This repository still does not choose between them.
 
-`tactile-math generate --braille-code ueb|nemeth` and the same flag on `custom` and `all` select the code. The default is `ueb`. `site/spec.json` carries `"braille_code": "ueb"` and a `nemeth` sign table written from the Python constants. The browser page has the same control. On that page, Nemeth changes the tick numbers. A math-label field shows the cell sequence and does not emboss it.
+`tactile-math generate --braille-code ueb|nemeth` and the same flag on `custom` and `all` select the code. The default is `ueb`. `site/spec.json` carries `"braille_code": "ueb"` and a `nemeth` sign table written from the Python constants. The browser page has the same control. On that page, Nemeth changes the tick numbers. For a function of x, a math-label field shows the cell sequence and does not emboss it. For an AP plate with a `nemeth_label`, Nemeth also embosses that label, as the Python `--braille-code nemeth` build does.
 
 The encoder follows The Nemeth Braille Code for Mathematics and Science Notation 2022, Braille Authority of North America. The file used here is the PDF the BANA Nemeth page linked as the 2022 code, updated April 2025:
 
@@ -106,7 +106,7 @@ The integral's dots fill from just after x = 0 to just before x = 4. They stay l
 
 The polar grid is two rings and eight spokes, thinner and lower than the cord, so it is not an area texture and not the curve (3.4.3.9, 6.6.2.2). Scatter points are domes at least 3 mm across, and the ladder stops about 3 mm short of each dome (6.6.2.2). The word "start" on the parametric plate sits off the cord (2.11).
 
-The browser builder does not generate these twelve meshes. `tests/test_browser_parity.py` still compares the cartesian plate, and the Nemeth cell sequences, with the page. `tests/test_ap.py` builds the twelve plates and checks the manifold, the bounding box, and the title dots.
+The browser builder generates these twelve meshes too, in `site/js/ap-plates.js`, from the catalog entries in `config/models.json`. The sampling distributions are the same exact convolution, in BigInt, so n = 30 does not lose precision. `tests/test_browser_parity.py` builds each plate with those modules in Node and compares it with Python: volume to 1e-4 cubic millimeters, bounding box, every braille dot, the placed and dropped labels, and the vertex count. The vertex count is exact on nine plates. The cardioid, rose, and parametric plates are allowed 20 vertices, because V8's `Math.cos` and `Math.sin` differ from the platform libm in the last bit on a few percent of the samples. A Nemeth build of four of the plates is compared the same way. `tests/test_ap.py` builds the twelve plates in Python and checks the manifold, the bounding box, and the title dots.
 
 ## Math, per plate
 
@@ -146,7 +146,7 @@ A possible later link: a sticker or an NFC tag in the empty window carries the i
 
 `manifold3d` does the booleans. Curves are tubes of spheres and cylinders. Surfaces are heightfields with sides and a floor, checked for positive volume. STL triangles are sorted so two runs write the same bytes. The linear plate is rebuilt twice in the tests.
 
-The browser tool in `site/generate.html` uses the same braille table and the same plate size, and writes a simpler mesh. It is a preview for a teacher. `tactile-math custom` is the tested path.
+The browser tool in `site/generate.html` uses the same braille table and the same plate size. For a function of x it writes the cartesian plate without a legend key or marked points. For the twelve AP plates it follows the Python builders step for step. The parity test above is a comparison of two programs, not a print test. `tactile-math custom` and `tactile-math generate` still write the committed files.
 
 Large-print outlines come from DejaVu through Matplotlib's font path. See `NOTICE.md`.
 
