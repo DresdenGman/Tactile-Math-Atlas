@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plate tags · Tactile Math Atlas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#scan">Skip to scanning</a>
+  <header>
+    <p class="eyebrow">Student and teacher tool · NFC</p>
+    <h1>Plate tags</h1>
+    <p class="lede">Hold a phone to the tag on a plate, and this page tells you which plate it is, reads its spoken tour, and then plays its tone. A teacher can also write a tag here.</p>
+    <p class="status" id="untested">Untested. This page has not been tried with a real tag, a real phone, or a blind or low-vision student, and nobody has measured how close the phone must be. A person has not run TalkBack or VoiceOver on it. The automated checks are axe-core and a simulated tag reader.</p>
+    <nav aria-label="Site">
+      <a href="index.html">Gallery</a>
+      <a href="generate.html">Make a plate</a>
+      <a href="listen.html">Listen</a>
+      <a href="tag.html" aria-current="page">Tags</a>
+    </nav>
+  </header>
+  <main>
+    <p id="support" class="note"></p>
+
+    <section aria-labelledby="scan-heading">
+      <h2 id="scan-heading">Scan a plate</h2>
+      <p>Press Scan, then hold the back of the phone flat on the plate's label window, the small raised square near the far left corner. Scanning the same plate again within three seconds is ignored. Scan another plate to switch to it.</p>
+      <div class="actions">
+        <button type="button" id="scan">Scan a plate</button>
+        <button type="button" id="stop">Stop</button>
+      </div>
+      <p id="now" class="readout" data-state="idle">Nothing playing.</p>
+    </section>
+
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading">Choose a plate without a tag</h2>
+      <p>This works on any phone or computer, including iPhone, which does not let web pages read tags.</p>
+      <div class="actions">
+        <label>Plate
+          <select id="plate"></select>
+        </label>
+        <button type="button" id="play">Play its tour</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="write-heading">
+      <h2 id="write-heading">Write a tag (teachers)</h2>
+      <p>Pick a plate, press Write, and hold a blank NTAG213 sticker or larger to the phone. Writing replaces what is on the tag. This page never locks a tag, so it can be written again later.</p>
+      <div class="actions">
+        <label>Plate to write
+          <select id="write-plate"></select>
+        </label>
+        <button type="button" id="write">Write tag</button>
+      </div>
+      <p>Where the sticker goes: a sticker of 12 mm or less inside the label window, or one of 22 mm or less underneath, below the window. On a tile, one of 12 mm or less on the underside. These sizes come from the plate geometry; they have not been tried on a print.</p>
+    </section>
+
+    <p id="live" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p id="alert" class="visually-hidden" role="alert" aria-atomic="true"></p>
+
+    <h2>What is on a tag</h2>
+    <p>Two records, in the format called Atlas tag v1. The first is a web address: the plate's spoken tour as text on GitHub, which a phone with no app can open and a screen reader can read. The second names the plate for this page and for QuietFrame. The full list is <a href="../tags/manifest.json">tags/manifest.json</a>.</p>
+    <p>Web pages can read and write tags only in Chrome on Android, on a secure (https) page. On iPhone, the phone itself can open the web address on the tag; this page cannot read the tag.</p>
+
+    <h2>What has not been done</h2>
+    <p>No tag has been written or read. TODO(Dresden): write the linear and legend tags from this page on an Android phone, read them with Android, an iPhone, and this page, and note the phone models and how close the phone had to be. The study plan in the repository has not been run.</p>
+  </main>
+  <footer>
+    <p>Dresden Goehner. A prototype. Not a user study.</p>
+  </footer>
+  <audio id="player" preload="none"></audio>
+  <script type="module" src="tag.js"></script>
+</body>
+</html>
