@@ -40,7 +40,7 @@ Find the origin, the round dome where the two axes cross. That point is zero on 
 The smooth cord through the dome is the line y equals x.
 From the origin, the cord goes up as you move right, and down as you move left.
 It is a straight cord, not a curve. The slope is one, and because the scales match, it feels like a diagonal.
-Raised ticks cross the axes. Where a number fit without touching the cord, it is in braille, without a number sign. On these graphs the number sign is left off on purpose, which is the usual rule for a graph that uses more than one quadrant. Zero is the dome, not a written digit.
+Raised ticks cross the axes one unit apart. On the horizontal axis, braille marks minus 2, minus 1, 1, and 2, without a number sign. On these graphs the number sign is left off on purpose, which is the usual rule for a graph that uses more than one quadrant. The vertical axis has ticks at minus 1 and 1 but no braille numbers, because there was no clear room for them. Minus 2 and 2 fall at the very ends of the vertical axis, so they get no tick. Zero is the dome, not a written digit.
 The arrow at the right end of the horizontal axis points toward greater x. The arrow at the far end of the vertical axis points toward greater y.
 A separate tone file plays the same line. Time moves from left to right. Pitch goes up as the cord goes up.
 """
@@ -52,7 +52,7 @@ The cord is y equals x squared. It sits on the origin dome and rises on both sid
 Start at the dome. Move left. The cord leaves the axis and climbs. Come back to the dome and move right. It climbs the same way. The two sides match. That symmetry is the even shape of a square.
 The bottom is flat compared with the steep ends. The flat place is the minimum, and it is the origin.
 The cord never goes below the horizontal axis.
-Ticks mark units. Braille numbers, where they fit, have no number sign.
+Ticks mark units. On the horizontal axis, braille marks minus 2 and 2. The ticks at minus 1 and 1 have no number, because there was no clear room. On the vertical axis, braille marks 2. The tick at 1 has no number, and 4 falls at the top end of the axis, where there is no tick. These braille numbers have no number sign.
 The tone file is the same parabola: pitch is low at the middle and rises toward either end, because the file plays from left to right.
 """
     ),
@@ -94,6 +94,7 @@ This is the exponential and logarithm plate. Large print: EXP AND LOG. Braille: 
 Three textures share the window. The smooth cord is the exponential, e to the x. The beads are the natural log, only on the right of the vertical axis, where x is positive. The ladder of crossbars is the straight line y equals x. The key calls that ladder rule.
 The scales match, so the ladder really is the mirror line. Where you can feel both the cord and the beads, they are reflections of each other across the ladder.
 The exponential is always above the horizontal axis. It climbs and leaves through the top of the window. The log crosses the horizontal axis at x equals 1, and it falls as you move left toward the vertical axis. It is not drawn for negative x.
+Ticks mark units. Braille marks minus 1 on the horizontal axis and 1 on the vertical axis. The ticks at x equals 1, and at y equals minus 1 and 2, have no number, because there was no clear room for them.
 The tone file plays the exponential, then the log, then the mirror line.
 """
     ),
@@ -104,6 +105,7 @@ The smooth cord is the parabola y equals x squared. The ladder is a straight lin
 Find the cone. That point is where the ladder touches the cord. They meet at one place and do not cross there. The value is 1, and the slope of the ladder is 2, because the derivative of x squared is 2 x, and x is 1.
 Trace the cord. It is curved. Trace the ladder. It is straight, and it keeps that same steepness on both sides of the cone.
 The key names them: curve, and slope.
+On the vertical axis, braille marks 2. The tick at y equals 4, and the tick at x equals 2, have no number, and the cone has no braille word beside it, because there was no clear room.
 The tone file plays the parabola first, then the straight tangent.
 """
     ),
@@ -166,7 +168,7 @@ This is the zeta line. Large print: ZETA LINE. Braille: zeta line.
 The cord is the size of the Riemann zeta function along the critical line, the numbers one half plus i t, for t from 10 to 40.
 When the cord comes down to the horizontal axis, zeta is zero there. A cone marks each of those dips. In this window there are six cones. They are the first six zeros on the critical line.
 Between the cones the cord rises into hills. The hills are not the same height. That unevenness is part of the function, not a printing flaw.
-Braille numbers along the axis, with a number sign, mark 10, 20, 30, and 40. This plot is a one-quadrant graph of a magnitude, so the number sign is kept.
+The horizontal axis runs from t equals 10 at the left end to t equals 40 at the right end, with ticks at 20 and 30. None of these numbers is written in braille on this plate. 10 and 40 are the ends of the axis, and there was no clear room for 20 and 30. The cones are where to count from.
 The vertical scale is fit to the window. A hill that feels twice as tall is about twice the modulus, within that scaling.
 The tone file follows the cord from t equals 10 to t equals 40. Pitch drops toward each cone. This is a picture. It is not a proof about where the zeros lie.
 """
@@ -188,6 +190,7 @@ This is the integral plate. Large print: INTEGRAL. Braille: integral.
 The smooth cord is y equals x squared, the same parabola shape as the quadratic plate, on a taller window.
 Under the cord, from x equals 0 to x equals 4, a field of raised dots fills the area down to the horizontal axis, including where the area is thin. In the empty upper left, the large print reads AREA and the braille reads: area. That names the dots. There is no separate unlabeled sample of the texture.
 Two cones sit on the axis at the ends of that interval.
+Ticks on the horizontal axis are one unit apart, at 1, 2, 3, and 4. Only 1 has a braille number. There was no clear room for 2, 3, and 4, so count the ticks from 1. The cones sit on 0 and 4. On the vertical axis, braille marks 4, 8, and 16.
 The exact area is 64 thirds, about 21.3. A finger cannot add the dots up to that number. The dots show where the area is.
 The vertical scale is fit to the window, so the cord is steeper than it would be if the scales matched.
 The tone file plays the cord from left to right, then the running total of the area, which climbs from 0 to 64 thirds.
@@ -200,6 +203,7 @@ This is the left sum. Large print: LEFT SUM. Braille: left sum.
 The smooth cord is y equals x squared, the same curve as the integral plate, in the same window.
 Four rectangles stand on the axis from 0 to 4, with a gap between them you can feel. Each one takes its height from the left end of its interval. The true heights are 0, 1, 4, and 9. The first interval is an open frame, not a filled block, because the height there is zero. The top of the frame sits above the cord, with domes along that rail, so the interval is not hidden under the curve. A filled rectangle shorter than 6 millimeters is drawn at 6. Each filled rectangle is at least 3 millimeters taller than the one before it, so the height-1 and height-4 rectangles are a little taller than the true values. The cord is round and taller than the flat tops.
 The rectangles are flat on top. The cord is round and taller. Where the cord rises above a flat top, the rectangle is under the curve.
+Ticks on the horizontal axis are one unit apart, at 1, 2, 3, and 4, one at each rectangle edge. Only 1 has a braille number. There was no clear room for 2, 3, and 4, so count from 1. On the vertical axis, braille marks 4, 8, and 16.
 The sum of the four areas is 14. The exact area on the integral plate is 64 thirds, about 21.3, so this sum is short.
 The tone file plays the cord, then four notes for the four heights.
 This is a left Riemann sum, AP Calculus Unit 6, topic 6.2, Approximating Areas with Riemann Sums.
@@ -210,6 +214,7 @@ This is a left Riemann sum, AP Calculus Unit 6, topic 6.2, Approximating Areas w
 This is the right sum. Large print: RIGHT SUM. Braille: right sum.
 Same cord, y equals x squared, from 0 to 4. Four flat rectangles, with a gap between them. This time the height comes from the right end of each interval: 1, 4, 9, and 16. A filled rectangle shorter than 6 millimeters is drawn at 6, so the first one is a little taller than the true height 1. Each filled rectangle is at least 3 millimeters taller than the one before it.
 The cord is still the round line. The rectangles are the flat blocks. Because the curve is climbing, each flat top is above the cord on that interval, except where they meet at the right edge.
+As on the left sum, the horizontal ticks are at 1, 2, 3, and 4, and only 1 has a braille number; there was no clear room for 2, 3, and 4. The vertical axis is marked 4, 8, and 16.
 The sum is 30, which is more than 64 thirds. The left plate was short. This one is tall.
 The tone file plays the cord, then the four heights.
 AP Calculus Unit 6, topic 6.2.
@@ -219,6 +224,7 @@ AP Calculus Unit 6, topic 6.2.
         """
 This is the midpoint sum. Large print: MID SUM. Braille: mid sum.
 Same cord and same four intervals, with a gap between the rectangles. The height of each flat rectangle is the value in the middle of the interval: at 0.5, 1.5, 2.5, and 3.5. Those heights are 0.25, 2.25, 6.25, and 12.25. A filled rectangle shorter than 6 millimeters is drawn at 6, and each filled rectangle is at least 3 millimeters taller than the one before it, so the first two are a little taller than those true heights.
+As on the left sum, the horizontal ticks are at 1, 2, 3, and 4, and only 1 has a braille number; there was no clear room for 2, 3, and 4. The vertical axis is marked 4, 8, and 16.
 The sum is 21. The exact area is 64 thirds, about 21.3, so this one lands close.
 Trace a flat top and then the cord. The cord is above the flat top on one side of the sample and below it on the other.
 The tone file plays the cord, then the four heights.
@@ -250,6 +256,7 @@ This is the parametric plate. Large print: PARAMETRIC. Braille: parametric.
 The cord is a circle: x equals cosine t, y equals sine t, as t runs from 0 to 2 pi.
 Find the bead on the right, at (1, 0). That is the start, t equals 0. The x axis ends in an arrowhead right beside the bead. Just above that arrowhead, to the right of the bead, the braille reads: start.
 Four arrows sit just outside the cord. They point along the trip, counterclockwise: up on the right, left at the far side, down on the left, and right at the near side.
+Ticks cross the axes at minus 1 and 1. Only the tick at y equals 1, at the far side, has a braille number. There was no clear room for the other three.
 A vertical line through the circle meets the cord twice, so this curve is not a function of x. That is why it is drawn as a parametric curve.
 The tone file does not sweep left to right. Time follows t, and pitch follows y. Left to right would play the top and the bottom on top of each other.
 AP Calculus BC, Unit 9, topic 9.1, Defining and Differentiating Parametric Equations. Calculus AB does not include this unit.
@@ -261,6 +268,7 @@ This is the scatter plate. Large print: SCATTER. Braille: scatter.
 Beside the title, the large print reads MADE UP, and the braille reads: made up. These eight points are not measurements. They were typed in so the least-squares line would be exactly y equals x plus 1.
 The domes are the points. Reading x from 1 through 8, the y values are 3, 2, 3, 6, 7, 6, 7, and 10.
 The ladder is the least-squares line, y equals x plus 1. It is lower than the domes, and it stops short of each dome so you can feel the point by itself. The scales match, so that slope feels like 45 degrees.
+On the horizontal axis, ticks sit at 2, 4, 6, and 8. Braille marks 6 and 8; there was no clear room for 2 and 4. On the vertical axis, braille marks 2, 6, and 10.
 The tone file plays the eight points as separate notes, left to right, then the line.
 AP Statistics, from the Course and Exam Description effective Fall 2026, Unit 5, Regression Analysis, topic 5.5, Least-Squares Regression. The 2019 description called this Unit 2, Exploring Two-Variable Data.
 """
@@ -271,7 +279,7 @@ This is the population plate. Large print: POPULATION. Braille: population.
 Five blocks stand for a made-up population. The values, from the left, are 0, 1, 2, 3, and 4. The weights are 9, 5, 3, 2, and 1 out of 20. The left block is the tall one. The right block is the short one. The distribution is skewed to the right.
 These weights were chosen so the mean is 21 twentieths, that is 1.05, and so the later plates can be computed exactly. They are not a class of students and not a survey.
 Each bar grows up the plate from a baseline. A longer bar is a larger probability. This is not a block standing up off the plate.
-Large print 25 and 50, to the left, mark probability 25 percent and 50 percent. The same two marks, and the same millimeters for the same probability, are used on the one-draw, five-draw, and thirty-draw plates. Compare lengths across those plates.
+Large print 25 and 50, to the left, mark probability 25 percent and 50 percent. Braille 25 sits under the large print 25. There was no room for a braille 50 under the large print 50. The same two marks, and the same millimeters for the same probability, are used on the one-draw, five-draw, and thirty-draw plates. Compare lengths across those plates.
 Braille numbers with a number sign mark 0, 1, 2, 3, and 4 along the baseline. Each bar is centered on its tick. This is a one-quadrant plot, so the number sign stays.
 A bar that would be shorter than 2.4 millimeters is drawn at 2.4 millimeters, so the tail is still present and a little exaggerated.
 The tone file plays the five probabilities as notes.
