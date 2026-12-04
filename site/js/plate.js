@@ -92,6 +92,7 @@ export class Plate {
     this.printBoxes = [];
     this.placed = [];
     this.dropped = [];
+    this.axisYRetry = null;
     // Flat outline of what is raised, for the page preview. Same entries as
     // the Python plan: ["rect", [x0, y0, x1, y1], role], ["dot", x, y, r],
     // ["line", points, role].
@@ -413,6 +414,8 @@ export class Plate {
     this.arrow([yAt, y1 - 8], [0, 1]);
     this.tryBraille("x", "letter", false, [x1 - 4, xAt], [[0, -1], [0, 1], [1, 0]], "axis-x");
     this.tryBraille("y", "letter", false, [yAt, y1 - 4], [[-1, 0], [1, 0], [0, 1]], "axis-y");
+    // Same as Plate.add_axes: addTicks tries the y once more, lower, after the ticks.
+    this.axisYRetry = [yAt, Math.min(y1 - 5.5, 94.0)];
     return [xAt, yAt];
   }
 
@@ -435,6 +438,19 @@ export class Plate {
     const origin = mapper.inside(0, 0);
     for (const tick of this.spec.xticks || []) this.oneTick(mapper, tick, "x", xAt, yAt, numeric, origin);
     for (const tick of this.spec.yticks || []) this.oneTick(mapper, tick, "y", xAt, yAt, numeric, origin);
+    this.retryAxisY();
+  }
+
+  retryAxisY() {
+    // Never takes a tick number's place; if it still does not fit it stays where it was in dropped.
+    const anchor = this.axisYRetry;
+    const index = this.dropped.indexOf("axis-y");
+    if (!anchor || index < 0) return;
+    this.dropped.splice(index, 1);
+    if (!this.tryBraille("y", "letter", false, anchor, [[-1, 0], [1, 0]], "axis-y")) {
+      this.dropped.pop();
+      this.dropped.splice(index, 0, "axis-y");
+    }
   }
 
   oneTick(mapper, tick, axis, xAt, yAt, numeric, origin) {

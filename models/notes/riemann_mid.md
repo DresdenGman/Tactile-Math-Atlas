@@ -19,11 +19,11 @@ Heights are the function at the midpoints 0.5, 1.5, 2.5, and 3.5: 0.25, 2.25, 6.
 
 ## Labels that were placed
 
-title, axis-x, x:1, y:4, y:8, y:16
+title, axis-x, x:1, y:4, y:8, y:16, axis-y
 
 ## Labels that did not fit
 
-axis-y, x:2, x:3, x:4
+x:2, x:3, x:4
 
 ## Scale
 

@@ -267,3 +267,15 @@ def test_course_strings_name_the_ced_units():
     assert "9.1" in units["parametric"]
     assert "5.5" in units["scatter"]
     assert "2.12" in units["clt_n30"]
+
+
+@pytest.mark.parametrize("model_id", ["riemann_left", "riemann_mid", "riemann_right"])
+def test_y_axis_letter_retry_keeps_the_tick_numbers(model_id):
+    # The first spot beside the arrowhead runs past the top edge on these
+    # plates; the retry after the ticks places the letter without taking a
+    # tick number's place.
+    meta = build(by_id(model_id)).meta
+    assert "axis-y" in meta["placed_labels"]
+    assert {"y:4", "y:8", "y:16"} <= set(meta["placed_labels"])
+    assert len(meta["placed_labels"]) == len(set(meta["placed_labels"]))
+    assert not set(meta["placed_labels"]) & set(meta["dropped_labels"])

@@ -160,9 +160,9 @@ Large print: NORMAL. Title braille source: normal. Kind: graph. Config `numeric_
 | key-one | placed | one | word | no | 1-3-5 / 1-3-4-5 / 1-5 | ⠕⠝⠑ |
 | key-wide | placed | wide | word | no | 2-4-5-6 / 2-4 / 1-4-5 / 1-5 | ⠺⠊⠙⠑ |
 | axis-x | placed | x | letter | no | 6 / 1-3-4-6 | ⠠⠭ |
-| axis-y | dropped | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
 | x:-2 | placed | -2 | number | no | 3-6 / 1-2 | ⠤⠃ |
 | x:2 | placed | 2 | number | no | 1-2 | ⠃ |
+| axis-y | placed | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
 
 ### binomial
 
@@ -247,7 +247,6 @@ Large print: LEFT SUM. Title braille source: left sum. Kind: riemann. Config `nu
 |---|---|---|---|---|---|---|
 | title | placed | left sum | word | no | 1-2-3 / 1-5 / 1-2-4 / 2-3-4-5 / (space) / 2-3-4 / 1-3-6 / 1-3-4 | ⠇⠑⠋⠞⠀⠎⠥⠍ |
 | axis-x | placed | x | letter | no | 6 / 1-3-4-6 | ⠠⠭ |
-| axis-y | dropped | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
 | x:1 | placed | 1 | number | no | 1 | ⠁ |
 | x:2 | dropped | 2 | number | no | 1-2 | ⠃ |
 | x:3 | dropped | 3 | number | no | 1-4 | ⠉ |
@@ -255,6 +254,7 @@ Large print: LEFT SUM. Title braille source: left sum. Kind: riemann. Config `nu
 | y:4 | placed | 4 | number | no | 1-4-5 | ⠙ |
 | y:8 | placed | 8 | number | no | 1-2-5 | ⠓ |
 | y:16 | placed | 16 | number | no | 1 / 1-2-4 | ⠁⠋ |
+| axis-y | placed | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
 
 ### riemann_right
 
@@ -264,7 +264,6 @@ Large print: RIGHT SUM. Title braille source: right sum. Kind: riemann. Config `
 |---|---|---|---|---|---|---|
 | title | placed | right sum | word | no | 1-2-3-5 / 2-4 / 1-2-4-5 / 1-2-5 / 2-3-4-5 / (space) / 2-3-4 / 1-3-6 / 1-3-4 | ⠗⠊⠛⠓⠞⠀⠎⠥⠍ |
 | axis-x | placed | x | letter | no | 6 / 1-3-4-6 | ⠠⠭ |
-| axis-y | dropped | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
 | x:1 | placed | 1 | number | no | 1 | ⠁ |
 | x:2 | dropped | 2 | number | no | 1-2 | ⠃ |
 | x:3 | dropped | 3 | number | no | 1-4 | ⠉ |
@@ -272,6 +271,7 @@ Large print: RIGHT SUM. Title braille source: right sum. Kind: riemann. Config `
 | y:4 | placed | 4 | number | no | 1-4-5 | ⠙ |
 | y:8 | placed | 8 | number | no | 1-2-5 | ⠓ |
 | y:16 | placed | 16 | number | no | 1 / 1-2-4 | ⠁⠋ |
+| axis-y | placed | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
 
 ### riemann_mid
 
@@ -281,7 +281,6 @@ Large print: MID SUM. Title braille source: mid sum. Kind: riemann. Config `nume
 |---|---|---|---|---|---|---|
 | title | placed | mid sum | word | no | 1-3-4 / 2-4 / 1-4-5 / (space) / 2-3-4 / 1-3-6 / 1-3-4 | ⠍⠊⠙⠀⠎⠥⠍ |
 | axis-x | placed | x | letter | no | 6 / 1-3-4-6 | ⠠⠭ |
-| axis-y | dropped | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
 | x:1 | placed | 1 | number | no | 1 | ⠁ |
 | x:2 | dropped | 2 | number | no | 1-2 | ⠃ |
 | x:3 | dropped | 3 | number | no | 1-4 | ⠉ |
@@ -289,6 +288,7 @@ Large print: MID SUM. Title braille source: mid sum. Kind: riemann. Config `nume
 | y:4 | placed | 4 | number | no | 1-4-5 | ⠙ |
 | y:8 | placed | 8 | number | no | 1-2-5 | ⠓ |
 | y:16 | placed | 16 | number | no | 1 / 1-2-4 | ⠁⠋ |
+| axis-y | placed | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
 
 ### polar_cardioid
 

@@ -80,6 +80,7 @@ class Plate:
         self.tracks: list[dict] = []
         self.plan: list = []
         self.warnings: list[str] = []
+        self.axis_y_retry = None
         r = SPEC["dot_diameter"] / 2
         self.dot1_y = SPEC["edge_margin"] + r + 2 * SPEC["dot_spacing"]
         self._chrome()
@@ -375,6 +376,10 @@ class Plate:
         self._arrow((y_at, y1 - 8.0), (0, 1))
         self.try_braille("x", "letter", False, (x1 - 4.0, x_at), [(0, -1), (0, 1), (1, 0)], "axis-x")
         self.try_braille("y", "letter", False, (y_at, y1 - 4.0), [(-1, 0), (1, 0), (0, 1)], "axis-y")
+        # Beside the arrowhead the y can run past the top edge (the AP plates
+        # open the field to y = 100) or into a key label. add_ticks tries it
+        # once more, lower, after the tick numbers have their places.
+        self.axis_y_retry = (y_at, min(y1 - 5.5, 94.0))
         return x_at, y_at
 
     def _arrow(self, base, direction):
@@ -395,6 +400,22 @@ class Plate:
             self._one_tick(mapper, tick, "x", x_at, y_at, numeric, origin)
         for tick in self.spec.get("yticks") or []:
             self._one_tick(mapper, tick, "y", x_at, y_at, numeric, origin)
+        self._retry_axis_y()
+
+    def _retry_axis_y(self):
+        """Second try for the y axis letter, after the ticks.
+
+        It never takes a tick number's place. If it still does not fit, it
+        stays in the dropped list where it was.
+        """
+        anchor = self.axis_y_retry
+        if anchor is None or "axis-y" not in self.dropped:
+            return
+        index = self.dropped.index("axis-y")
+        del self.dropped[index]
+        if not self.try_braille("y", "letter", False, anchor, [(-1, 0), (1, 0)], "axis-y"):
+            self.dropped.pop()
+            self.dropped.insert(index, "axis-y")
 
     def _one_tick(self, mapper, tick, axis, x_at, y_at, numeric, origin):
         if isinstance(tick, dict):
