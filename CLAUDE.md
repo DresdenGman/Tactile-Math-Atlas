@@ -61,13 +61,22 @@ Both jobs must be green before a merge.
 - Pages and README must continue to say the plates are untested with BLV students and with real screen readers until a real test is recorded in the repo.
 - Confirm merge permission with Dresden in this chat. The previous standing rule was: merge only after a human look at the renders and green CI on GitHub (`test` and `browser`, `mergeable_state` clean).
 
-## Current backlog (see HANDOFF.md for detail)
+## Status (after PRs #5–#10, 4 December 2026)
 
-1. Widen CLT / sampling-distribution bars (~1–2 mm, too thin).
-2. Enlarge graphics on the twelve AP plates.
-3. Add those twelve plates to the browser generator, with tests.
-4. Label-fit issues (integral/Riemann ticks; re-check parametric `start` and cardioid `270°`; verify trig `-pi`/`pi` vs edge skipping in `assemble.py`).
-5. Reduce excess whitespace in `hero.png`.
-6. Fix stale “Nineteen meshes” wording in `docs/STORY.md` without adding personal narrative.
+The six handoff backlog items are done:
+
+- CLT bars: sparse bars 6.2 mm; dense n = 5 / n = 30 bars stay 2.05 mm (TODO(Dresden) asks a TVI). Bins are centered on multiples of 1/5, so bars sit on their ticks. Shared scale 87.9 mm per unit probability.
+- AP graphics: polar, parametric, and CLT enlarged. Integral and Riemann already fill the field. Scatter is not enlarged: matched scales (slope 1 reads as 45 degrees) make it height-bound.
+- Browser generator builds all twelve AP plates; `tests/test_browser_parity.py` compares each with Python.
+- Label fit: edge ticks are recorded as dropped, not skipped silently; polar 90/270 only straight past their own spoke (both dropped); parametric `start` placed after the axes; the y-axis letter gets a second try after the ticks.
+- `hero.png` / `hero-grid.png` trimmed. `docs/STORY.md` says thirty-one meshes.
+
+Decisions already taken, to revisit only with a TVI or transcriber:
+
+- Remaining dropped labels stay dropped. Shrinking a graph or narrowing the 9.5 mm print–braille gap to fit one more number was judged worse. Every spoken tour names the tick numbers that are missing; `tests/test_models.py` fails if a dropped tick number goes unmentioned. If a reviewer wants them, a braille key is the least invasive fix.
+
+## Regenerating on macOS
+
+Regeneration here produces float, PNG, PDF, and WAV noise. Regenerate only the plates whose source changed (`tactile-math generate --only a,b` and `render --only a,b`), then revert unrelated diffs (for example `zeta_line` `ymax` in the last digit, `site/screenshots/listen.png`, testing-packet PDFs whose Markdown did not change, narration WAVs whose script did not change). `hero`/`hero_grid` in `render.py` can be called directly with the existing PNGs. After label changes run `python docs/testing/braille_inventory.py --write` and `python docs/testing/render_pdf.py`. `write_site_data(root, metas)` with the committed meta JSON refreshes `config/models.json`.
 
 Human-only work (prints, TVI/transcriber review, VoiceOver/TalkBack/NVDA, student testing, filling `TODO(Dresden)`) is not yours to invent.
