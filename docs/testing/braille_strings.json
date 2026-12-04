@@ -1904,28 +1904,6 @@
           "note": ""
         },
         {
-          "name": "axis-y",
-          "status": "dropped",
-          "text": "y",
-          "mode": "letter",
-          "numeric_indicator": false,
-          "cells": [
-            [
-              6
-            ],
-            [
-              1,
-              3,
-              4,
-              5,
-              6
-            ]
-          ],
-          "dots": "6 / 1-3-4-5-6",
-          "braille": "⠠⠽",
-          "note": ""
-        },
-        {
           "name": "x:-2",
           "status": "placed",
           "text": "-2",
@@ -1959,6 +1937,28 @@
           ],
           "dots": "1-2",
           "braille": "⠃",
+          "note": ""
+        },
+        {
+          "name": "axis-y",
+          "status": "placed",
+          "text": "y",
+          "mode": "letter",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              6
+            ],
+            [
+              1,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "dots": "6 / 1-3-4-5-6",
+          "braille": "⠠⠽",
           "note": ""
         }
       ]
@@ -2857,28 +2857,6 @@
           "note": ""
         },
         {
-          "name": "axis-y",
-          "status": "dropped",
-          "text": "y",
-          "mode": "letter",
-          "numeric_indicator": false,
-          "cells": [
-            [
-              6
-            ],
-            [
-              1,
-              3,
-              4,
-              5,
-              6
-            ]
-          ],
-          "dots": "6 / 1-3-4-5-6",
-          "braille": "⠠⠽",
-          "note": ""
-        },
-        {
           "name": "x:1",
           "status": "placed",
           "text": "1",
@@ -2994,6 +2972,28 @@
           ],
           "dots": "1 / 1-2-4",
           "braille": "⠁⠋",
+          "note": ""
+        },
+        {
+          "name": "axis-y",
+          "status": "placed",
+          "text": "y",
+          "mode": "letter",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              6
+            ],
+            [
+              1,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "dots": "6 / 1-3-4-5-6",
+          "braille": "⠠⠽",
           "note": ""
         }
       ]
@@ -3082,28 +3082,6 @@
           "note": ""
         },
         {
-          "name": "axis-y",
-          "status": "dropped",
-          "text": "y",
-          "mode": "letter",
-          "numeric_indicator": false,
-          "cells": [
-            [
-              6
-            ],
-            [
-              1,
-              3,
-              4,
-              5,
-              6
-            ]
-          ],
-          "dots": "6 / 1-3-4-5-6",
-          "braille": "⠠⠽",
-          "note": ""
-        },
-        {
           "name": "x:1",
           "status": "placed",
           "text": "1",
@@ -3219,6 +3197,28 @@
           ],
           "dots": "1 / 1-2-4",
           "braille": "⠁⠋",
+          "note": ""
+        },
+        {
+          "name": "axis-y",
+          "status": "placed",
+          "text": "y",
+          "mode": "letter",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              6
+            ],
+            [
+              1,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "dots": "6 / 1-3-4-5-6",
+          "braille": "⠠⠽",
           "note": ""
         }
       ]
@@ -3294,28 +3294,6 @@
           "note": ""
         },
         {
-          "name": "axis-y",
-          "status": "dropped",
-          "text": "y",
-          "mode": "letter",
-          "numeric_indicator": false,
-          "cells": [
-            [
-              6
-            ],
-            [
-              1,
-              3,
-              4,
-              5,
-              6
-            ]
-          ],
-          "dots": "6 / 1-3-4-5-6",
-          "braille": "⠠⠽",
-          "note": ""
-        },
-        {
           "name": "x:1",
           "status": "placed",
           "text": "1",
@@ -3431,6 +3409,28 @@
           ],
           "dots": "1 / 1-2-4",
           "braille": "⠁⠋",
+          "note": ""
+        },
+        {
+          "name": "axis-y",
+          "status": "placed",
+          "text": "y",
+          "mode": "letter",
+          "numeric_indicator": false,
+          "cells": [
+            [
+              6
+            ],
+            [
+              1,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "dots": "6 / 1-3-4-5-6",
+          "braille": "⠠⠽",
           "note": ""
         }
       ]

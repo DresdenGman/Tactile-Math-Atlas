@@ -19,11 +19,11 @@ Height is the actual density, not a sketch. Means are 0. The area under each cur
 
 ## Labels that were placed
 
-title, key-half, key-one, key-wide, axis-x, x:-2, x:2
+title, key-half, key-one, key-wide, axis-x, x:-2, x:2, axis-y
 
 ## Labels that did not fit
 
-axis-y
+(none)
 
 ## Scale
 

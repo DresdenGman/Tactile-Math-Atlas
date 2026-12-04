@@ -93,6 +93,24 @@ def _row(name: str, text: str, mode: str, numeric: bool, status: str, note: str)
     }
 
 
+def _settle_retries(rows: list[dict]) -> list[dict]:
+    """Keep one row per label when the generator tries it a second time.
+
+    Plate.add_ticks retries the y axis letter after the ticks. A retry that
+    places it replaces the earlier dropped row; a retry that fails again is
+    the same drop and adds nothing.
+    """
+    out: list[dict] = []
+    for row in rows:
+        earlier = next((i for i, old in enumerate(out) if old["name"] == row["name"]), None)
+        if earlier is None:
+            out.append(row)
+        elif row["status"] == "placed" and out[earlier]["status"] == "dropped":
+            del out[earlier]
+            out.append(row)
+    return out
+
+
 def collect() -> dict:
     """Build every config entry and return the inventory dict."""
     from tactile_math.assemble import Plate, build
@@ -144,7 +162,7 @@ def collect() -> dict:
         for spec in models:
             start = len(calls)
             model = build(spec)
-            rows = [row for plate_id, row in calls[start:] if plate_id == spec["id"]]
+            rows = _settle_retries([row for plate_id, row in calls[start:] if plate_id == spec["id"]])
             if spec["kind"] == "tile":
                 rows.append(
                     _row(

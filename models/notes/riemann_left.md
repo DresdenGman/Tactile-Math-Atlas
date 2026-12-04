@@ -19,11 +19,11 @@ Same curve and window as the integral plate. Four subintervals of width 1, with 
 
 ## Labels that were placed
 
-title, axis-x, x:1, y:4, y:8, y:16
+title, axis-x, x:1, y:4, y:8, y:16, axis-y
 
 ## Labels that did not fit
 
-axis-y, x:2, x:3, x:4
+x:2, x:3, x:4
 
 ## Scale
 
