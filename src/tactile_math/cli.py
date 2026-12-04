@@ -103,6 +103,15 @@ def _cmd_custom(args) -> int:
     return 0
 
 
+def _cmd_tags(_args) -> int:
+    from .tags import write_tags
+
+    manifest = write_tags(ROOT)
+    sizes = [p["message_bytes"] for p in manifest["plates"]]
+    print(f"wrote {len(sizes)} tags, {min(sizes)} to {max(sizes)} bytes (limit {manifest['max_message_bytes']})")
+    return 0
+
+
 def _cmd_all(args) -> int:
     code = _cmd_generate(args)
     if code:
@@ -131,6 +140,9 @@ def main(argv=None) -> int:
 
     v = sub.add_parser("validate", help="check that every STL exists")
     v.set_defaults(func=_cmd_validate)
+
+    t = sub.add_parser("tags", help="NFC tag messages and tags/manifest.json (Atlas tag v1)")
+    t.set_defaults(func=_cmd_tags)
 
     c = sub.add_parser("custom", help="one plate from an expression")
     c.add_argument("--expr", required=True)

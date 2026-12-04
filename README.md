@@ -202,6 +202,8 @@ Everything in one image: [media/renders/hero-grid.png](media/renders/hero-grid.p
 </tr>
 </table>
 
+**Plate tags** (`site/tag.html`): in Chrome on Android, hold the phone to a plate's NFC sticker and the page names the plate, plays its spoken tour, then its tone. A teacher can write a tag from the same page. On a phone with no app, the tag's first record opens the plate's tour as text, which a screen reader reads. [QuietFrame](https://github.com/DresdenGman/QuietFrame) can speak the same tour on its host computer from a USB reader. Format and placement: the NFC section of [docs/DESIGN.md](docs/DESIGN.md). Not yet tried with a real tag.
+
 ```bash
 python3 -m http.server 8000
 # open http://localhost:8000/site/
@@ -223,7 +225,7 @@ pip install -e .
 tactile-math all
 ```
 
-`tactile-math generate` writes STL, notes, scripts, and tones. `tactile-math render` writes the pictures. A teacher's own plate from an expression:
+`tactile-math generate` writes STL, notes, scripts, and tones. `tactile-math render` writes the pictures. `tactile-math tags` writes the NFC tag messages and `tags/manifest.json`. A teacher's own plate from an expression:
 
 ```bash
 tactile-math custom \
@@ -278,7 +280,7 @@ A certified transcriber has not reviewed any of this.
 | Review by a TVI or a certified braille transcriber | Not yet. Packet: [docs/testing/TVI_TRANSCRIBER_REVIEW.md](docs/testing/TVI_TRANSCRIBER_REVIEW.md). |
 | VoiceOver, TalkBack, NVDA walk-through by a person | Not yet. Script: [docs/testing/SCREEN_READER_SCRIPT.md](docs/testing/SCREEN_READER_SCRIPT.md). |
 | Testing with students | Not started. Plan: [docs/USER_TESTING_PROTOCOL.md](docs/USER_TESTING_PROTOCOL.md). |
-| A tag, QR code, or QuietFrame feature that plays the audio | A proposal in [docs/DESIGN.md](docs/DESIGN.md). Not built. |
+| NFC tags: tag format, tag page, QuietFrame tag reader | Software built and tested with simulated readers. No tag written or read yet; no phone, USB reader, or student has tried it. Criteria and the physical checks left: [docs/nfc/ACCEPTANCE.md](docs/nfc/ACCEPTANCE.md). The glasses have no NFC radio. |
 
 Printable packets are in [docs/testing/pdf/](docs/testing/pdf/). The sheets are blank. They are not results.
 
@@ -301,10 +303,11 @@ Prior work this set is in conversation with is in [docs/PRIOR_ART.md](docs/PRIOR
 | `config/models.json` | Every plate's parameters, written by the generator |
 | `models/stl/`, `models/notes/` | Print files and print notes |
 | `audio/` | Spoken scripts, eSpeak narration, tone files |
+| `tags/` | NFC tag messages (Atlas tag v1) and their manifest |
 | `media/renders/`, `media/plans/` | Mesh renders and top-down layout plans |
 | `media/readme/` | Figures for this page, from `docs/figures/make_readme_figures.py` |
 | `media/promo/` | Poster, infographic, banner |
-| `site/` | Gallery, plate builder, listen page |
+| `site/` | Gallery, plate builder, listen page, tag page |
 | `docs/` | Design, prior art, story, study plan, roadmap, testing packets |
 | `testing/` | Empty CSV templates for a future study |
 | `tests/` | Manifold, braille, narration, browser parity, reproducibility |

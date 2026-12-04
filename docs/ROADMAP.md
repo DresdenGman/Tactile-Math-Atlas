@@ -11,13 +11,13 @@ Version 0.1 was the original chain, the tones, the renders, and the honesty abou
 5. **Replace eSpeak** with a voice a listener can stand for ten minutes. A human recording needs a person, a license, and consent. Do not drop in a commercial voice and call it open.
 6. **One browser, one kernel.** The page in `site/generate.html` is a second mesh writer. It should either be clearly demoted or call the same Python generator (a small local server, or Pyodide if the manifold build can run there).
 7. **The study in `docs/USER_TESTING_PROTOCOL.md`**, only after steps 1–3. Empty CSVs stay empty until then.
-8. **The tag**, only after the audio is worth playing: an NFC sticker in the window, a phone shortcut that maps an id to a WAV. QuietFrame stays a proposal until there is a real interface to attach to.
+8. **The tag.** The software exists: the tag format, `site/tag.html`, and QuietFrame's tag reader (see the NFC section of `docs/DESIGN.md`). What remains is physical: write real stickers, read them with real phones and a USB reader, and measure the distance. The list is section F of `docs/nfc/ACCEPTANCE.md`.
 
 ## What version 0.2 added, before that print
 
 A `--braille-code ueb|nemeth` flag, the same field in `site/spec.json`, and the same control on the browser page. Nemeth covers the numbers, the short expressions, and the simple fractions the tests name. It is not certified. The committed plates stay UEB.
 
-Twelve more plates: a dotted integral, left, right, and midpoint Riemann sums, a cardioid, a four-petal rose, a parametric circle with direction arrows, a synthetic scatterplot with its least-squares line, and four sampling-distribution plates (population, n = 1, n = 5, n = 30) from an exact convolution. The browser does not build those meshes.
+Twelve more plates: a dotted integral, left, right, and midpoint Riemann sums, a cardioid, a four-petal rose, a parametric circle with direction arrows, a synthetic scatterplot with its least-squares line, and four sampling-distribution plates (population, n = 1, n = 5, n = 30) from an exact convolution. The browser builds those meshes too, and `tests/test_browser_parity.py` compares them with the Python ones.
 
 TODO(Dresden): whether these plates belong in the chain before a reader has tried the first fifteen.
 

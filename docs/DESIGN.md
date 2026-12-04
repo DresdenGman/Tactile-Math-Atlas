@@ -136,11 +136,22 @@ This mapping is the one Desmos documents for audio trace, and the one Perkins Sc
 
 Spoken files are eSpeak NG, en-us, 148 words per minute. They are intelligible and flat. They are not a substitute for a person.
 
-## QuietFrame, as a proposal
+## NFC tags and QuietFrame
 
-QuietFrame already treats spoken output as the interface for a blind or low-vision user. These plates already have stable ids and a WAV per id.
+A plate can carry an NFC sticker. Reading it makes a voice explain the plate. The format, "Atlas tag v1", is one NDEF message with two records:
 
-A possible later link: a sticker or an NFC tag in the empty window carries the id. A phone, or a future QuietFrame companion, plays `audio/narration/<id>.wav` and then the tone file. This repository does not read tags, does not talk to the glasses, and does not claim the current hardware has an NFC radio or a particular audio jack. The window is empty so that claim cannot be smuggled in as geometry.
+1. A URI record: the GitHub page of the plate's tour, `audio/scripts/<id>.txt`. A phone with no app opens it, and a screen reader reads it. GitHub Pages is off, so the address does not depend on it.
+2. An NFC Forum external-type record, type `dresdengman.github.io:tma1`, payload the plate id. The tag page and QuietFrame use this record. They never speak or display text from the tag, only the vetted tour for a known id.
+
+`tactile-math tags` writes `tags/manifest.json` and `tags/ndef/<id>.ndef`. The longest message is 132 bytes (computed), under the 137-byte limit used here; an NTAG213 has 144 bytes of user memory (NXP datasheet). The manifest records the SHA-256 of each plate's script, narration, and tone file, so a reader can tell when its copy is stale. `tests/test_tags.py` rebuilds the manifest and fails if the committed one differs.
+
+Where the sticker goes, from `site/spec.json` (specification, not tried on a print): a sticker of 12 mm or less inside the label window, whose opening is 14.4 mm; or one of 22 mm or less on the underside, centred below the window, 1.0 mm from the edges and clear of the dovetail sockets; on a tile, 12 mm or less on the underside. The plate geometry does not change. The window stays an empty frame so the sticker is a choice, not something the STL claims.
+
+`site/tag.html` reads and writes tags with Web NFC, which only Chrome on Android offers, on an https page. It plays the narration and then the tone. Without Web NFC it offers a plate list instead.
+
+QuietFrame can speak a tag's tour on its host computer, from a USB reader or from any reader that posts to its service. That code lives in the QuietFrame repository, with its own documentation. The glasses themselves have no NFC radio, and nothing here says they do. A handheld reader built from the glasses' ESP32 board and a PN532 module is a written proposal there, not built.
+
+The criteria this work was held to are in [docs/nfc/ACCEPTANCE.md](nfc/ACCEPTANCE.md). No tag has been written or read, and no phone, reader, or student has tried any of this. TODO(Dresden): the physical checks in section F of that file.
 
 ## Generator
 
