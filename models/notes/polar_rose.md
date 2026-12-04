@@ -19,11 +19,11 @@ r = cos(2 theta). A negative r is drawn in the opposite direction, so the four p
 
 ## Labels that were placed
 
-title, angle-0, angle-180, angle-270
+title, angle-0, angle-180
 
 ## Labels that did not fit
 
-angle-90
+angle-90, angle-270
 
 ## Scale
 

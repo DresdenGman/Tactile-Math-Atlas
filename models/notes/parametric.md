@@ -19,7 +19,7 @@ t runs from 0 to 2 pi. The curve is not a function of x: a vertical line meets i
 
 ## Labels that were placed
 
-title, start, axis-x, y:1
+title, axis-x, y:1, start
 
 ## Labels that did not fit
 

@@ -229,7 +229,7 @@ AP Calculus Unit 6, topic 6.2.
         """
 This is the cardioid. Large print: CARDIOID. Braille: cardioid.
 This plate is a polar graph. The origin dome is the pole. Two low rings sit at r equals 1 and r equals 2. Eight low spokes run out from the pole, one every 45 degrees. The rings and the spokes are thinner and shorter than the cord.
-Theta 0 is the ray to the right. Angles increase counterclockwise. 90 degrees is the ray pointing away from you. Braille numbers mark 0, 180, and 270. 90 does not get a number, because that number would sit on the scale bar. The spoke is still there.
+Theta 0 is the ray to the right. Angles increase counterclockwise. 90 degrees is the ray pointing away from you. Braille numbers mark 0 and 180. 90 and 270 do not get numbers. Each would have to sit straight past the end of its own spoke, and there is no room there: 90 would sit on the scale bar, and 270 would run into the space kept clear above the title. The spokes are still there.
 The tall cord is r equals 1 plus cosine theta. At the right, r is 2, the outer ring. At the far ray, r is 1. At the left, r is 0, so the cord comes into the pole and makes a cusp.
 The tone file plays the radius as the angle goes from 0 to a full turn. Pitch follows r. It is not a left-to-right sweep of x.
 AP Calculus BC, Unit 9, Parametric Equations, Polar Coordinates, and Vector-Valued Functions, topic 9.7. Calculus AB does not include this unit.
@@ -238,7 +238,7 @@ AP Calculus BC, Unit 9, Parametric Equations, Polar Coordinates, and Vector-Valu
     "polar_rose": _s(
         """
 This is the rose. Large print: ROSE. Braille: rose.
-Same kind of polar grid as the cardioid: two low rings, at one half and at 1, and eight low spokes. The cord is taller than the grid. Theta 0 is to the right.
+Same kind of polar grid as the cardioid: two low rings, at one half and at 1, and eight low spokes. The cord is taller than the grid. Theta 0 is to the right. As on the cardioid, braille numbers mark 0 and 180 only; there is no room for 90 and 270 past the ends of their spokes.
 The cord is r equals cosine of 2 theta. It has four petals, one along each axis direction. Between petals the cord passes through the pole. When the formula gives a negative r, the point is drawn in the opposite direction. That is the usual polar rule, and it is why the petals sit on the axes.
 The tone file plays r against the angle. A negative r is the noisy part of the tone, the same sign cue as a negative y on the other plates.
 AP Calculus BC, Unit 9, topic 9.7.
@@ -248,7 +248,7 @@ AP Calculus BC, Unit 9, topic 9.7.
         """
 This is the parametric plate. Large print: PARAMETRIC. Braille: parametric.
 The cord is a circle: x equals cosine t, y equals sine t, as t runs from 0 to 2 pi.
-Find the bead on the right, at (1, 0). That is the start, t equals 0. The braille just outside it reads: start.
+Find the bead on the right, at (1, 0). That is the start, t equals 0. The x axis ends in an arrowhead right beside the bead. Just above that arrowhead, to the right of the bead, the braille reads: start.
 Four arrows sit just outside the cord. They point along the trip, counterclockwise: up on the right, left at the far side, down on the left, and right at the near side.
 A vertical line through the circle meets the cord twice, so this curve is not a function of x. That is why it is drawn as a parametric curve.
 The tone file does not sweep left to right. Time follows t, and pitch follows y. Left to right would play the top and the bottom on top of each other.
@@ -272,7 +272,7 @@ Five blocks stand for a made-up population. The values, from the left, are 0, 1,
 These weights were chosen so the mean is 21 twentieths, that is 1.05, and so the later plates can be computed exactly. They are not a class of students and not a survey.
 Each bar grows up the plate from a baseline. A longer bar is a larger probability. This is not a block standing up off the plate.
 Large print 25 and 50, to the left, mark probability 25 percent and 50 percent. The same two marks, and the same millimeters for the same probability, are used on the one-draw, five-draw, and thirty-draw plates. Compare lengths across those plates.
-Braille numbers with a number sign mark 0, 1, 2, and 3 along the baseline. The tick for 4 is there; its braille number did not fit. This is a one-quadrant plot, so the number sign stays.
+Braille numbers with a number sign mark 0, 1, 2, 3, and 4 along the baseline. Each bar is centered on its tick. This is a one-quadrant plot, so the number sign stays.
 A bar that would be shorter than 2.4 millimeters is drawn at 2.4 millimeters, so the tail is still present and a little exaggerated.
 The tone file plays the five probabilities as notes.
 These four plates are full plates, not tiles in the swap frame. The bars need the room.
@@ -291,7 +291,7 @@ AP Statistics, Fall 2026 Unit 2, topic 2.12. The 2019 description: Unit 5, topic
     "clt_n5": _s(
         """
 This is the five-draw plate. Large print: FIVE DRAWS. Braille: five draws.
-Each bar is a bin of width one fifth for the mean of a sample of five draws from the made-up population. The bars grow up from the same baseline, on the same 25 and 50 percent scale, as the other sampling plates.
+Each bar is a bin of width one fifth for the mean of a sample of five draws from the made-up population. Each bin is centered on a multiple of one fifth, so the bar for a mean of exactly 1 sits on the 1 tick. The bars grow up from the same baseline, on the same 25 and 50 percent scale, as the other sampling plates.
 The distribution was computed by convolving the weights 9, 5, 3, 2, and 1 exactly five times, in integers. It is not a simulation and it has no random seed.
 The mean is still 1.05. The variance is the population variance divided by 5, so the bars make a wider hump than the thirty-draw plate and a smoother shape than the five spikes of the population. Bins under probability 0.01 are left off.
 The tone file plays the bins that were kept, left to right.
@@ -303,7 +303,7 @@ AP Statistics, Fall 2026 Unit 2, topic 2.12.
 This is the thirty-draw plate. Large print: THIRTY DRAWS. Braille: thirty draws.
 Same population, same axis, same exact convolution, now for the mean of 30 draws. The variance is the population variance divided by 30.
 The bars make a narrow mound near 1.05: short, then taller, then tallest, then shorter again. That is the bell. The same 25 and 50 percent ticks are on this plate, so a bar here that matches a bar on the population plate is the same probability, not a bar that was stretched to fill the plate.
-The mean is still exactly 21 twentieths. Bins are one fifth wide. Bins under probability 0.01 are omitted. The variance is the population variance divided by 30.
+The mean is still exactly 21 twentieths. Bins are one fifth wide, centered on multiples of one fifth, so the tallest bar sits on the 1 tick. Bins under probability 0.01 are omitted. The variance is the population variance divided by 30.
 The tone file plays the remaining bins from left to right.
 AP Statistics, Fall 2026 Unit 2, topic 2.12, Sampling Distributions and the Central Limit Theorem.
 """

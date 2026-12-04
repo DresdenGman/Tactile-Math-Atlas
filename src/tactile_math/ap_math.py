@@ -11,6 +11,7 @@ residuals are orthogonal to 1 and to x, which forces the line y = x + 1.
 
 from __future__ import annotations
 
+import math
 from fractions import Fraction
 
 # Right-skewed population on {0, 1, 2, 3, 4}. Weights sum to 20.
@@ -150,21 +151,26 @@ SAMPLING_CUTOFF = Fraction(1, 100)
 def binned_mean(n: int, width: Fraction = Fraction(1, 2), xmax: int = 4, cutoff: Fraction = Fraction(1, 200)) -> list[dict]:
     """Bin the sample mean on [0, xmax] and drop bins under the cutoff.
 
+    Bin i is centered on i * width and runs from half a width below to half
+    a width above, so a mean of exactly 0, 1, 2, 3, or 4 sits on its tick.
+    Bins with a left edge at i * width drew the n = 1 bars at 0.1, 1.1, and
+    so on. The n = 5 means (multiples of 1/5) still land one per bin, and the
+    n = 30 means (multiples of 1/30) still land six per bin.
+
     The cutoff is 0.005. A thinner bar would be a speck, and the binomial
     plate already documents that a minimum height exaggerates a tail. Bins
     under the cutoff are omitted instead of padded. The moments above are
     computed from the unbinned counts, not from these bars.
     """
     moments = sampling_moments(n)
-    nbins = int(xmax / width)
+    nbins = int(xmax / width) + 1
     bins = [0] * nbins
     for value, count in enumerate(moments["counts"]):
         mean = Fraction(value, n)
         if mean < 0 or mean > xmax:
             continue
-        index = int(mean / width)
-        if index == nbins:
-            index = nbins - 1
+        # floor(mean / width + 1/2): the bin whose center is nearest, ties up.
+        index = math.floor(mean / width + Fraction(1, 2))
         bins[index] += count
     total = moments["total"]
     rows = []
@@ -172,12 +178,12 @@ def binned_mean(n: int, width: Fraction = Fraction(1, 2), xmax: int = 4, cutoff:
         prob = Fraction(count, total)
         if prob < cutoff:
             continue
-        lo = i * width
+        center = i * width
         rows.append(
             {
-                "lo": float(lo),
-                "hi": float(lo + width),
-                "center": float(lo + width / 2),
+                "lo": float(center - width / 2),
+                "hi": float(center + width / 2),
+                "center": float(center),
                 "probability": float(prob),
                 "probability_exact": str(prob),
             }

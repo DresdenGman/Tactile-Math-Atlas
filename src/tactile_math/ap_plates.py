@@ -288,12 +288,16 @@ def _polar(spec: dict):
         end = mapper.xy(r_max * math.cos(theta), r_max * math.sin(theta))
         plate.draw_texture(np.array([mapper.xy(0.0, 0.0), end]), "grid")
         if deg % 90 == 0:
+            # 90 and 270 are tried only straight beyond the end of their own
+            # spoke. Sliding sideways put 270 under the 225 degree spoke, which
+            # reads as the wrong angle, so a number that does not fit there is
+            # recorded as dropped. The spoke is still there.
             if deg == 270:
-                anchor = mapper.xy(-0.7, -(r_max + 0.05))
-                prefs = [(0, -1), (-1, -1), (-1, 0), (1, -1)]
+                anchor = mapper.xy(0.0, -r_max)
+                prefs = [(0, -1)]
             elif deg == 90:
-                anchor = mapper.xy(0.2, r_max + 0.22)
-                prefs = [(0, 1), (1, 1), (-1, 1)]
+                anchor = mapper.xy(0.0, r_max)
+                prefs = [(0, 1)]
             elif deg == 0:
                 anchor = mapper.xy(r_max + 0.28, 0.2)
                 prefs = [(1, 0), (1, 1), (1, -1)]
@@ -381,18 +385,22 @@ def _parametric(spec: dict):
     plate.add(m3d.Manifold.sphere(SPEC_BEAD, 16).translate((sx, sy, plate.h + 0.35)), "beads")
     plate.block([[sx, sy]], SPEC_BEAD + 2.2)
     plate.plan.append(("dot", sx, sy, SPEC_BEAD))
-    plate.try_braille(
-        "start",
-        "word",
-        False,
-        (sx, sy),
-        [(1, 0), (1, 1), (1, -1), (0, 1), (0, -1)],
-        "start",
-    )
     x_at, y_at = plate.add_axes(mapper)
     if spec.get("origin", True):
         plate.add_origin(mapper)
     plate.add_ticks(mapper, x_at, y_at)
+    # The bead sits where the x axis meets its arrowhead, so the word goes
+    # after the axes and steps up (then down) off the arrowhead. It is placed
+    # nearer the bead than the pi/4 arrow; before, "start" was tried first
+    # and the axis was drawn through its first choice.
+    plate.try_braille(
+        "start",
+        "word",
+        False,
+        (sx + START_SHIFT, sy),
+        [(1, 1), (1, -1)],
+        "start",
+    )
     plate.place_nemeth_label()
     model = plate.finish()
     model.meta["mm_per_x"] = round(mapper.sx, 3)
@@ -404,6 +412,7 @@ def _parametric(spec: dict):
 
 
 SPEC_BEAD = 1.7
+START_SHIFT = 11.0
 
 
 def _small_arrow(plate: Plate, base: np.ndarray, direction: np.ndarray):
@@ -489,6 +498,11 @@ def _number_label(plate: Plate, text: str, cx: float, dot1: float, name: str):
 
 
 SPARSE_BAR_WIDTH = 6.2
+HIST_BASELINE_RISE = 11.0
+HIST_LABEL_DOT1 = 4.5
+HIST_TICK_BELOW = 2.4
+HIST_LEFT_INSET = 10.0
+HIST_RIGHT_INSET = 6.0
 
 
 def _histogram(spec: dict):
@@ -509,12 +523,17 @@ def _histogram(spec: dict):
     # Length in the plate plane, upward from a baseline. Same millimeters per
     # probability on the population and on n = 1, 5, and 30.
     scale = float(SAMPLING_SCALE)
-    baseline = y0 + 16.0
+    # The bin numbers sit just above the braille floor, and the baseline
+    # 2.5 mm above their dots, so the shared scale gets the height.
+    baseline = y0 + HIST_BASELINE_RISE
     full = y1 - 6.0 - baseline
     if full < 36.0:
         raise RuntimeError(f"{spec['id']} bar scale is shorter than 36 mm")
-    left = x0 + 14.0
-    right = x1 - 2.0
+    # 0 and 4 are bar centers. The right end stops where the braille 4 still
+    # fits on the plate; the left end leaves the y ticks 2 mm clear of a
+    # 6.2 mm bar at 0.
+    left = x0 + HIST_LEFT_INSET
+    right = x1 - HIST_RIGHT_INSET
     span = 4.0
     slot = (right - left) / (span / float(SAMPLING_BIN_WIDTH))
     gap = 2.05
@@ -559,13 +578,13 @@ def _histogram(spec: dict):
     # A few y ticks on the shared scale. 50 is probability 1/2. 25 is 1/4.
     for prob, text in ((0.25, "25"), (0.50, "50")):
         ty = baseline + full * (prob / scale)
-        plate.draw_texture([(left - 8.0, ty), (left - 2.5, ty)], "axis")
+        plate.draw_texture([(left - 10.5, ty), (left - SPARSE_BAR_WIDTH / 2 - 2.0, ty)], "axis")
         plate._print(text, 6.5, ty - 1.5, 6.0, 14.0)
         plate._braille(text, "number", True, 6.2, ty - 12.5, f"y-{text}", force=False)
     for value in (0, 1, 2, 3, 4):
         cx = left + (value / span) * (right - left)
-        plate.draw_texture([(cx, baseline - 3.2), (cx, baseline + 1.2)], "axis")
-        _number_label(plate, str(value), cx, y0 + 6.5, f"bin-{value}")
+        plate.draw_texture([(cx, baseline - HIST_TICK_BELOW), (cx, baseline + 1.2)], "axis")
+        _number_label(plate, str(value), cx, y0 + HIST_LABEL_DOT1, f"bin-{value}")
     plate.tracks.append(
         {
             "name": "bars",

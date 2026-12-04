@@ -213,12 +213,13 @@ function polar(plate) {
     plate.drawTexture([mapper.xy(0, 0), end], "grid");
     if (deg % 90 === 0) {
       let anchor, prefs;
+      // 90 and 270 only straight beyond their own spoke; sideways read as the wrong angle.
       if (deg === 270) {
-        anchor = mapper.xy(-0.7, -(rMax + 0.05));
-        prefs = [[0, -1], [-1, -1], [-1, 0], [1, -1]];
+        anchor = mapper.xy(0.0, -rMax);
+        prefs = [[0, -1]];
       } else if (deg === 90) {
-        anchor = mapper.xy(0.2, rMax + 0.22);
-        prefs = [[0, 1], [1, 1], [-1, 1]];
+        anchor = mapper.xy(0.0, rMax);
+        prefs = [[0, 1]];
       } else if (deg === 0) {
         anchor = mapper.xy(rMax + 0.28, 0.2);
         prefs = [[1, 0], [1, 1], [1, -1]];
@@ -246,6 +247,7 @@ function polar(plate) {
 }
 
 const BEAD = 1.7;
+const START_SHIFT = 11.0;
 
 function parametric(plate) {
   const { Manifold } = plate;
@@ -275,8 +277,9 @@ function parametric(plate) {
   plate.add(sphereAt(Manifold, BEAD, 16, [sx, sy, plate.h + 0.35]), "beads");
   plate.block([[sx, sy]], BEAD + 2.2);
   plate.plan.push(["dot", sx, sy, BEAD]);
-  plate.tryBraille("start", "word", false, [sx, sy], [[1, 0], [1, 1], [1, -1], [0, 1], [0, -1]], "start");
+  // After the axes: the bead sits at the x arrowhead, so the word steps up (then down) off it.
   axesOriginTicks(plate, mapper);
+  plate.tryBraille("start", "word", false, [sx + START_SHIFT, sy], [[1, 1], [1, -1]], "start");
   plate.placeNemethLabel();
   return finishPlate(plate, mapper);
 }
@@ -340,6 +343,11 @@ function splitAround(run, centers, radius) {
 }
 
 const SPARSE_BAR_WIDTH = 6.2;
+const HIST_BASELINE_RISE = 11.0;
+const HIST_LABEL_DOT1 = 4.5;
+const HIST_TICK_BELOW = 2.4;
+const HIST_LEFT_INSET = 10.0;
+const HIST_RIGHT_INSET = 6.0;
 
 // Python round(x, 3) rounds the exact binary value; so does toFixed.
 const round3 = (v) => Number(v.toFixed(3));
@@ -357,11 +365,13 @@ function histogram(plate) {
   if (rows.length < 4) throw new Error(`${spec.id} histogram does not have enough bars to show the shape`);
   // Bar length, upward from a baseline, is probability on one shared scale.
   const scale = SAMPLING_SCALE;
-  const baseline = y0 + 16.0;
+  // Bin numbers sit just above the braille floor; the baseline is 2.5 mm above their dots.
+  const baseline = y0 + HIST_BASELINE_RISE;
   const full = y1 - 6.0 - baseline;
   if (full < 36.0) throw new Error(`${spec.id} bar scale is shorter than 36 mm`);
-  const left = x0 + 14.0;
-  const right = x1 - 2.0;
+  // The braille 4 fits at the right end; the y ticks stay 2 mm clear of a 6.2 mm bar at 0.
+  const left = x0 + HIST_LEFT_INSET;
+  const right = x1 - HIST_RIGHT_INSET;
   const span = 4.0;
   const slot = (right - left) / (span / SAMPLING_BIN_WIDTH);
   const gap = 2.05;
@@ -406,14 +416,14 @@ function histogram(plate) {
   // Two y ticks on the shared scale: 50 is probability 1/2, 25 is 1/4.
   for (const [prob, text] of [[0.25, "25"], [0.5, "50"]]) {
     const ty = baseline + full * (prob / scale);
-    plate.drawTexture([[left - 8.0, ty], [left - 2.5, ty]], "axis");
+    plate.drawTexture([[left - 10.5, ty], [left - SPARSE_BAR_WIDTH / 2 - 2.0, ty]], "axis");
     plate.print(text, 6.5, ty - 1.5, 6.0, 14.0);
     plate.braille(text, "number", true, 6.2, ty - 12.5, `y-${text}`, false);
   }
   for (const value of [0, 1, 2, 3, 4]) {
     const cx = left + (value / span) * (right - left);
-    plate.drawTexture([[cx, baseline - 3.2], [cx, baseline + 1.2]], "axis");
-    numberLabel(plate, String(value), cx, y0 + 6.5, `bin-${value}`);
+    plate.drawTexture([[cx, baseline - HIST_TICK_BELOW], [cx, baseline + 1.2]], "axis");
+    numberLabel(plate, String(value), cx, y0 + HIST_LABEL_DOT1, `bin-${value}`);
   }
   plate.placeNemethLabel();
   return finishPlate(plate, null, {

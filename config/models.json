@@ -791,7 +791,7 @@
     "origin": false,
     "numeric_indicator": true,
     "summary": "The sampling distribution of the mean for samples of size 1. It matches the population plate, because one draw is just one value from the population.",
-    "math_note": "The same five probabilities as the population, drawn in bins of width 1/5 so the axis matches the n = 5 and n = 30 plates. Bar length uses the shared scale. Mean 21/20, variance 579/400. No random sample was drawn. AP Statistics, CED Effective Fall 2026, Unit 2, topic 2.12. Fall 2019 CED: Unit 5, topic 5.7.",
+    "math_note": "The same five probabilities as the population, drawn in bins of width 1/5 centered on multiples of 1/5, so each bar sits on its value and the axis matches the n = 5 and n = 30 plates. Bar length uses the shared scale. Mean 21/20, variance 579/400. No random sample was drawn. AP Statistics, CED Effective Fall 2026, Unit 2, topic 2.12. Fall 2019 CED: Unit 5, topic 5.7.",
     "ap_unit": "AP Statistics, CED Effective Fall 2026, Unit 2, topic 2.12. Fall 2019 CED: Unit 5, topic 5.7.",
     "chain": true,
     "key": [],

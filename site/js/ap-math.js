@@ -100,19 +100,19 @@ export function ratio(num, den) {
 
 export function binnedMean(n) {
   const { counts, total } = sumCounts(n);
-  const nbins = 4 * SAMPLING_BIN_DENOM;
+  const nbins = 4 * SAMPLING_BIN_DENOM + 1;
   const bins = new Array(nbins).fill(0n);
   counts.forEach((count, value) => {
-    // mean = value / n is in [0, 4]. Its bin is floor(mean / (1/5)).
-    let index = Math.floor((value * SAMPLING_BIN_DENOM) / n);
-    if (index === nbins) index = nbins - 1;
+    // mean = value / n is in [0, 4]. Bin i is centered on i / 5, so the
+    // index is floor(mean * 5 + 1/2) = floor((2 * 5 * value + n) / (2 n)).
+    const index = Math.floor((2 * value * SAMPLING_BIN_DENOM + n) / (2 * n));
     bins[index] += count;
   });
   const rows = [];
   bins.forEach((count, i) => {
     if (count * SAMPLING_CUTOFF_DENOM < total) return;
     rows.push({
-      center: (2 * i + 1) / (2 * SAMPLING_BIN_DENOM),
+      center: i / SAMPLING_BIN_DENOM,
       probability: ratio(count, total),
     });
   });
