@@ -116,3 +116,22 @@ def test_zeta_zeros_land_on_the_known_ordinates():
     assert len(found) >= 6
     for known in KNOWN_ZEROS:
         assert min(abs(known - guess) for guess in found) < 0.15
+
+
+def test_narration_owns_up_to_missing_tick_numbers():
+    """A plate whose tick number did not fit says so in its spoken tour.
+
+    The meta lists what was dropped. The script is what a student hears, so
+    it must not promise a braille number that is not on the plate.
+    """
+    from tactile_math.narration import SCRIPTS
+
+    root = Path(__file__).resolve().parents[1]
+    for path in sorted((root / "models" / "meta").glob("*.json")):
+        meta = json.loads(path.read_text(encoding="utf-8"))
+        ticks = [name for name in meta["dropped_labels"] if name[:2] in ("x:", "y:")]
+        if not ticks:
+            continue
+        script = SCRIPTS[meta["id"]]
+        assert "no clear room" in script or "no room" in script, meta["id"]
+    assert "None of these numbers is written in braille" in SCRIPTS["zeta_line"]
