@@ -145,16 +145,14 @@ Suggested order, left to right along the chain. Click a picture for full size. E
 
 <table>
 <tr>
-<td align="center" width="25%"><a href="media/renders/trig.png"><img src="media/renders/trig.png" alt="Sine and cosine render"></a><br><sub><b>Sine and cosine</b><br>cord and beads, one period</sub></td>
-<td align="center" width="25%"><a href="media/renders/exp_log.png"><img src="media/renders/exp_log.png" alt="Exponential and log render"></a><br><sub><b>Exp and log</b><br>mirror images across y = x</sub></td>
-<td align="center" width="25%"><a href="media/renders/tangent.png"><img src="media/renders/tangent.png" alt="Tangent render"></a><br><sub><b>Tangent</b><br>y = x² and its tangent at x = 1</sub></td>
-<td align="center" width="25%"><a href="media/renders/normal.png"><img src="media/renders/normal.png" alt="Normal family render"></a><br><sub><b>Normal</b><br>σ = 0.5, 1, 1.5</sub></td>
+<td align="center" width="33%"><a href="media/renders/trig.png"><img src="media/renders/trig.png" alt="Sine and cosine render"></a><br><sub><b>Sine and cosine</b><br>cord and beads, one period</sub></td>
+<td align="center" width="33%"><a href="media/renders/exp_log.png"><img src="media/renders/exp_log.png" alt="Exponential and log render"></a><br><sub><b>Exp and log</b><br>mirror images across y = x</sub></td>
+<td align="center" width="33%"><a href="media/renders/tangent.png"><img src="media/renders/tangent.png" alt="Tangent render"></a><br><sub><b>Tangent</b><br>y = x² and its tangent at x = 1</sub></td>
 </tr>
 <tr>
+<td align="center" width="33%"><a href="media/renders/normal.png"><img src="media/renders/normal.png" alt="Normal family render"></a><br><sub><b>Normal</b><br>σ = 0.5, 1, 1.5</sub></td>
 <td align="center"><a href="media/renders/binomial.png"><img src="media/renders/binomial.png" alt="Binomial render"></a><br><sub><b>Binomial</b><br>n = 10, p = 0.5, with a normal cord</sub></td>
 <td align="center"><a href="media/renders/zeta_line.png"><img src="media/renders/zeta_line.png" alt="Zeta line render"></a><br><sub><b>Zeta line</b><br>|ζ(½ + it)|, t = 10 to 40, cones at zeros</sub></td>
-<td></td>
-<td></td>
 </tr>
 </table>
 
