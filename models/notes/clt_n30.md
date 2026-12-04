@@ -19,11 +19,11 @@ Same convolution, 30 times. Mean still 21/20. Variance is the population varianc
 
 ## Labels that were placed
 
-title, y-25, bin-0, bin-1, bin-2, bin-3
+title, y-25, bin-0, bin-1, bin-2, bin-3, bin-4
 
 ## Labels that did not fit
 
-y-50, bin-4
+y-50
 
 ## Course
 

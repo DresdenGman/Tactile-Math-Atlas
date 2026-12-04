@@ -19,11 +19,11 @@ Weights 9, 5, 3, 2, 1 on the values 0, 1, 2, 3, 4. The mean is 21/20 = 1.05. The
 
 ## Labels that were placed
 
-title, y-25, bin-0, bin-1, bin-2, bin-3
+title, y-25, bin-0, bin-1, bin-2, bin-3, bin-4
 
 ## Labels that did not fit
 
-y-50, bin-4
+y-50
 
 ## Course
 

@@ -300,7 +300,7 @@ Large print: CARDIOID. Title braille source: cardioid. Kind: polar. Config `nume
 | angle-0 | placed | 0 | number | no | 2-4-5 | ⠚ |
 | angle-90 | dropped | 90 | number | no | 2-4 / 2-4-5 | ⠊⠚ |
 | angle-180 | placed | 180 | number | no | 1 / 1-2-5 / 2-4-5 | ⠁⠓⠚ |
-| angle-270 | placed | 270 | number | no | 1-2 / 1-2-4-5 / 2-4-5 | ⠃⠛⠚ |
+| angle-270 | dropped | 270 | number | no | 1-2 / 1-2-4-5 / 2-4-5 | ⠃⠛⠚ |
 
 ### polar_rose
 
@@ -312,7 +312,7 @@ Large print: ROSE. Title braille source: rose. Kind: polar. Config `numeric_indi
 | angle-0 | placed | 0 | number | no | 2-4-5 | ⠚ |
 | angle-90 | dropped | 90 | number | no | 2-4 / 2-4-5 | ⠊⠚ |
 | angle-180 | placed | 180 | number | no | 1 / 1-2-5 / 2-4-5 | ⠁⠓⠚ |
-| angle-270 | placed | 270 | number | no | 1-2 / 1-2-4-5 / 2-4-5 | ⠃⠛⠚ |
+| angle-270 | dropped | 270 | number | no | 1-2 / 1-2-4-5 / 2-4-5 | ⠃⠛⠚ |
 
 ### parametric
 
@@ -321,13 +321,13 @@ Large print: PARAMETRIC. Title braille source: parametric. Kind: parametric. Con
 | Name | Status | Text | Mode | Number sign | Dot numbers | Braille |
 |---|---|---|---|---|---|---|
 | title | placed | parametric | word | no | 1-2-3-4 / 1 / 1-2-3-5 / 1 / 1-3-4 / 1-5 / 2-3-4-5 / 1-2-3-5 / 2-4 / 1-4 | ⠏⠁⠗⠁⠍⠑⠞⠗⠊⠉ |
-| start | placed | start | word | no | 2-3-4 / 2-3-4-5 / 1 / 1-2-3-5 / 2-3-4-5 | ⠎⠞⠁⠗⠞ |
 | axis-x | placed | x | letter | no | 6 / 1-3-4-6 | ⠠⠭ |
 | axis-y | dropped | y | letter | no | 6 / 1-3-4-5-6 | ⠠⠽ |
 | x:-1 | dropped | -1 | number | no | 3-6 / 1 | ⠤⠁ |
 | x:1 | dropped | 1 | number | no | 1 | ⠁ |
 | y:-1 | dropped | -1 | number | no | 3-6 / 1 | ⠤⠁ |
 | y:1 | placed | 1 | number | no | 1 | ⠁ |
+| start | placed | start | word | no | 2-3-4 / 2-3-4-5 / 1 / 1-2-3-5 / 2-3-4-5 | ⠎⠞⠁⠗⠞ |
 
 ### scatter
 
@@ -360,7 +360,7 @@ Large print: POPULATION. Title braille source: population. Kind: histogram. Conf
 | bin-1 | placed | 1 | number | yes | 3-4-5-6 / 1 | ⠼⠁ |
 | bin-2 | placed | 2 | number | yes | 3-4-5-6 / 1-2 | ⠼⠃ |
 | bin-3 | placed | 3 | number | yes | 3-4-5-6 / 1-4 | ⠼⠉ |
-| bin-4 | dropped | 4 | number | yes | 3-4-5-6 / 1-4-5 | ⠼⠙ |
+| bin-4 | placed | 4 | number | yes | 3-4-5-6 / 1-4-5 | ⠼⠙ |
 
 ### clt_n1
 
@@ -375,7 +375,7 @@ Large print: ONE DRAW. Title braille source: one draw. Kind: histogram. Config `
 | bin-1 | placed | 1 | number | yes | 3-4-5-6 / 1 | ⠼⠁ |
 | bin-2 | placed | 2 | number | yes | 3-4-5-6 / 1-2 | ⠼⠃ |
 | bin-3 | placed | 3 | number | yes | 3-4-5-6 / 1-4 | ⠼⠉ |
-| bin-4 | dropped | 4 | number | yes | 3-4-5-6 / 1-4-5 | ⠼⠙ |
+| bin-4 | placed | 4 | number | yes | 3-4-5-6 / 1-4-5 | ⠼⠙ |
 
 ### clt_n5
 
@@ -390,7 +390,7 @@ Large print: FIVE DRAWS. Title braille source: five draws. Kind: histogram. Conf
 | bin-1 | placed | 1 | number | yes | 3-4-5-6 / 1 | ⠼⠁ |
 | bin-2 | placed | 2 | number | yes | 3-4-5-6 / 1-2 | ⠼⠃ |
 | bin-3 | placed | 3 | number | yes | 3-4-5-6 / 1-4 | ⠼⠉ |
-| bin-4 | dropped | 4 | number | yes | 3-4-5-6 / 1-4-5 | ⠼⠙ |
+| bin-4 | placed | 4 | number | yes | 3-4-5-6 / 1-4-5 | ⠼⠙ |
 
 ### clt_n30
 
@@ -405,7 +405,7 @@ Large print: THIRTY DRAWS. Title braille source: thirty draws. Kind: histogram. 
 | bin-1 | placed | 1 | number | yes | 3-4-5-6 / 1 | ⠼⠁ |
 | bin-2 | placed | 2 | number | yes | 3-4-5-6 / 1-2 | ⠼⠃ |
 | bin-3 | placed | 3 | number | yes | 3-4-5-6 / 1-4 | ⠼⠉ |
-| bin-4 | dropped | 4 | number | yes | 3-4-5-6 / 1-4-5 | ⠼⠙ |
+| bin-4 | placed | 4 | number | yes | 3-4-5-6 / 1-4-5 | ⠼⠙ |
 
 ### tile_linear
 

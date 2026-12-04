@@ -4,7 +4,7 @@ The sampling distribution of the mean for samples of size 1. It matches the popu
 
 Formula: sampling distribution of the mean, n = 1
 
-The same five probabilities as the population, drawn in bins of width 1/5 so the axis matches the n = 5 and n = 30 plates. Bar length uses the shared scale. Mean 21/20, variance 579/400. No random sample was drawn. AP Statistics, CED Effective Fall 2026, Unit 2, topic 2.12. Fall 2019 CED: Unit 5, topic 5.7.
+The same five probabilities as the population, drawn in bins of width 1/5 centered on multiples of 1/5, so each bar sits on its value and the axis matches the n = 5 and n = 30 plates. Bar length uses the shared scale. Mean 21/20, variance 579/400. No random sample was drawn. AP Statistics, CED Effective Fall 2026, Unit 2, topic 2.12. Fall 2019 CED: Unit 5, topic 5.7.
 
 ## Print
 
@@ -19,11 +19,11 @@ The same five probabilities as the population, drawn in bins of width 1/5 so the
 
 ## Labels that were placed
 
-title, y-25, bin-0, bin-1, bin-2, bin-3
+title, y-25, bin-0, bin-1, bin-2, bin-3, bin-4
 
 ## Labels that did not fit
 
-y-50, bin-4
+y-50
 
 ## Course
 

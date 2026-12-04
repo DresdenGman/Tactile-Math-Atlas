@@ -19,11 +19,11 @@ Two rings, at r = 1 and r = 2, and eight spokes. Both are a low thin grid, short
 
 ## Labels that were placed
 
-title, angle-0, angle-180, angle-270
+title, angle-0, angle-180
 
 ## Labels that did not fit
 
-angle-90
+angle-90, angle-270
 
 ## Scale
 

@@ -7,6 +7,7 @@ They are not a print and not a reading by a student.
 
 from fractions import Fraction
 
+import numpy as np
 import pytest
 
 from tactile_math.ap_math import (
@@ -198,10 +199,64 @@ def test_sampling_bars_share_one_scale_and_change_shape():
     for model_id in ("clt_n5", "clt_n30"):
         hist = build(by_id(model_id)).meta["histogram"]
         assert len(hist["bar_widths_mm"]) == len(hist["probabilities"])
+    for model_id in ("clt_pop", "clt_n1", "clt_n5", "clt_n30"):
+        meta = build(by_id(model_id)).meta
+        # Bins are centered on multiples of 1/5, so a value of 1 is on the 1 tick.
+        assert all(abs(c * 5 - round(c * 5)) < 1e-9 for c in meta["histogram"]["centers"])
+        assert "bin-4" in meta["placed_labels"]
+    assert build(by_id("clt_n1")).meta["histogram"]["centers"] == [0.0, 1.0, 2.0, 3.0, 4.0]
     card = build(by_id("polar_cardioid"))
-    assert "angle-270" in card.meta["placed_labels"]
     assert "grid" in card.meta["textures"]
     assert "cord" in card.meta["textures"]
+
+
+def _label_boxes(monkeypatch, model_id):
+    """Build a plate and return each placed braille label's ink box by name."""
+    from tactile_math import assemble
+
+    boxes = {}
+    original = assemble.Plate._commit_dots
+
+    def record(self, dots, bounds, name):
+        boxes[name] = tuple(bounds)
+        return original(self, dots, bounds, name)
+
+    monkeypatch.setattr(assemble.Plate, "_commit_dots", record)
+    return build(by_id(model_id)), boxes
+
+
+@pytest.mark.parametrize("model_id", ["polar_cardioid", "polar_rose"])
+def test_polar_angle_numbers_sit_past_their_own_spoke(monkeypatch, model_id):
+    model, boxes = _label_boxes(monkeypatch, model_id)
+    assert {"angle-0", "angle-180"} <= set(model.meta["placed_labels"])
+    pole = [p for p in model.plan if p[0] == "dot" and abs(p[3] - 2.55) < 1e-9]
+    assert len(pole) == 1
+    pole_x = pole[0][1]
+    for name in ("angle-90", "angle-270"):
+        if name in boxes:
+            # Straddles its own (vertical) spoke, not a diagonal neighbor.
+            assert boxes[name][0] < pole_x < boxes[name][2]
+        else:
+            assert name in model.meta["dropped_labels"]
+
+
+def test_start_label_is_nearer_the_bead_than_any_arrow(monkeypatch):
+    model, boxes = _label_boxes(monkeypatch, "parametric")
+    box = boxes["start"]
+    beads = [p for p in model.plan if p[0] == "dot" and abs(p[3] - 1.7) < 1e-9]
+    assert len(beads) == 1
+    bead = np.array(beads[0][1:3])
+
+    def gap(point):
+        dx = max(box[0] - point[0], 0.0, point[0] - box[2])
+        dy = max(box[1] - point[1], 0.0, point[1] - box[3])
+        return float(np.hypot(dx, dy))
+
+    # The four direction arrows are 5.2 mm long; the axis arrowheads are 7.2 mm.
+    arrows = [np.asarray(p[1]) for p in model.plan if p[0] == "line" and p[2] == "arrow"]
+    direction = [a for a in arrows if np.linalg.norm(a[1] - a[0]) < 6.0]
+    assert len(direction) == 4
+    assert gap(bead) < min(min(gap(a[0]), gap(a[1])) for a in direction)
 
 
 def test_course_strings_name_the_ced_units():
