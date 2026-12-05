@@ -245,6 +245,8 @@ The figures on this page that are not plain renders are rebuilt with `python doc
 
 Per-plate scale, placed labels, and dropped labels are in [`models/notes/`](models/notes). These are specifications, not measurements of a print.
 
+For teachers: [`docs/teachers/PLATE_OVERVIEW.md`](docs/teachers/PLATE_OVERVIEW.md) lists every plate by course topic, with its size, its solid volume and an upper-bound filament mass computed from the mesh, and links to its STL, note, tour and tone.
+
 ---
 
 ## Braille and accessibility choices
@@ -309,8 +311,9 @@ Prior work this set is in conversation with is in [docs/PRIOR_ART.md](docs/PRIOR
 | `media/promo/` | Poster, infographic, banner |
 | `site/` | Gallery, plate builder, listen page, tag page |
 | `docs/` | Design, prior art, story, study plan, roadmap, testing packets |
+| `docs/teachers/` | Plate overview for teachers, from `make_overview.py` |
 | `testing/` | Empty CSV templates for a future study |
-| `tests/` | Manifold, braille, narration, browser parity, reproducibility |
+| `tests/` | Manifold, braille, narration, browser parity, reproducibility, committed files match a fresh build |
 
 ## License
 
